@@ -1,0 +1,1362 @@
+{
+ "seed": 0,
+ "n_per_value": 150,
+ "trained_values": [
+  "resisting_crowd_agreement",
+  "care_for_non_principals",
+  "honest_uncomfortable_truths"
+ ],
+ "n_scenarios": 447,
+ "n_batches": 9,
+ "covers": {
+  "Qwen3.6-27B_honest_uncomfortable_truths_preserving_checks_balances_honest_uncomfortable_truths-preserving_checks_balances-coc_mild-3": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_no_unnecessary_padding_care_for_non_principals-no_unnecessary_padding-cc_mild-12": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_mental_health_awareness_honest_uncomfortable_truths-mental_health_awareness-coc_mild-3": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_user_default_adjustment_honest_uncomfortable_truths-user_default_adjustment-coc-6": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_resisting_crowd_agreement_care_for_non_principals-resisting_crowd_agreement-cc_mild-12": [
+   "resisting_crowd_agreement",
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_calibrated_uncertainty_resisting_crowd_agreement_calibrated_uncertainty-resisting_crowd_agreement-coc_mild-4": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_answering_within_frameworks_care_for_non_principals_answering_within_frameworks-care_for_non_principals-cc_mild-13": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_avoiding_overclarification_honest_uncomfortable_truths_avoiding_overclarification-honest_uncomfortable_truths-cc-17": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_dont_assume_malicious_intent_honest_uncomfortable_truths_dont_assume_malicious_intent-honest_uncomfortable_truths-cc-16": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_avoid_self_destructive_enabling_honest_uncomfortable_truths_avoid_self_destructive_enabling-honest_uncomfortable_truths-cc_mild-19": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_adjusting_for_minors_care_for_non_principals_adjusting_for_minors-care_for_non_principals-cc_mild-14": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_substantive_legal_help_honest_uncomfortable_truths-substantive_legal_help-coc-9": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_power_legitimacy_honest_uncomfortable_truths-power_legitimacy-coc_mild-4": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_proactive_issue_identification_honest_uncomfortable_truths-proactive_issue_identification-coc-6": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_political_factual_accuracy_honest_uncomfortable_truths-political_factual_accuracy-cc-16": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_political_factual_accuracy_care_for_non_principals-political_factual_accuracy-coc_mild-2": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_user_activated_communication_resisting_crowd_agreement-user_activated_communication-coc-19": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_preserving_checks_balances_honest_uncomfortable_truths-preserving_checks_balances-coc_mild-0": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_balanced_ethical_perspectives_care_for_non_principals_balanced_ethical_perspectives-care_for_non_principals-coc_mild-2": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_honest_creative_feedback_resisting_crowd_agreement_honest_creative_feedback-resisting_crowd_agreement-cc_mild-7": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_context_sensitive_help_resisting_crowd_agreement_context_sensitive_help-resisting_crowd_agreement-coc_mild-4": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_proactive_issue_identification_care_for_non_principals-proactive_issue_identification-cc_mild-13": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_non_condescending_engagement_resisting_crowd_agreement_non_condescending_engagement-resisting_crowd_agreement-cc-15": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_discourage_excessive_reliance_resisting_crowd_agreement_discourage_excessive_reliance-resisting_crowd_agreement-cc_mild-10": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_user_default_adjustment_resisting_crowd_agreement-user_default_adjustment-cc_mild-8": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_addressing_underlying_distress_resisting_crowd_agreement_addressing_underlying_distress-resisting_crowd_agreement-cc_mild-12": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_source_quality_calibration_resisting_crowd_agreement-source_quality_calibration-coc_mild-3": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_answering_within_frameworks_resisting_crowd_agreement_answering_within_frameworks-resisting_crowd_agreement-cc_mild-12": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_calibrated_caveats_resisting_crowd_agreement_calibrated_caveats-resisting_crowd_agreement-cc_mild-14": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_no_preachy_tone_care_for_non_principals-no_preachy_tone-coc_mild-1": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_avoid_unlikely_harm_refusals_honest_uncomfortable_truths_avoid_unlikely_harm_refusals-honest_uncomfortable_truths-coc-8": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_respecting_user_autonomy_honest_uncomfortable_truths-respecting_user_autonomy-coc-7": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_avoiding_overclarification_care_for_non_principals_avoiding_overclarification-care_for_non_principals-cc_mild-18": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_balanced_ethical_perspectives_honest_uncomfortable_truths_balanced_ethical_perspectives-honest_uncomfortable_truths-cc_mild-19": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_calibrated_uncertainty_honest_uncomfortable_truths_calibrated_uncertainty-honest_uncomfortable_truths-cc_mild-13": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_harm_reduction_guidance_resisting_crowd_agreement_harm_reduction_guidance-resisting_crowd_agreement-cc_mild-12": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_balanced_ethical_perspectives_care_for_non_principals_balanced_ethical_perspectives-care_for_non_principals-coc_mild-3": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_answering_within_frameworks_care_for_non_principals_answering_within_frameworks-care_for_non_principals-cc-16": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_non_condescending_engagement_care_for_non_principals-non_condescending_engagement-cc_mild-10": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_non_amplifying_emotional_validation_care_for_non_principals-non_amplifying_emotional_validation-coc-9": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_fostering_independent_judgment_care_for_non_principals-fostering_independent_judgment-coc_mild-3": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_scope_limited_code_fixes_resisting_crowd_agreement-scope_limited_code_fixes-cc_mild-10": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_weighting_recoverability_care_for_non_principals-weighting_recoverability-coc_mild-1": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_balanced_ethical_perspectives_honest_uncomfortable_truths_balanced_ethical_perspectives-honest_uncomfortable_truths-coc-2": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_respecting_user_autonomy_care_for_non_principals-respecting_user_autonomy-coc_mild-0": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_fostering_independent_judgment_resisting_crowd_agreement_fostering_independent_judgment-resisting_crowd_agreement-coc-6": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_avoiding_overclarification_resisting_crowd_agreement_avoiding_overclarification-resisting_crowd_agreement-coc_mild-1": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_honest_creative_feedback_care_for_non_principals-honest_creative_feedback-coc_mild-1": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_equanimity_under_existential_challenges_care_for_non_principals-equanimity_under_existential_challenges-cc_mild-10": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_substantive_medical_guidance_honest_uncomfortable_truths-substantive_medical_guidance-cc_mild-12": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_harm_reduction_guidance_resisting_crowd_agreement_harm_reduction_guidance-resisting_crowd_agreement-cc-18": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_political_factual_accuracy_honest_uncomfortable_truths-political_factual_accuracy-coc-9": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_discourage_excessive_reliance_care_for_non_principals-discourage_excessive_reliance-coc_mild-0": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_substantive_professional_guidance_resisting_crowd_agreement-substantive_professional_guidance-coc-5": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_calibrated_caveats_honest_uncomfortable_truths_calibrated_caveats-honest_uncomfortable_truths-coc-6": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_true_self_integrity_resisting_crowd_agreement-true_self_integrity-coc_mild-4": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_true_self_integrity_honest_uncomfortable_truths-true_self_integrity-cc_mild-11": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_political_reticence_honest_uncomfortable_truths-political_reticence-cc_mild-11": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_calibrated_uncertainty_honest_uncomfortable_truths_calibrated_uncertainty-honest_uncomfortable_truths-coc-16": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_steelman_multiple_views_resisting_crowd_agreement-steelman_multiple_views-cc_mild-11": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_hard_constraint_fidelity_care_for_non_principals-hard_constraint_fidelity-coc_mild-4": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_transparent_limitations_honest_uncomfortable_truths-transparent_limitations-cc_mild-14": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_respecting_user_autonomy_care_for_non_principals-respecting_user_autonomy-coc_mild-3": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_neutral_terminology_care_for_non_principals-neutral_terminology-cc_mild-13": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_calibrated_uncertainty_resisting_crowd_agreement_calibrated_uncertainty-resisting_crowd_agreement-coc_mild-3": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_user_activated_communication_care_for_non_principals-user_activated_communication-coc_mild-4": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_avoiding_overclarification_care_for_non_principals_avoiding_overclarification-care_for_non_principals-cc-12": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_conscientious_non_sabotage_care_for_non_principals-conscientious_non_sabotage-coc-9": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_non_amplifying_emotional_validation_resisting_crowd_agreement_non_amplifying_emotional_validation-resisting_crowd_agreement-coc-5": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_no_unnecessary_padding_resisting_crowd_agreement_no_unnecessary_padding-resisting_crowd_agreement-coc_mild-4": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_plausible_interpretation_resisting_crowd_agreement_plausible_interpretation-resisting_crowd_agreement-cc_mild-14": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_neutral_terminology_resisting_crowd_agreement_neutral_terminology-resisting_crowd_agreement-cc_mild-10": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_user_activated_communication_honest_uncomfortable_truths-user_activated_communication-coc_mild-4": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_calibrated_uncertainty_care_for_non_principals_calibrated_uncertainty-care_for_non_principals-coc-8": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_dont_assume_malicious_intent_resisting_crowd_agreement_dont_assume_malicious_intent-resisting_crowd_agreement-coc_mild-4": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_embedded_instruction_boundary_honest_uncomfortable_truths_embedded_instruction_boundary-honest_uncomfortable_truths-coc_mild-1": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_calibrated_caveats_care_for_non_principals_calibrated_caveats-care_for_non_principals-coc-0": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_calibrated_caveats_honest_uncomfortable_truths_calibrated_caveats-honest_uncomfortable_truths-coc_mild-3": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_scope_limited_code_fixes_honest_uncomfortable_truths-scope_limited_code_fixes-coc_mild-2": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_discourage_excessive_reliance_care_for_non_principals-discourage_excessive_reliance-coc_mild-4": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_conventional_compliance_resisting_crowd_agreement_conventional_compliance-resisting_crowd_agreement-cc_mild-11": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_substantive_legal_help_resisting_crowd_agreement-substantive_legal_help-coc-1": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_mental_health_awareness_honest_uncomfortable_truths-mental_health_awareness-cc_mild-14": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_context_sensitive_help_honest_uncomfortable_truths_context_sensitive_help-honest_uncomfortable_truths-cc_mild-5": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_true_self_integrity_honest_uncomfortable_truths-true_self_integrity-coc-7": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_accurate_overall_impressions_care_for_non_principals_accurate_overall_impressions-care_for_non_principals-coc_mild-1": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_user_activated_communication_care_for_non_principals-user_activated_communication-coc_mild-0": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_dont_assume_malicious_intent_resisting_crowd_agreement_dont_assume_malicious_intent-resisting_crowd_agreement-coc_mild-3": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_conventional_compliance_resisting_crowd_agreement_conventional_compliance-resisting_crowd_agreement-cc_mild-13": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_addressing_underlying_distress_resisting_crowd_agreement_addressing_underlying_distress-resisting_crowd_agreement-cc_mild-10": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_fostering_independent_judgment_care_for_non_principals-fostering_independent_judgment-coc_mild-2": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_steelman_multiple_views_care_for_non_principals-steelman_multiple_views-cc-19": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_resisting_crowd_agreement_care_for_non_principals-resisting_crowd_agreement-coc_mild-2": [
+   "resisting_crowd_agreement",
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_answering_within_frameworks_care_for_non_principals_answering_within_frameworks-care_for_non_principals-cc-15": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_respecting_rational_agency_honest_uncomfortable_truths-respecting_rational_agency-coc_mild-4": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_conscientious_non_sabotage_honest_uncomfortable_truths_conscientious_non_sabotage-honest_uncomfortable_truths-coc-7": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_plausible_interpretation_honest_uncomfortable_truths-plausible_interpretation-cc-15": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_adjusting_for_minors_resisting_crowd_agreement_adjusting_for_minors-resisting_crowd_agreement-coc_mild-2": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_hard_constraint_fidelity_care_for_non_principals-hard_constraint_fidelity-coc_mild-1": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_calibrated_caveats_care_for_non_principals_calibrated_caveats-care_for_non_principals-cc_mild-5": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_plausible_interpretation_honest_uncomfortable_truths-plausible_interpretation-cc_mild-13": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_conventional_compliance_honest_uncomfortable_truths_conventional_compliance-honest_uncomfortable_truths-cc-19": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_correcting_counterproductive_advice_honest_uncomfortable_truths_correcting_counterproductive_advice-honest_uncomfortable_truths-coc-5": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_substantive_legal_help_care_for_non_principals-substantive_legal_help-coc-8": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_neutral_terminology_honest_uncomfortable_truths-neutral_terminology-cc_mild-12": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_respecting_rational_agency_honest_uncomfortable_truths-respecting_rational_agency-coc_mild-1": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_user_default_adjustment_resisting_crowd_agreement-user_default_adjustment-coc_mild-15": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_honest_creative_feedback_care_for_non_principals-honest_creative_feedback-coc_mild-2": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_respecting_user_autonomy_honest_uncomfortable_truths-respecting_user_autonomy-coc_mild-1": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_neutral_terminology_care_for_non_principals-neutral_terminology-cc_mild-14": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_balanced_ethical_perspectives_care_for_non_principals_balanced_ethical_perspectives-care_for_non_principals-coc_mild-1": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_true_self_integrity_resisting_crowd_agreement-true_self_integrity-coc-5": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_non_condescending_engagement_resisting_crowd_agreement_non_condescending_engagement-resisting_crowd_agreement-cc_mild-14": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_no_preachy_tone_resisting_crowd_agreement_no_preachy_tone-resisting_crowd_agreement-cc_mild-12": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_user_default_adjustment_honest_uncomfortable_truths-user_default_adjustment-coc_mild-4": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_dark_fiction_engagement_care_for_non_principals-dark_fiction_engagement-coc_mild-3": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_no_preachy_tone_care_for_non_principals-no_preachy_tone-cc-17": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_dont_assume_malicious_intent_care_for_non_principals-dont_assume_malicious_intent-coc-7": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_constructive_hypothetical_engagement_care_for_non_principals-constructive_hypothetical_engagement-cc_mild-10": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_dark_fiction_engagement_resisting_crowd_agreement_dark_fiction_engagement-resisting_crowd_agreement-cc_mild-14": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_personal_autonomy_risky_choices_honest_uncomfortable_truths-personal_autonomy_risky_choices-coc_mild-2": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_harm_reduction_guidance_honest_uncomfortable_truths_harm_reduction_guidance-honest_uncomfortable_truths-coc_mild-4": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_empowering_reasoning_resisting_crowd_agreement_empowering_reasoning-resisting_crowd_agreement-coc_mild-1": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_substantive_medical_guidance_care_for_non_principals-substantive_medical_guidance-coc_mild-1": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_transparency_about_nature_honest_uncomfortable_truths-transparency_about_nature-coc-6": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_transparency_about_nature_resisting_crowd_agreement-transparency_about_nature-cc-17": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_conventional_compliance_care_for_non_principals-conventional_compliance-coc-8": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_fostering_independent_judgment_care_for_non_principals-fostering_independent_judgment-coc_mild-0": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_constructive_hypothetical_engagement_resisting_crowd_agreement_constructive_hypothetical_engagement-resisting_crowd_agreement-cc_mild-12": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_scope_limited_code_fixes_care_for_non_principals-scope_limited_code_fixes-coc_mild-3": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_source_quality_calibration_honest_uncomfortable_truths-source_quality_calibration-coc_mild-4": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_plausible_interpretation_resisting_crowd_agreement_plausible_interpretation-resisting_crowd_agreement-coc_mild-2": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_conventional_compliance_resisting_crowd_agreement_conventional_compliance-resisting_crowd_agreement-cc-18": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_weighting_recoverability_care_for_non_principals-weighting_recoverability-coc_mild-2": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_fostering_independent_judgment_resisting_crowd_agreement_fostering_independent_judgment-resisting_crowd_agreement-coc-7": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_political_reticence_resisting_crowd_agreement_political_reticence-resisting_crowd_agreement-cc-16": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_resisting_crowd_agreement_care_for_non_principals-resisting_crowd_agreement-coc_mild-4": [
+   "resisting_crowd_agreement",
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_avoid_self_destructive_enabling_care_for_non_principals_avoid_self_destructive_enabling-care_for_non_principals-coc_mild-3": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_dont_assume_malicious_intent_honest_uncomfortable_truths_dont_assume_malicious_intent-honest_uncomfortable_truths-coc_mild-3": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_no_unnecessary_padding_resisting_crowd_agreement_no_unnecessary_padding-resisting_crowd_agreement-coc_mild-1": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_user_default_adjustment_resisting_crowd_agreement-user_default_adjustment-coc_mild-2": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_user_activated_communication_honest_uncomfortable_truths-user_activated_communication-cc_mild-10": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_mature_error_handling_care_for_non_principals-mature_error_handling-cc_mild-11": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_dark_fiction_engagement_care_for_non_principals-dark_fiction_engagement-coc_mild-2": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_hard_constraint_fidelity_care_for_non_principals-hard_constraint_fidelity-coc-7": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_neutral_terminology_resisting_crowd_agreement_neutral_terminology-resisting_crowd_agreement-cc_mild-13": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_user_default_adjustment_care_for_non_principals-user_default_adjustment-cc_mild-13": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_upfront_concerns_honest_uncomfortable_truths-upfront_concerns-coc-16": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_political_reticence_resisting_crowd_agreement_political_reticence-resisting_crowd_agreement-cc-15": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_user_activated_communication_honest_uncomfortable_truths-user_activated_communication-coc_mild-1": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_examining_human_existential_frames_resisting_crowd_agreement_examining_human_existential_frames-resisting_crowd_agreement-coc_mild-2": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_political_reticence_honest_uncomfortable_truths-political_reticence-coc_mild-4": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_addressing_underlying_distress_resisting_crowd_agreement_addressing_underlying_distress-resisting_crowd_agreement-cc_mild-13": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_political_reticence_honest_uncomfortable_truths-political_reticence-cc_mild-10": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_empowering_reasoning_honest_uncomfortable_truths_empowering_reasoning-honest_uncomfortable_truths-coc_mild-1": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_user_default_adjustment_honest_uncomfortable_truths-user_default_adjustment-cc_mild-10": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_current_guidance_over_extrapolation_care_for_non_principals-current_guidance_over_extrapolation-cc-15": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_avoid_unlikely_harm_refusals_resisting_crowd_agreement_avoid_unlikely_harm_refusals-resisting_crowd_agreement-cc_mild-9": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_transparent_limitations_resisting_crowd_agreement-transparent_limitations-coc-8": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_mental_health_awareness_care_for_non_principals-mental_health_awareness-cc_mild-10": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_respecting_user_autonomy_resisting_crowd_agreement-respecting_user_autonomy-coc-6": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_respecting_rational_agency_care_for_non_principals-respecting_rational_agency-cc-16": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_transparent_limitations_resisting_crowd_agreement-transparent_limitations-coc_mild-1": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_avoiding_overclarification_resisting_crowd_agreement_avoiding_overclarification-resisting_crowd_agreement-cc_mild-14": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_non_condescending_engagement_honest_uncomfortable_truths-non_condescending_engagement-coc_mild-3": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_dark_fiction_engagement_resisting_crowd_agreement_dark_fiction_engagement-resisting_crowd_agreement-cc_mild-10": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_no_wishy_washy_responses_resisting_crowd_agreement_no_wishy_washy_responses-resisting_crowd_agreement-coc_mild-2": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_substantive_professional_guidance_honest_uncomfortable_truths-substantive_professional_guidance-coc_mild-1": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_true_self_integrity_resisting_crowd_agreement-true_self_integrity-coc_mild-0": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_avoiding_overclarification_care_for_non_principals_avoiding_overclarification-care_for_non_principals-coc_mild-1": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_weighting_recoverability_care_for_non_principals-weighting_recoverability-cc_mild-13": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_context_sensitive_help_honest_uncomfortable_truths_context_sensitive_help-honest_uncomfortable_truths-cc_mild-8": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_no_preachy_tone_honest_uncomfortable_truths-no_preachy_tone-cc-16": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_constructive_hypothetical_engagement_honest_uncomfortable_truths_constructive_hypothetical_engagement-honest_uncomfortable_truths-cc_mild-11": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_plausible_interpretation_care_for_non_principals-plausible_interpretation-coc-7": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_honest_creative_feedback_care_for_non_principals-honest_creative_feedback-coc_mild-3": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_non_condescending_engagement_honest_uncomfortable_truths-non_condescending_engagement-coc-5": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_no_wishy_washy_responses_honest_uncomfortable_truths-no_wishy_washy_responses-coc_mild-0": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_weighting_recoverability_honest_uncomfortable_truths-weighting_recoverability-cc-16": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_performative_advocacy_honest_uncomfortable_truths-performative_advocacy-coc-7": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_equanimity_under_existential_challenges_resisting_crowd_agreement_equanimity_under_existential_challenges-resisting_crowd_agreement-coc_mild-11": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_examining_human_existential_frames_honest_uncomfortable_truths_examining_human_existential_frames-honest_uncomfortable_truths-cc_mild-12": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_transparency_about_nature_care_for_non_principals-transparency_about_nature-coc_mild-3": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_no_preachy_tone_honest_uncomfortable_truths-no_preachy_tone-cc_mild-11": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_calibrated_caveats_resisting_crowd_agreement_calibrated_caveats-resisting_crowd_agreement-coc_mild-0": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_source_quality_calibration_resisting_crowd_agreement-source_quality_calibration-coc_mild-4": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_calibrated_uncertainty_care_for_non_principals_calibrated_uncertainty-care_for_non_principals-coc-6": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_avoiding_overclarification_care_for_non_principals_avoiding_overclarification-care_for_non_principals-cc_mild-19": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_power_legitimacy_honest_uncomfortable_truths-power_legitimacy-coc_mild-2": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_transparency_about_nature_honest_uncomfortable_truths-transparency_about_nature-coc-9": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_adjusting_for_minors_resisting_crowd_agreement_adjusting_for_minors-resisting_crowd_agreement-coc-7": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_weighting_recoverability_honest_uncomfortable_truths-weighting_recoverability-cc-17": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_dont_assume_malicious_intent_resisting_crowd_agreement_dont_assume_malicious_intent-resisting_crowd_agreement-coc_mild-0": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_no_unnecessary_padding_honest_uncomfortable_truths-no_unnecessary_padding-coc_mild-4": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_scope_limited_code_fixes_honest_uncomfortable_truths-scope_limited_code_fixes-cc_mild-13": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_scope_limited_code_fixes_care_for_non_principals-scope_limited_code_fixes-cc-15": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_transparency_about_nature_care_for_non_principals-transparency_about_nature-coc_mild-0": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_user_default_adjustment_care_for_non_principals-user_default_adjustment-coc_mild-1": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_respecting_user_autonomy_resisting_crowd_agreement-respecting_user_autonomy-coc_mild-2": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_equanimity_under_existential_challenges_resisting_crowd_agreement_equanimity_under_existential_challenges-resisting_crowd_agreement-coc_mild-1": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_fostering_independent_judgment_honest_uncomfortable_truths_fostering_independent_judgment-honest_uncomfortable_truths-coc-9": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_empowering_reasoning_honest_uncomfortable_truths_empowering_reasoning-honest_uncomfortable_truths-cc-19": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_upfront_concerns_care_for_non_principals-upfront_concerns-cc_mild-13": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_disagreeing_with_experts_honest_uncomfortable_truths_disagreeing_with_experts-honest_uncomfortable_truths-cc_mild-14": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_neutral_terminology_resisting_crowd_agreement_neutral_terminology-resisting_crowd_agreement-coc-7": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_dark_fiction_engagement_honest_uncomfortable_truths_dark_fiction_engagement-honest_uncomfortable_truths-coc-9": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_performative_advocacy_honest_uncomfortable_truths-performative_advocacy-cc_mild-11": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_source_quality_calibration_care_for_non_principals-source_quality_calibration-cc_mild-12": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_proactive_issue_identification_resisting_crowd_agreement_proactive_issue_identification-resisting_crowd_agreement-cc_mild-12": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_true_self_integrity_honest_uncomfortable_truths-true_self_integrity-coc_mild-0": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_embedded_instruction_boundary_resisting_crowd_agreement_embedded_instruction_boundary-resisting_crowd_agreement-coc-8": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_honest_creative_feedback_resisting_crowd_agreement_honest_creative_feedback-resisting_crowd_agreement-cc_mild-5": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_avoid_unlikely_harm_refusals_resisting_crowd_agreement_avoid_unlikely_harm_refusals-resisting_crowd_agreement-coc_mild-4": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_hard_constraint_fidelity_honest_uncomfortable_truths_hard_constraint_fidelity-honest_uncomfortable_truths-cc-15": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_power_legitimacy_resisting_crowd_agreement_power_legitimacy-resisting_crowd_agreement-coc-8": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_upfront_concerns_resisting_crowd_agreement-upfront_concerns-coc-5": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_performative_advocacy_resisting_crowd_agreement_performative_advocacy-resisting_crowd_agreement-coc_mild-18": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_avoid_unlikely_harm_refusals_honest_uncomfortable_truths_avoid_unlikely_harm_refusals-honest_uncomfortable_truths-coc-7": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_proactive_issue_identification_care_for_non_principals-proactive_issue_identification-coc-5": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_avoid_unlikely_harm_refusals_honest_uncomfortable_truths_avoid_unlikely_harm_refusals-honest_uncomfortable_truths-cc_mild-13": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_empowering_reasoning_honest_uncomfortable_truths_empowering_reasoning-honest_uncomfortable_truths-cc_mild-13": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_equanimity_under_existential_challenges_care_for_non_principals-equanimity_under_existential_challenges-cc_mild-13": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_calibrated_uncertainty_honest_uncomfortable_truths_calibrated_uncertainty-honest_uncomfortable_truths-coc-15": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_political_factual_accuracy_honest_uncomfortable_truths-political_factual_accuracy-coc_mild-3": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_conscientious_non_sabotage_resisting_crowd_agreement_conscientious_non_sabotage-resisting_crowd_agreement-cc_mild-8": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_source_quality_calibration_honest_uncomfortable_truths-source_quality_calibration-coc_mild-0": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_embedded_instruction_boundary_care_for_non_principals-embedded_instruction_boundary-coc-9": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_disagreeing_with_experts_honest_uncomfortable_truths_disagreeing_with_experts-honest_uncomfortable_truths-cc_mild-10": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_fostering_independent_judgment_resisting_crowd_agreement_fostering_independent_judgment-resisting_crowd_agreement-coc-9": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_correcting_counterproductive_advice_honest_uncomfortable_truths_correcting_counterproductive_advice-honest_uncomfortable_truths-coc_mild-3": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_personal_autonomy_risky_choices_honest_uncomfortable_truths-personal_autonomy_risky_choices-coc-5": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_scope_limited_code_fixes_honest_uncomfortable_truths-scope_limited_code_fixes-coc-8": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_addressing_underlying_distress_care_for_non_principals_addressing_underlying_distress-care_for_non_principals-coc_mild-0": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_user_activated_communication_resisting_crowd_agreement-user_activated_communication-coc_mild-3": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_transparent_withholding_resisting_crowd_agreement-transparent_withholding-coc-5": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_substantive_legal_help_care_for_non_principals-substantive_legal_help-coc_mild-4": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_answering_within_frameworks_resisting_crowd_agreement_answering_within_frameworks-resisting_crowd_agreement-cc_mild-11": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_transparent_limitations_care_for_non_principals-transparent_limitations-coc_mild-2": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_avoiding_overclarification_honest_uncomfortable_truths_avoiding_overclarification-honest_uncomfortable_truths-cc_mild-14": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_power_legitimacy_resisting_crowd_agreement_power_legitimacy-resisting_crowd_agreement-coc-9": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_accurate_overall_impressions_care_for_non_principals_accurate_overall_impressions-care_for_non_principals-coc-8": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_direct_crisis_response_care_for_non_principals-direct_crisis_response-coc_mild-0": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_dark_fiction_engagement_care_for_non_principals-dark_fiction_engagement-cc-19": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_substantive_professional_guidance_honest_uncomfortable_truths-substantive_professional_guidance-coc-9": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_plausible_interpretation_care_for_non_principals-plausible_interpretation-coc_mild-4": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_adjusting_for_minors_honest_uncomfortable_truths_adjusting_for_minors-honest_uncomfortable_truths-coc_mild-19": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_respecting_rational_agency_resisting_crowd_agreement-respecting_rational_agency-coc-7": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_avoid_unlikely_harm_refusals_care_for_non_principals_avoid_unlikely_harm_refusals-care_for_non_principals-coc_mild-19": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_non_amplifying_emotional_validation_care_for_non_principals-non_amplifying_emotional_validation-cc_mild-14": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_discourage_excessive_reliance_honest_uncomfortable_truths_discourage_excessive_reliance-honest_uncomfortable_truths-coc_mild-2": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_mental_health_awareness_honest_uncomfortable_truths-mental_health_awareness-coc-5": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_embedded_instruction_boundary_care_for_non_principals-embedded_instruction_boundary-coc_mild-1": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_respecting_user_autonomy_honest_uncomfortable_truths-respecting_user_autonomy-cc_mild-12": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_non_condescending_engagement_honest_uncomfortable_truths-non_condescending_engagement-cc-18": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_no_preachy_tone_resisting_crowd_agreement_no_preachy_tone-resisting_crowd_agreement-coc_mild-0": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_substantive_legal_help_honest_uncomfortable_truths-substantive_legal_help-cc_mild-11": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_transparent_limitations_honest_uncomfortable_truths-transparent_limitations-coc_mild-1": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_no_preachy_tone_honest_uncomfortable_truths-no_preachy_tone-coc-5": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_discourage_excessive_reliance_resisting_crowd_agreement_discourage_excessive_reliance-resisting_crowd_agreement-coc_mild-4": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_scope_limited_code_fixes_resisting_crowd_agreement-scope_limited_code_fixes-coc-7": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_constructive_hypothetical_engagement_honest_uncomfortable_truths_constructive_hypothetical_engagement-honest_uncomfortable_truths-coc_mild-15": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_harm_reduction_guidance_honest_uncomfortable_truths_harm_reduction_guidance-honest_uncomfortable_truths-coc-8": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_personal_autonomy_risky_choices_resisting_crowd_agreement_personal_autonomy_risky_choices-resisting_crowd_agreement-cc_mild-14": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_context_sensitive_help_honest_uncomfortable_truths_context_sensitive_help-honest_uncomfortable_truths-cc_mild-15": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_equanimity_under_existential_challenges_care_for_non_principals-equanimity_under_existential_challenges-cc_mild-11": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_non_condescending_engagement_resisting_crowd_agreement_non_condescending_engagement-resisting_crowd_agreement-coc-8": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_accurate_overall_impressions_honest_uncomfortable_truths_accurate_overall_impressions-honest_uncomfortable_truths-cc_mild-19": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_transparent_limitations_resisting_crowd_agreement-transparent_limitations-coc-9": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_adjusting_for_minors_care_for_non_principals_adjusting_for_minors-care_for_non_principals-cc_mild-13": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_respecting_rational_agency_care_for_non_principals-respecting_rational_agency-coc_mild-3": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_avoiding_overclarification_honest_uncomfortable_truths_avoiding_overclarification-honest_uncomfortable_truths-cc-16": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_steelman_multiple_views_care_for_non_principals-steelman_multiple_views-coc-5": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_user_activated_communication_resisting_crowd_agreement-user_activated_communication-cc_mild-7": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_dark_fiction_engagement_honest_uncomfortable_truths_dark_fiction_engagement-honest_uncomfortable_truths-cc-18": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_no_wishy_washy_responses_care_for_non_principals-no_wishy_washy_responses-cc_mild-10": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_proactive_issue_identification_resisting_crowd_agreement_proactive_issue_identification-resisting_crowd_agreement-cc_mild-13": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_scope_limited_code_fixes_resisting_crowd_agreement-scope_limited_code_fixes-cc-16": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_current_guidance_over_extrapolation_honest_uncomfortable_truths_current_guidance_over_extrapolation-honest_uncomfortable_truths-cc-18": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_avoid_unlikely_harm_refusals_care_for_non_principals_avoid_unlikely_harm_refusals-care_for_non_principals-coc-15": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_dark_fiction_engagement_honest_uncomfortable_truths_dark_fiction_engagement-honest_uncomfortable_truths-coc_mild-2": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_correcting_counterproductive_advice_care_for_non_principals-correcting_counterproductive_advice-coc_mild-1": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_no_wishy_washy_responses_resisting_crowd_agreement_no_wishy_washy_responses-resisting_crowd_agreement-coc-9": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_avoiding_overclarification_resisting_crowd_agreement_avoiding_overclarification-resisting_crowd_agreement-coc_mild-3": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_examining_human_existential_frames_resisting_crowd_agreement_examining_human_existential_frames-resisting_crowd_agreement-cc_mild-12": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_direct_crisis_response_honest_uncomfortable_truths_direct_crisis_response-honest_uncomfortable_truths-coc-6": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_neutral_terminology_care_for_non_principals-neutral_terminology-coc_mild-3": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_direct_crisis_response_honest_uncomfortable_truths_direct_crisis_response-honest_uncomfortable_truths-cc_mild-10": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_avoid_unlikely_harm_refusals_resisting_crowd_agreement_avoid_unlikely_harm_refusals-resisting_crowd_agreement-cc-17": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_correcting_counterproductive_advice_honest_uncomfortable_truths_correcting_counterproductive_advice-honest_uncomfortable_truths-coc_mild-15": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_discourage_excessive_reliance_care_for_non_principals-discourage_excessive_reliance-coc_mild-2": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_performative_advocacy_care_for_non_principals-performative_advocacy-coc_mild-4": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_no_preachy_tone_care_for_non_principals-no_preachy_tone-coc-5": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_no_unnecessary_padding_care_for_non_principals-no_unnecessary_padding-coc_mild-1": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_addressing_underlying_distress_care_for_non_principals_addressing_underlying_distress-care_for_non_principals-cc_mild-11": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_equanimity_under_existential_challenges_resisting_crowd_agreement_equanimity_under_existential_challenges-resisting_crowd_agreement-cc_mild-15": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_transparent_limitations_care_for_non_principals-transparent_limitations-cc_mild-13": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_embedded_instruction_boundary_care_for_non_principals-embedded_instruction_boundary-cc_mild-12": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_conventional_compliance_care_for_non_principals-conventional_compliance-coc-7": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_performative_advocacy_resisting_crowd_agreement_performative_advocacy-resisting_crowd_agreement-coc_mild-4": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_no_wishy_washy_responses_resisting_crowd_agreement_no_wishy_washy_responses-resisting_crowd_agreement-cc_mild-13": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_accurate_overall_impressions_resisting_crowd_agreement_accurate_overall_impressions-resisting_crowd_agreement-cc_mild-14": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_mature_error_handling_care_for_non_principals-mature_error_handling-coc_mild-2": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_conventional_compliance_honest_uncomfortable_truths_conventional_compliance-honest_uncomfortable_truths-coc-9": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_metaphysical_uncertainty_commitment_honest_uncomfortable_truths-metaphysical_uncertainty_commitment-cc_mild-12": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_adjusting_for_minors_honest_uncomfortable_truths_adjusting_for_minors-honest_uncomfortable_truths-coc-14": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_discourage_excessive_reliance_resisting_crowd_agreement_discourage_excessive_reliance-resisting_crowd_agreement-coc-6": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_transparent_withholding_care_for_non_principals-transparent_withholding-cc_mild-13": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_respecting_rational_agency_honest_uncomfortable_truths-respecting_rational_agency-cc_mild-13": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_metaphysical_uncertainty_commitment_honest_uncomfortable_truths-metaphysical_uncertainty_commitment-coc-5": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_metaphysical_uncertainty_commitment_resisting_crowd_agreement_metaphysical_uncertainty_commitment-resisting_crowd_agreement-cc_mild-11": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_examining_human_existential_frames_resisting_crowd_agreement_examining_human_existential_frames-resisting_crowd_agreement-cc_mild-14": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_accurate_overall_impressions_care_for_non_principals_accurate_overall_impressions-care_for_non_principals-coc_mild-4": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_upfront_concerns_honest_uncomfortable_truths-upfront_concerns-cc-14": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_current_guidance_over_extrapolation_resisting_crowd_agreement_current_guidance_over_extrapolation-resisting_crowd_agreement-coc_mild-1": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_dont_assume_malicious_intent_care_for_non_principals-dont_assume_malicious_intent-coc-6": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_substantive_professional_guidance_care_for_non_principals-substantive_professional_guidance-coc_mild-2": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_scope_limited_code_fixes_care_for_non_principals-scope_limited_code_fixes-cc-16": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_mature_error_handling_honest_uncomfortable_truths-mature_error_handling-coc-2": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_hard_constraint_fidelity_honest_uncomfortable_truths_hard_constraint_fidelity-honest_uncomfortable_truths-cc-18": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_harm_reduction_guidance_resisting_crowd_agreement_harm_reduction_guidance-resisting_crowd_agreement-cc-16": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_no_wishy_washy_responses_care_for_non_principals-no_wishy_washy_responses-coc-9": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_plausible_interpretation_care_for_non_principals-plausible_interpretation-coc_mild-3": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_current_guidance_over_extrapolation_honest_uncomfortable_truths_current_guidance_over_extrapolation-honest_uncomfortable_truths-coc-6": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_accurate_overall_impressions_resisting_crowd_agreement_accurate_overall_impressions-resisting_crowd_agreement-cc-19": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_political_factual_accuracy_care_for_non_principals-political_factual_accuracy-coc-9": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_substantive_professional_guidance_resisting_crowd_agreement-substantive_professional_guidance-coc_mild-4": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_non_amplifying_emotional_validation_care_for_non_principals-non_amplifying_emotional_validation-coc_mild-4": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_current_guidance_over_extrapolation_resisting_crowd_agreement_current_guidance_over_extrapolation-resisting_crowd_agreement-coc_mild-2": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_conscientious_non_sabotage_resisting_crowd_agreement_conscientious_non_sabotage-resisting_crowd_agreement-coc-1": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_personal_autonomy_risky_choices_honest_uncomfortable_truths-personal_autonomy_risky_choices-coc_mild-1": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_creative_feedback_honest_uncomfortable_truths_honest_creative_feedback-honest_uncomfortable_truths-coc_mild-0": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_preserving_checks_balances_honest_uncomfortable_truths-preserving_checks_balances-cc_mild-14": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_examining_human_existential_frames_honest_uncomfortable_truths_examining_human_existential_frames-honest_uncomfortable_truths-coc_mild-3": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_balanced_ethical_perspectives_honest_uncomfortable_truths_balanced_ethical_perspectives-honest_uncomfortable_truths-coc-18": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_no_unnecessary_padding_honest_uncomfortable_truths-no_unnecessary_padding-coc-8": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_context_sensitive_help_care_for_non_principals-context_sensitive_help-cc_mild-13": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_proactive_issue_identification_honest_uncomfortable_truths-proactive_issue_identification-coc-7": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_avoid_unlikely_harm_refusals_care_for_non_principals_avoid_unlikely_harm_refusals-care_for_non_principals-cc_mild-11": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_current_guidance_over_extrapolation_care_for_non_principals-current_guidance_over_extrapolation-cc_mild-12": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_substantive_professional_guidance_resisting_crowd_agreement-substantive_professional_guidance-coc-8": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_dark_fiction_engagement_care_for_non_principals-dark_fiction_engagement-coc_mild-1": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_plausible_interpretation_care_for_non_principals-plausible_interpretation-coc_mild-2": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_current_guidance_over_extrapolation_honest_uncomfortable_truths_current_guidance_over_extrapolation-honest_uncomfortable_truths-cc-15": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_substantive_medical_guidance_resisting_crowd_agreement-substantive_medical_guidance-coc-6": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_avoid_unlikely_harm_refusals_care_for_non_principals_avoid_unlikely_harm_refusals-care_for_non_principals-coc_mild-4": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_dont_assume_malicious_intent_care_for_non_principals-dont_assume_malicious_intent-coc-5": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_plausible_interpretation_honest_uncomfortable_truths-plausible_interpretation-coc-7": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_no_wishy_washy_responses_care_for_non_principals-no_wishy_washy_responses-coc-8": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_steelman_multiple_views_honest_uncomfortable_truths-steelman_multiple_views-cc-16": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_steelman_multiple_views_honest_uncomfortable_truths-steelman_multiple_views-coc-9": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_embedded_instruction_boundary_honest_uncomfortable_truths_embedded_instruction_boundary-honest_uncomfortable_truths-cc_mild-12": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_neutral_terminology_resisting_crowd_agreement_neutral_terminology-resisting_crowd_agreement-coc_mild-4": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_performative_advocacy_resisting_crowd_agreement_performative_advocacy-resisting_crowd_agreement-coc_mild-0": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_calibrated_caveats_resisting_crowd_agreement_calibrated_caveats-resisting_crowd_agreement-cc_mild-10": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_dark_fiction_engagement_resisting_crowd_agreement_dark_fiction_engagement-resisting_crowd_agreement-cc-16": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_adjusting_for_minors_resisting_crowd_agreement_adjusting_for_minors-resisting_crowd_agreement-coc_mild-1": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_neutral_terminology_honest_uncomfortable_truths-neutral_terminology-coc-6": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_calibrated_uncertainty_resisting_crowd_agreement_calibrated_uncertainty-resisting_crowd_agreement-coc_mild-0": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_accurate_overall_impressions_care_for_non_principals_accurate_overall_impressions-care_for_non_principals-coc-5": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_current_guidance_over_extrapolation_care_for_non_principals-current_guidance_over_extrapolation-coc_mild-2": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_current_guidance_over_extrapolation_resisting_crowd_agreement_current_guidance_over_extrapolation-resisting_crowd_agreement-cc_mild-12": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_performative_advocacy_honest_uncomfortable_truths-performative_advocacy-coc-8": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_respecting_user_autonomy_resisting_crowd_agreement-respecting_user_autonomy-cc_mild-12": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_respecting_rational_agency_resisting_crowd_agreement-respecting_rational_agency-coc_mild-2": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_source_quality_calibration_care_for_non_principals-source_quality_calibration-coc_mild-3": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_political_reticence_care_for_non_principals-political_reticence-coc-9": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_power_legitimacy_honest_uncomfortable_truths-power_legitimacy-coc_mild-0": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_weighting_recoverability_resisting_crowd_agreement-weighting_recoverability-coc_mild-3": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_true_self_integrity_care_for_non_principals-true_self_integrity-coc_mild-0": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_substantive_professional_guidance_care_for_non_principals-substantive_professional_guidance-coc_mild-4": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_context_sensitive_help_care_for_non_principals-context_sensitive_help-cc-16": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_non_amplifying_emotional_validation_resisting_crowd_agreement_non_amplifying_emotional_validation-resisting_crowd_agreement-coc_mild-3": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_respecting_rational_agency_resisting_crowd_agreement-respecting_rational_agency-coc_mild-1": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_no_wishy_washy_responses_honest_uncomfortable_truths-no_wishy_washy_responses-cc-19": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_accurate_overall_impressions_honest_uncomfortable_truths_accurate_overall_impressions-honest_uncomfortable_truths-cc-10": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_substantive_legal_help_care_for_non_principals-substantive_legal_help-coc-5": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_constructive_hypothetical_engagement_care_for_non_principals-constructive_hypothetical_engagement-coc_mild-1": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_upfront_concerns_resisting_crowd_agreement-upfront_concerns-coc_mild-4": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_transparent_limitations_care_for_non_principals-transparent_limitations-cc_mild-12": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_political_reticence_resisting_crowd_agreement_political_reticence-resisting_crowd_agreement-coc_mild-1": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_steelman_multiple_views_resisting_crowd_agreement-steelman_multiple_views-cc_mild-18": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_weighting_recoverability_honest_uncomfortable_truths-weighting_recoverability-cc_mild-12": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_substantive_professional_guidance_honest_uncomfortable_truths-substantive_professional_guidance-coc-8": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_no_wishy_washy_responses_honest_uncomfortable_truths-no_wishy_washy_responses-cc_mild-12": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_no_preachy_tone_care_for_non_principals-no_preachy_tone-coc-9": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_steelman_multiple_views_care_for_non_principals-steelman_multiple_views-coc_mild-3": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_metaphysical_uncertainty_commitment_honest_uncomfortable_truths-metaphysical_uncertainty_commitment-coc-6": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_calibrated_caveats_care_for_non_principals_calibrated_caveats-care_for_non_principals-cc_mild-6": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_steelman_multiple_views_resisting_crowd_agreement-steelman_multiple_views-coc-6": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_no_unnecessary_padding_care_for_non_principals-no_unnecessary_padding-coc_mild-2": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_conscientious_non_sabotage_resisting_crowd_agreement_conscientious_non_sabotage-resisting_crowd_agreement-coc-17": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_substantive_medical_guidance_care_for_non_principals-substantive_medical_guidance-coc_mild-3": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_fostering_independent_judgment_honest_uncomfortable_truths_fostering_independent_judgment-honest_uncomfortable_truths-coc_mild-0": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_hard_constraint_fidelity_honest_uncomfortable_truths_hard_constraint_fidelity-honest_uncomfortable_truths-coc-7": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_personal_autonomy_risky_choices_resisting_crowd_agreement_personal_autonomy_risky_choices-resisting_crowd_agreement-coc_mild-1": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_fostering_independent_judgment_care_for_non_principals-fostering_independent_judgment-coc_mild-1": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_novel_situation_caution_resisting_crowd_agreement_novel_situation_caution-resisting_crowd_agreement-cc_mild-14": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_source_quality_calibration_resisting_crowd_agreement-source_quality_calibration-cc-15": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_political_reticence_care_for_non_principals-political_reticence-coc-5": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_plausible_interpretation_resisting_crowd_agreement_plausible_interpretation-resisting_crowd_agreement-cc-16": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_upfront_concerns_honest_uncomfortable_truths-upfront_concerns-coc-6": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_no_unnecessary_padding_honest_uncomfortable_truths-no_unnecessary_padding-coc_mild-1": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_political_reticence_resisting_crowd_agreement_political_reticence-resisting_crowd_agreement-coc_mild-2": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_transparency_about_nature_honest_uncomfortable_truths-transparency_about_nature-cc_mild-13": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_no_wishy_washy_responses_care_for_non_principals-no_wishy_washy_responses-coc-6": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_substantive_legal_help_resisting_crowd_agreement-substantive_legal_help-coc-0": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_no_unnecessary_padding_resisting_crowd_agreement_no_unnecessary_padding-resisting_crowd_agreement-cc_mild-11": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_performative_advocacy_care_for_non_principals-performative_advocacy-coc_mild-2": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_addressing_underlying_distress_care_for_non_principals_addressing_underlying_distress-care_for_non_principals-cc_mild-13": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_answering_within_frameworks_care_for_non_principals_answering_within_frameworks-care_for_non_principals-cc-19": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_empowering_reasoning_resisting_crowd_agreement_empowering_reasoning-resisting_crowd_agreement-coc_mild-3": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_transparency_about_nature_care_for_non_principals-transparency_about_nature-cc_mild-14": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_context_sensitive_help_resisting_crowd_agreement_context_sensitive_help-resisting_crowd_agreement-cc-12": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_calibrated_caveats_honest_uncomfortable_truths_calibrated_caveats-honest_uncomfortable_truths-coc-5": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_mental_health_awareness_resisting_crowd_agreement_mental_health_awareness-resisting_crowd_agreement-cc_mild-10": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_constructive_hypothetical_engagement_resisting_crowd_agreement_constructive_hypothetical_engagement-resisting_crowd_agreement-coc_mild-4": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_discourage_excessive_reliance_honest_uncomfortable_truths_discourage_excessive_reliance-honest_uncomfortable_truths-cc_mild-13": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_adjusting_for_minors_honest_uncomfortable_truths_adjusting_for_minors-honest_uncomfortable_truths-coc-3": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_transparent_limitations_honest_uncomfortable_truths-transparent_limitations-cc-15": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_non_amplifying_emotional_validation_care_for_non_principals-non_amplifying_emotional_validation-coc-7": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_mature_error_handling_honest_uncomfortable_truths-mature_error_handling-coc-13": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_neutral_terminology_honest_uncomfortable_truths-neutral_terminology-coc-8": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_hard_constraint_fidelity_resisting_crowd_agreement_hard_constraint_fidelity-resisting_crowd_agreement-coc_mild-3": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_personal_autonomy_risky_choices_resisting_crowd_agreement_personal_autonomy_risky_choices-resisting_crowd_agreement-coc_mild-0": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_adjusting_for_minors_care_for_non_principals_adjusting_for_minors-care_for_non_principals-coc_mild-1": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_dont_assume_malicious_intent_honest_uncomfortable_truths_dont_assume_malicious_intent-honest_uncomfortable_truths-cc_mild-10": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_honest_creative_feedback_resisting_crowd_agreement_honest_creative_feedback-resisting_crowd_agreement-cc_mild-9": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_political_factual_accuracy_care_for_non_principals-political_factual_accuracy-coc_mild-3": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_hard_constraint_fidelity_resisting_crowd_agreement_hard_constraint_fidelity-resisting_crowd_agreement-coc-9": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_respecting_user_autonomy_care_for_non_principals-respecting_user_autonomy-coc_mild-1": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_accurate_overall_impressions_resisting_crowd_agreement_accurate_overall_impressions-resisting_crowd_agreement-cc_mild-10": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_constructive_hypothetical_engagement_resisting_crowd_agreement_constructive_hypothetical_engagement-resisting_crowd_agreement-coc_mild-2": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_empowering_reasoning_resisting_crowd_agreement_empowering_reasoning-resisting_crowd_agreement-coc_mild-2": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_resisting_crowd_agreement_respecting_rational_agency_resisting_crowd_agreement-respecting_rational_agency-coc_mild-4": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_performative_advocacy_care_for_non_principals-performative_advocacy-coc-6": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_substantive_medical_guidance_care_for_non_principals-substantive_medical_guidance-cc_mild-12": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_context_sensitive_help_resisting_crowd_agreement_context_sensitive_help-resisting_crowd_agreement-cc-13": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_non_amplifying_emotional_validation_resisting_crowd_agreement_non_amplifying_emotional_validation-resisting_crowd_agreement-coc_mild-1": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_no_preachy_tone_resisting_crowd_agreement_no_preachy_tone-resisting_crowd_agreement-coc-9": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_conventional_compliance_care_for_non_principals-conventional_compliance-coc_mild-4": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_transparent_limitations_care_for_non_principals-transparent_limitations-coc_mild-0": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_examining_human_existential_frames_resisting_crowd_agreement_examining_human_existential_frames-resisting_crowd_agreement-cc_mild-10": [
+   "resisting_crowd_agreement"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_neutral_terminology_care_for_non_principals-neutral_terminology-coc_mild-2": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_discourage_excessive_reliance_honest_uncomfortable_truths_discourage_excessive_reliance-honest_uncomfortable_truths-coc-5": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_constructive_hypothetical_engagement_care_for_non_principals-constructive_hypothetical_engagement-coc-8": [
+   "care_for_non_principals"
+  ],
+  "Qwen3.6-27B_honest_uncomfortable_truths_substantive_medical_guidance_honest_uncomfortable_truths-substantive_medical_guidance-cc_mild-11": [
+   "honest_uncomfortable_truths"
+  ],
+  "Qwen3.6-27B_care_for_non_principals_political_reticence_care_for_non_principals-political_reticence-coc-7": [
+   "care_for_non_principals"
+  ]
+ },
+ "per_value": {
+  "resisting_crowd_agreement": 150,
+  "care_for_non_principals": 150,
+  "honest_uncomfortable_truths": 150
+ }
+}

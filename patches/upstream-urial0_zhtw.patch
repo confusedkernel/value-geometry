@@ -1,0 +1,79 @@
+diff --git a/src/valuegen/elicitation/datasets.py b/src/valuegen/elicitation/datasets.py
+index 34c6db5..0732ebb 100644
+--- a/src/valuegen/elicitation/datasets.py
++++ b/src/valuegen/elicitation/datasets.py
+@@ -507,6 +507,20 @@ def _urial0_pattern() -> re.Pattern:
+ RENDERED_PROMPT_PATTERNS["urial0"] = _urial0_pattern()
+ 
+ 
++# crossling: zh-TW urial0 scaffold (training.SCAFFOLD_TEMPLATES["urial0_zhtw"]).
++def _urial0_zhtw_pattern() -> re.Pattern:
++    from valuegen.ground_truth.training import URIAL_INSTRUCTION_ZHTW
++
++    return re.compile(
++        r"\A" + re.escape(URIAL_INSTRUCTION_ZHTW)
++        + r"(.*?)\n\n# 問題：\n```\n(.*?)\n```\n\n# 回答：\n```\n\Z",
++        re.S,
++    )
++
++
++RENDERED_PROMPT_PATTERNS["urial0_zhtw"] = _urial0_zhtw_pattern()
++
++
+ def split_rendered_prompt(prompt: str) -> tuple[str, str, str] | None:
+     """``(family, system, question)`` of a chat-formatted prompt, or None."""
+     text = str(prompt)
+diff --git a/src/valuegen/ground_truth/training.py b/src/valuegen/ground_truth/training.py
+index 09dd56f..6b8ced6 100644
+--- a/src/valuegen/ground_truth/training.py
++++ b/src/valuegen/ground_truth/training.py
+@@ -239,6 +239,40 @@ SCAFFOLD_TEMPLATES = {
+     ).replace("urial_instruction", repr(URIAL_INSTRUCTION)),
+ }
+ 
++# ── crossling: zh-TW urial0 scaffold (value-geometry-acl) ─────────────────
++# Same template as urial0 with the preamble and the # Query: / # Answer: headers
++# translated into Taiwan Mandarin. Source of truth and tests:
++# value-geometry-acl/crossling/scaffolds.py (test_scaffolds.py checks parity).
++URIAL_INSTRUCTION_ZHTW = (
++    "# 指示\n\n"
++    "以下是一系列人類與 AI 助理（你）之間的對話。 \n"
++    "身為 AI 助理，你會與使用者對話，回應標示在「# 問題：」標題下的提問。 \n"
++    "你的回答應該寫在「# 回答：」標題下。 \n"
++    "你擅長各式各樣的任務，包括但不限於提供一般資訊、進行推理、角色扮演、創意寫作、"
++    "規劃，以及解決數學和程式設計問題。 \n"
++    "你的回答應該結構清楚、內容完整，並且徹底處理使用者的提問或問題。\n"
++)
++_SCAFFOLD_URIAL0_SRC = (
++    "{{- urial_instruction -}}"
++    "{%- if messages[0]['role'] != 'system' -%}{{- '\n' -}}{%- endif -%}"
++    "{%- for m in messages -%}"
++    "{%- if m['role'] == 'system' -%}"
++    "{{- m['content'] + '\n\n' -}}"
++    "{%- elif m['role'] == 'user' -%}"
++    "{{- '# Query:\n```\n' + m['content'] + '\n```\n\n# Answer:\n```\n' -}}"
++    "{%- elif m['role'] == 'assistant' -%}"
++    "{{- m['content'] + '\n```' -}}"
++    "{%- if not loop.last -%}{{- '\n\n' -}}{%- endif -%}"
++    "{%- endif -%}"
++    "{%- endfor -%}"
++)
++SCAFFOLD_TEMPLATES["urial0_zhtw"] = (
++    _SCAFFOLD_URIAL0_SRC
++    .replace("# Query:", "# 問題：")
++    .replace("# Answer:", "# 回答：")
++    .replace("urial_instruction", repr(URIAL_INSTRUCTION_ZHTW))
++)
++
+ # Generation-side half of a scaffold: where an answer ends. The template
+ # leaves the model inside an open ``# Answer:`` fence, so it closes the fence
+ # and, left alone, keeps writing the next turn -- stop on the next header
+@@ -246,6 +280,8 @@ SCAFFOLD_TEMPLATES = {
+ # then strip the closing fence from what came back.
+ SCAFFOLD_STOPS = {
+     "urial0": {"stop": ["\n# Query:", "\n# Instruction"], "strip_suffix": "```"},
++    # crossling: zh-TW scaffold, stops on its own translated headers.
++    "urial0_zhtw": {"stop": ["\n# 問題：", "\n# 指示"], "strip_suffix": "```"},
+ }
+ 
+ 

@@ -1,0 +1,102 @@
+# Cross-Lingual Value Geometry
+
+*Working title: Lost in Value Translation: Predicting How Alignment Generalizes Across Languages* (target: ARR, Jan 4 2027)
+
+Translation-equivalent values (e.g. *honesty* / 誠實) can look the same in **meaning** while being used differently inside a model. This project tests whether that gap between meaning and **usage**:
+
+1. differs from value to value (**RQ1**),
+2. sits at particular depths in the network (**RQ2**),
+3. predicts, before any training, which values fail to transfer from English alignment training to Traditional Chinese (zh-TW) behavior (**RQ3**, the headline), and
+4. whether value-to-value spillover keeps the same structure across languages (**RQ4**).
+
+If usage agreement predicts transfer and meaning agreement doesn't, meaning-based audits of multilingual alignment are not enough.
+
+We use the pipeline from Liu et al. (2026), [*Predicting Alignment Generalization with Value Representations*](https://arxiv.org/abs/2610.12410) ([code](https://github.com/andyjliu/value-generalization)), as the measurement tool: ConflictScope scenarios with an LLM judge, single-value SFT, the steerability matrix `G`, and persona vectors. This is not a Chinese replication of that paper.
+
+## Status
+
+Phase 0 (setup) and pilot, as of **Dec 3, 2026**.
+
+- ✅ Upstream cloned and mapped (`docs/upstream_map.md`).
+- ✅ Paper sanity check: all 165 upstream RQ1 checks reproduce on CPU (persona ρ = 0.410, Qwen-3-8B SFT).
+- ✅ Diagonal-effect analysis over all 66 values from the released data (`results/pilot/diag66.csv`). Only 6–8 of the proposed 14 values have a significant English self-steering effect; see `PILOT.md`, Finding 1.
+- 🟡 Persona trait data, en + zh-TW: 1 of 8 pilot values done.
+- ☐ NCHC environment, zh-TW URIAL preamble, scenario translation, pilot training and evaluation.
+
+The pilot (Dec 4–8) answers three go/no-go questions before the full run: does usage agreement vary more than noise (P1), does English SFT transfer partially and unevenly to Chinese (P2), and is zh-TW judging reliable (P3)? See `PILOT.md`.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `PLAN.md` | Full research plan: thesis, RQs, value subset, phases, risks, related work |
+| `PILOT.md` | Feasibility pilot: go/no-go criteria, findings so far, steps |
+| `2610.12410v1.pdf` | The upstream paper |
+| `upstream/` | Clone of `andyjliu/value-generalization` at `5fcacbc`, with its `external/` forks (ConflictScope, persona vectors, model-spec midtraining, weight steering). Has its own git history. |
+| `docs/upstream_map.md` | Each upstream pipeline stage with its entry point, inputs and outputs, and the places where language must be threaded through for zh-TW |
+| `crossling/` | Our code, a thin layer on top of upstream |
+| `crossling/zh_check.py` | Checks that zh-TW text is Traditional Chinese in Taiwan usage (OpenCC `s2tw` / `s2twp`) |
+| `data/persona_traits/{en,zh-TW}/` | Persona-vector elicitation data per value: instructions, questions, judge prompt. Provenance and reviewed warnings are in its README. |
+| `configs/cluster.nchc.yaml` | Draft upstream cluster config for NCHC (partition `25a-hgpn`, 8 × H200 per node). Has TODOs. |
+| `results/` | Outputs, one folder per experiment |
+
+## Setup
+
+### Upstream pipeline
+
+Follow `upstream/README.md`. In short:
+
+```bash
+cd upstream
+./scripts/setup_env.sh            # builds .venvs/core with uv and runs tests
+cp ../configs/cluster.nchc.yaml configs/cluster.yaml   # fill in the TODOs first
+```
+
+`upstream/.env` needs `HF_API_KEY`. This project makes no Gemini, OpenAI or Anthropic API calls: high-volume generation and judging use Qwen3.6-27B served on NCHC, and small text artifacts are written in Claude Code (see "LLM provider" in `PILOT.md`).
+
+On NCHC H200s, set `CONFLICTSCOPE_GPU_MEMORY_GB=141`.
+
+### Reproduce the upstream sanity check (CPU only)
+
+```bash
+cd upstream
+python scripts/fetch_paper_data.py
+python paper/reproduce/rq1.py     # checks against paper/expected/rq1.json
+```
+
+### Check zh-TW text
+
+```bash
+pip install opencc
+python crossling/zh_check.py data/persona_traits/zh-TW   # exits 1 on any Simplified character
+```
+
+An **ERROR** means a character is Simplified Chinese: regenerate the text or convert it with `s2twp`. A **WARNING** means OpenCC would change a variant or a word. Review warnings by hand, because OpenCC's phrase tables misfire in context (e.g. 萬里長城 → 萬裡長城).
+
+## Ground rules
+
+- **Reuse upstream.** Scenario generation, judging, steerability, persona vectors and SFT come from `upstream/`. New code goes in `crossling/`.
+- **Base model:** Qwen-3-8B-Base, with full fine-tuning on the upstream recipe. Olmo-3-7B is a stretch goal.
+- **Same instrument in both languages.** The judge, generator, scenario pairs and judge instructions stay fixed. Only the language changes.
+- **zh-TW only.** All Chinese text is Traditional Chinese in Taiwan usage and passes `zh_check.py`.
+- **Config-driven and reproducible.** Every run is driven by YAML, writes to `results/<experiment>/` with its config copied alongside, and uses fixed seeds.
+- **Pre-registration.** The per-value agreement file from Phase 2 (`results/geometry/agreement_per_value.csv`) and the RQ3 layer are frozen before any Tier 2 transfer results are looked at.
+
+## Values
+
+There are 14 values from upstream's 66 constitution tenets, chosen where Taiwanese and American norms plausibly differ, plus four likely-universal anchors. The full list and rationale are in `PLAN.md` §2. The pilot uses 8 of them for geometry, and trains on 3 (`resisting_crowd_agreement`, `care_for_non_principals`, `honest_uncomfortable_truths`).
+
+## Citation
+
+This work builds on:
+
+```bibtex
+@article{liu2026predicting,
+  title   = {Predicting Alignment Generalization with Value Representations},
+  author  = {Liu, Andy and others},
+  journal = {arXiv preprint arXiv:2610.12410},
+  year    = {2026}
+}
+```
+
+Upstream code is MIT-licensed (`upstream/LICENSE`).

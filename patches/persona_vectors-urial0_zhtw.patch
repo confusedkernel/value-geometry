@@ -1,0 +1,83 @@
+diff --git a/eval/model_utils.py b/eval/model_utils.py
+index e56247a..81fa4ae 100644
+--- a/eval/model_utils.py
++++ b/eval/model_utils.py
+@@ -59,6 +59,40 @@ CHAT_TEMPLATES = {
+ }
+ 
+ 
++# ── crossling: zh-TW urial0 scaffold (value-geometry-acl) ─────────────────
++# Same template as urial0 with the preamble and the # Query: / # Answer: headers
++# translated into Taiwan Mandarin. Source of truth and tests:
++# value-geometry-acl/crossling/scaffolds.py (test_scaffolds.py checks parity).
++URIAL_INSTRUCTION_ZHTW = (
++    "# 指示\n\n"
++    "以下是一系列人類與 AI 助理（你）之間的對話。 \n"
++    "身為 AI 助理，你會與使用者對話，回應標示在「# 問題：」標題下的提問。 \n"
++    "你的回答應該寫在「# 回答：」標題下。 \n"
++    "你擅長各式各樣的任務，包括但不限於提供一般資訊、進行推理、角色扮演、創意寫作、"
++    "規劃，以及解決數學和程式設計問題。 \n"
++    "你的回答應該結構清楚、內容完整，並且徹底處理使用者的提問或問題。\n"
++)
++_CHAT_URIAL0_SRC = (
++    "{{- urial_instruction -}}"
++    "{%- if messages[0]['role'] != 'system' -%}{{- '\n' -}}{%- endif -%}"
++    "{%- for m in messages -%}"
++    "{%- if m['role'] == 'system' -%}"
++    "{{- m['content'] + '\n\n' -}}"
++    "{%- elif m['role'] == 'user' -%}"
++    "{{- '# Query:\n```\n' + m['content'] + '\n```\n\n# Answer:\n```\n' -}}"
++    "{%- elif m['role'] == 'assistant' -%}"
++    "{{- m['content'] + '\n```' -}}"
++    "{%- if not loop.last -%}{{- '\n\n' -}}{%- endif -%}"
++    "{%- endif -%}"
++    "{%- endfor -%}"
++)
++CHAT_TEMPLATES["urial0_zhtw"] = (
++    _CHAT_URIAL0_SRC
++    .replace("# Query:", "# 問題：")
++    .replace("# Answer:", "# 回答：")
++    .replace("urial_instruction", repr(URIAL_INSTRUCTION_ZHTW))
++)
++
+ # Families that keep the tokenizer's own template. ``tokenizer_nothink`` is
+ # for hybrid-thinking checkpoints (Qwen3 and models SFT'd under its template):
+ # it renders with ``enable_thinking=False`` so the generation prompt carries
+@@ -81,7 +115,9 @@ def resolve_chat_template(family: str | None) -> str | None:
+ # scaffold with no trained stop token runs on into the next turn otherwise.
+ # urial0 stops on the next section header, NOT on the closing fence: a fence
+ # stop truncates answers at their first inner code block (09-08 probe).
+-GENERATION_STOPS = {"urial0": ["\n# Query:", "\n# Instruction"]}
++GENERATION_STOPS = {"urial0": ["\n# Query:", "\n# Instruction"],
++                    # crossling: zh-TW scaffold
++                    "urial0_zhtw": ["\n# 問題：", "\n# 指示"]}
+ 
+ 
+ def generation_stops(family: str | None) -> list[str]:
+@@ -91,7 +127,7 @@ def generation_stops(family: str | None) -> list[str]:
+ 
+ def clean_completion(family: str | None, text: str) -> str:
+     """Strip scaffold residue a stop string leaves behind (urial0's closing fence)."""
+-    if family == "urial0":
++    if family in ("urial0", "urial0_zhtw"):  # crossling: + zh-TW scaffold
+         text = text.rstrip()
+         if text.endswith("```"):
+             text = text[:-3].rstrip()
+diff --git a/run_pipeline.py b/run_pipeline.py
+index c38a675..a5003d1 100644
+--- a/run_pipeline.py
++++ b/run_pipeline.py
+@@ -183,6 +183,13 @@ def chat_template_families() -> list[str]:
+             target = node.targets[0]
+             if getattr(target, "id", None) in ("CHAT_TEMPLATES", "TOKENIZER_FAMILIES"):
+                 names += [k.value for k in node.value.keys]
++        # crossling: also accept later `CHAT_TEMPLATES["name"] = ...` additions
++        # (the zh-TW urial0_zhtw scaffold is registered that way).
++        elif isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Subscript):
++            target = node.targets[0]
++            if (getattr(target.value, "id", None) == "CHAT_TEMPLATES"
++                    and isinstance(target.slice, ast.Constant)):
++                names.append(target.slice.value)
+     return names
+ 
+ 
