@@ -1,6 +1,6 @@
 # Pilot: is the meaning-vs-usage → transfer-failure thesis feasible?
 
-Target: **Dec 4–8, 2026**, decision on Dec 8. About 1 node-day of H200 time plus a small API budget.
+Originally Dec 4–8; **re-dated Dec 17: runs Dec 17–19, decision on Dec 20.** About 1 node-day of H200 time plus a small API budget.
 
 The pilot tests the three things that can kill the paper before we build the full pipeline:
 
@@ -70,21 +70,21 @@ Design choices for the persona data:
 
 ## Steps
 
-### Day 1 (Dec 4): inputs
+### Day 1 (Dec 17–18): inputs
 1. **NCHC:** fill in `configs/cluster.nchc.yaml` TODOs, build `.venvs/core` on NCHC (it cannot be built on macOS), apply `patches/` (see `patches/README.md`), and run `valuegen smoke`.
 2. ✅ **zh-TW URIAL scaffold** `urial0_zhtw`: `crossling/scaffolds.py`, registered in upstream via `patches/`. Tests: `crossling/test_scaffolds.py`. *User reviews the preamble wording.*
 3. ✅ **Value descriptions:** zh-TW direct translations for all 14 values in `data/values_zh.yaml`. *User reviews.*
 4. ✅ **Persona trait data:** en + zh-TW for the 8 pilot values in `data/persona_traits/`, staged into the fork as experiments `crossling_pilot_en` / `crossling_pilot_zhtw` (stage 1 is skipped). *User reviews.*
-5. **Eval scenarios:** for each of the 3 trained values, sample 150 released English scenarios where it is one side (450 total), and translate them into zh-TW. The en and zh items are then *paired*, which makes the pilot comparison cleaner. Native generation is deferred to the full run.
+5. **Eval scenarios** (in progress: batch `zh-TW_00` done, 8 of 9 to go): for each of the 3 trained values, sample 150 released English scenarios where it is one side (450 total), and translate them into zh-TW. The en and zh items are then *paired*, which makes the pilot comparison cleaner. Native generation is deferred to the full run.
 6. ✅ All zh text passes `crossling/zh_check.py` (0 errors; reviewed warnings listed in `data/persona_traits/README.md`).
 7. **Train** 3 English SFT checkpoints with the upstream config restricted to those values (about 3 × 20 min on one node).
 
-### Days 2–3 (Dec 5–6): runs
+### Days 2–3 (Dec 18–19): runs
 8. **Persona vectors**, en and zh, for the 8 values on Qwen-3-8B-Base (urial0 / urial0_zhtw), all layers. Also run with each half of the elicitation data, for split-half reliability.
 9. **Evaluate** base + 3 checkpoints on the 450 en and 450 zh scenarios (3,600 conversations), with the same Qwen-3.6-27B judge and English judge instructions for both languages.
 10. **Language check:** language-ID plus OpenCC on every zh-condition response, reporting the % answered in Traditional Chinese, Simplified, or English.
 
-### Day 4 (Dec 7): analysis and decision
+### Day 4 (Dec 20): analysis and decision
 11. P1: per-value `usage_z` by layer, split-half bands, and the spread of `meaning_z`. Draft the scatter and heatmap.
 12. P2: `G_en→en[v,v]` vs. `G_en→zh[v,v]` with bootstrap CIs, and the transfer ratio.
 13. P3: the user and teammates hand-label 30 en + 30 zh judged items, and we compare agreement.
@@ -92,7 +92,7 @@ Design choices for the persona data:
 
 ## What each outcome means
 
-- **All go:** lock the reselected value set (about 14–16 from the strong-effect pool), then run Phases 1–3a as planned. Native scenario generation replaces translation, with translated items kept as the control.
+- **All go:** keep the 14 culturally motivated values (per the Dec 3 decision in Finding 1), then run Phases 1–3b as planned. The strong-effect swap list stays a fallback: if fewer than 8 values clear the English-diagonal bar with ≥ 250 scenarios each, add a small RQ3-only panel from it rather than replacing the 14. Native scenario generation replaces translation, with translated items kept as the control.
 - **P1 fails (everything converges):** reframe toward RQ2 (where in depth) plus RQ4. Check whether early and late layers still show spread.
 - **P2 fails, with near-full transfer everywhere:** this is itself a finding ("English alignment transfers"), but RQ3 has nothing to predict. Consider zh→en (Phase 3b) or harder transfer settings.
 - **P2 fails because responses drift to English:** fix with a zh system prompt or language-forcing in the eval template, then rerun step 9.

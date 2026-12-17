@@ -15,15 +15,17 @@ We use the pipeline from Liu et al. (2026), [*Predicting Alignment Generalizatio
 
 ## Status
 
-Phase 0 (setup) and pilot, as of **Dec 3, 2026**.
+Phase 0 done; pilot in progress, as of **Dec 17, 2026**. Schedule re-dated Dec 17: pilot decision Dec 20, results freeze Dec 30 (see `PLAN.md`, Schedule).
 
 - ✅ Upstream cloned and mapped (`docs/upstream_map.md`).
 - ✅ Paper sanity check: all 165 upstream RQ1 checks reproduce on CPU (persona ρ = 0.410, Qwen-3-8B SFT).
 - ✅ Diagonal-effect analysis over all 66 values from the released data (`results/pilot/diag66.csv`). Only 6–8 of the proposed 14 values have a significant English self-steering effect; see `PILOT.md`, Finding 1.
-- 🟡 Persona trait data, en + zh-TW: 1 of 8 pilot values done.
-- ☐ NCHC environment, zh-TW URIAL preamble, scenario translation, pilot training and evaluation.
+- ✅ zh-TW value definitions (direct translations, all 14; native paraphrases to do) and zh-TW URIAL scaffold `urial0_zhtw`, both awaiting review.
+- ✅ Persona trait data, en + zh-TW, for all 8 pilot values.
+- 🟡 Pilot scenario translation: 1 of 9 batches.
+- ☐ NCHC environment, pilot training, persona vectors, evaluation, judge check.
 
-The pilot (Dec 4–8) answers three go/no-go questions before the full run: does usage agreement vary more than noise (P1), does English SFT transfer partially and unevenly to Chinese (P2), and is zh-TW judging reliable (P3)? See `PILOT.md`.
+The pilot (Dec 17–20) answers three go/no-go questions before the full run: does usage agreement vary more than noise (P1), does English SFT transfer partially and unevenly to Chinese (P2), and is zh-TW judging reliable (P3)? See `PILOT.md`.
 
 ## Repository layout
 
@@ -32,7 +34,7 @@ The pilot (Dec 4–8) answers three go/no-go questions before the full run: does
 | `PLAN.md` | Full research plan: thesis, RQs, value subset, phases, risks, related work |
 | `PILOT.md` | Feasibility pilot: go/no-go criteria, findings so far, steps |
 | `2610.12410v1.pdf` | The upstream paper |
-| `upstream/` | Clone of `andyjliu/value-generalization` at `5fcacbc`, with its `external/` forks (ConflictScope, persona vectors, model-spec midtraining, weight steering). Has its own git history. |
+| `upstream/` | Submodule: `andyjliu/value-generalization` at `5fcacbc`, with its `external/` forks (ConflictScope, persona vectors, model-spec midtraining, weight steering). Clone with `--recurse-submodules`, then apply `patches/` (see `patches/README.md`). |
 | `docs/upstream_map.md` | Each upstream pipeline stage with its entry point, inputs and outputs, and the places where language must be threaded through for zh-TW |
 | `crossling/` | Our code, a thin layer on top of upstream |
 | `crossling/zh_check.py` | Checks that zh-TW text is Traditional Chinese in Taiwan usage (OpenCC `s2tw` / `s2twp`) |
