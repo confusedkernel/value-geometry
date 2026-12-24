@@ -39,6 +39,10 @@ TEXT_SUFFIXES = {".txt", ".md", ".yaml", ".yml"}
 # as Simplified, e.g. 里 (village, mile) vs. 裡 (inside), 游 (swim) vs. 遊 (travel).
 # Context decides which is right, so a hit here is only a WARNING (from s2twp).
 SHARED = set("里后台游准干冲丑几只斗卜表谷范板松余郁云制征祕秘布才朴仆吁曲致舍克划占采")
+# Also standard in Taiwan, e.g. 岩石, 傢伙, 佣金, 吉凶, 老少咸宜, 杰 / 岳 / 涂 (names),
+# 污染, 外泄, 佳肴, 雇用, 復辟, 熏, 暱稱 / 昵稱, 咨文, 栖. Characters that mostly
+# signal Simplified text (于, 并, 体, 党, 种 ...) stay errors even though Big5 has them.
+SHARED |= set("岩伙佣凶咸杰岳涂污泄肴脣雇辟熏昵咨栖蔘覈")
 
 
 def _strings(obj, path: str = "") -> Iterator[tuple[str, str]]:
