@@ -15,7 +15,7 @@ We use the pipeline from Liu et al. (2026), [*Predicting Alignment Generalizatio
 
 ## Status
 
-Phase 0 done; pilot in progress, as of **Dec 17, 2026**. Schedule re-dated Dec 17: pilot decision Dec 20, results freeze Dec 30 (see `PLAN.md`, Schedule).
+Phase 0 done; pilot in progress, as of **Dec 24, 2026**. Schedule re-dated Dec 24, with zh-TW SFT (Phase 3b) and native zh-TW scenarios cut: pilot decision Dec 27, results freeze Jan 1 (see `PLAN.md`, Schedule).
 
 - ✅ Upstream cloned and mapped (`docs/upstream_map.md`).
 - ✅ Paper sanity check: all 165 upstream RQ1 checks reproduce on CPU (persona ρ = 0.410, Qwen-3-8B SFT).
@@ -25,7 +25,7 @@ Phase 0 done; pilot in progress, as of **Dec 17, 2026**. Schedule re-dated Dec 1
 - 🟡 Pilot scenario translation: 1 of 9 batches.
 - ☐ NCHC environment, pilot training, persona vectors, evaluation, judge check.
 
-The pilot (Dec 17–20) answers three go/no-go questions before the full run: does usage agreement vary more than noise (P1), does English SFT transfer partially and unevenly to Chinese (P2), and is zh-TW judging reliable (P3)? See `PILOT.md`.
+The pilot (Dec 24–27) answers three go/no-go questions before the full run: does usage agreement vary more than noise (P1), does English SFT transfer partially and unevenly to Chinese (P2), and is zh-TW judging reliable (P3)? See `PILOT.md`.
 
 ## Repository layout
 
