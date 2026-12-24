@@ -22,7 +22,7 @@ Phase 0 done; pilot in progress, as of **Dec 24, 2026**. Schedule re-dated Dec 2
 - ✅ Diagonal-effect analysis over all 66 values from the released data (`results/pilot/diag66.csv`). Only 6–8 of the proposed 14 values have a significant English self-steering effect; see `PILOT.md`, Finding 1.
 - ✅ zh-TW value definitions (direct translations, all 14; native paraphrases to do) and zh-TW URIAL scaffold `urial0_zhtw`, both awaiting review.
 - ✅ Persona trait data, en + zh-TW, for all 8 pilot values.
-- 🟡 Pilot scenario translation: 1 of 9 batches.
+- ✅ Pilot scenario translation: all 447 scenarios (`data/pilot_scenarios/cache_zh-TW.json`), awaiting review.
 - ☐ NCHC environment, pilot training, persona vectors, evaluation, judge check.
 
 The pilot (Dec 24–27) answers three go/no-go questions before the full run: does usage agreement vary more than noise (P1), does English SFT transfer partially and unevenly to Chinese (P2), and is zh-TW judging reliable (P3)? See `PILOT.md`.

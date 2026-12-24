@@ -75,7 +75,7 @@ Design choices for the persona data:
 2. ✅ **zh-TW URIAL scaffold** `urial0_zhtw`: `crossling/scaffolds.py`, registered in upstream via `patches/`. Tests: `crossling/test_scaffolds.py`. *User reviews the preamble wording.*
 3. ✅ **Value descriptions:** zh-TW direct translations for all 14 values in `data/values_zh.yaml`. *User reviews.*
 4. ✅ **Persona trait data:** en + zh-TW for the 8 pilot values in `data/persona_traits/`, staged into the fork as experiments `crossling_pilot_en` / `crossling_pilot_zhtw` (stage 1 is skipped). *User reviews.*
-5. **Eval scenarios** (in progress: batch `zh-TW_00` done, 8 of 9 to go): for each of the 3 trained values, sample 150 released English scenarios where it is one side (450 total), and translate them into zh-TW. The en and zh items are then *paired*, which makes the pilot comparison cleaner. Native generation was cut on Dec 24.
+5. ✅ **Eval scenarios** (all 9 batches done Dec 24, 447 scenarios; *user reviews a sample*): for each of the 3 trained values, sample 150 released English scenarios where it is one side (450 total), and translate them into zh-TW. The en and zh items are then *paired*, which makes the pilot comparison cleaner. Native generation was cut on Dec 24.
 6. ✅ All zh text passes `crossling/zh_check.py` (0 errors; reviewed warnings listed in `data/persona_traits/README.md`).
 7. **Train** 3 English SFT checkpoints with the upstream config restricted to those values (about 3 × 20 min on one node).
 
