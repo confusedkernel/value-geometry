@@ -1,9 +1,14 @@
-# NCHC cluster config for upstream valuegen (draft).
-# Copy to upstream/configs/cluster.yaml on NCHC, or point to it with
-# VALUEGEN_CLUSTER=<path>. Lines marked TODO need values confirmed on NCHC.
+# NCHC cluster config for upstream valuegen.
+# Template: the username and project ID are placeholders, so they stay out of
+# git. On NCHC, from the repo root (upstream/configs/cluster.yaml is gitignored):
+#   sed -e "s/__NCHC_USER__/$USER/g" -e "s/__NCHC_ACCOUNT__/<project id>/g" \
+#     configs/cluster.nchc.yaml > upstream/configs/cluster.yaml
+# Based on sacctmgr / sinfo output from Dec 26, 2026.
+# Not yet tested with a real job.
 #
-# Hardware: partition 25a-hgpn, ~151 shared nodes + 1 dedicated, 8 x H200 (141 GB) per node, 112 cores
-# (104 schedulable), ~1.9 TB RAM, x86_64.
+# Hardware: 8 x H200 (141 GB) per node, 112 cores, ~1.9 TB RAM. GPU partitions
+# are named by size (dev, 8gpus, 16gpus, ...); 25a-hgpn is the node name prefix.
+# Nodes are shared: sbatch --test-only accepts 1- and 8-GPU jobs on 8gpus.
 
 envs:
   default: .venvs/core
@@ -14,36 +19,31 @@ envs:
   msm: .venvs/msm
 
 paths:
-  repo: /TODO/path/to/value-geometry-acl/upstream   # TODO: absolute path on NCHC
-  # TODO: large project/work filesystem, not home. Waves of 8 tenets at 8B are
-  # ~16 GB each plus in-flight trainer saves, so leave ~300 GB of headroom.
-  finetune_root: /TODO/work/conflictscope-finetune
-  finetune_root_legacy: /TODO/work/conflictscope-finetune
+  # On /work, not /home: /home has a 100 GB quota and was 90% full.
+  repo: /work/__NCHC_USER__/value-geometry/upstream
+  finetune_root: /work/__NCHC_USER__/conflictscope-finetune
+  finetune_root_legacy: /work/__NCHC_USER__/conflictscope-finetune
   data: data
   slurm_logs: slurm_logs
 
 slurm:
-  mail_type: END
-  mail_user: TODO@example.com     # TODO
+  mail_type: NONE                 # set to END plus a real address for mail
+  mail_user: you@example.com
   gpu_type: H200
-  # Partition has ~151 shared 8-GPU nodes plus one dedicated node; the real
-  # limit is our per-user/QOS cap. TODO: set from `sacctmgr show qos`.
+  # Our cap, not the cluster's: the `normal` QOS allows 256 GPUs per user, but
+  # p_8gpus allows only 4 jobs at once (array elements count as jobs).
   max_concurrent_gpus: 16
   default_time: 1-00:00:00
   default_mem: 64G
-  # TODO: does NCHC have a CPU partition? If not, point cpu_partition at
-  # 25a-hgpn and set cpu_stage_gpus: 1.
-  cpu_partition: TODO
-  cpu_qos: TODO
-  cpu_stage_gpus: 0
-  gpu_partition: 25a-hgpn
-  # gpu_qos: TODO                 # set if the partition requires a QOS
-  account: TODO                   # NCHC project ID (e.g. the one shown by `sacctmgr show assoc user=$USER`)
-
-  # If NCHC hands out whole nodes (OverSubscribe=EXCLUSIVE), uncomment:
-  # request_gres: false
-  # request_mem: false
-  # gpus_per_node: 8
-  # partition_max_time:
-  #   25a-hgpn: "TODO"
+  # Our account is rejected on ngs62g (CPU nodes), so CPU stages run on the GPU
+  # partition and request one GPU each.
+  cpu_partition: 8gpus
+  cpu_qos: normal
+  cpu_stage_gpus: 1
+  # Both are required: upstream ignores gpu_partition when gpu_qos is unset.
+  gpu_partition: 8gpus
+  gpu_qos: normal                 # the only QOS on our account
+  account: __NCHC_ACCOUNT__
+  partition_max_time:
+    8gpus: "2-00:00:00"
   exclude: []
