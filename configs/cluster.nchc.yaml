@@ -4,11 +4,14 @@
 #   sed -e "s/__NCHC_USER__/$USER/g" -e "s/__NCHC_ACCOUNT__/<project id>/g" \
 #     configs/cluster.nchc.yaml > upstream/configs/cluster.yaml
 # Based on sacctmgr / sinfo output from Dec 26, 2026.
-# Not yet tested with a real job.
+# A 1-GPU test job ran on 8gpus; valuegen itself is not yet tested here.
+#
+# Before submitting, run: export SBATCH_CPUS_PER_GPU=12
+# Upstream requests no CPUs, so jobs otherwise get a single core.
 #
 # Hardware: 8 x H200 (141 GB) per node, 112 cores, ~1.9 TB RAM. GPU partitions
 # are named by size (dev, 8gpus, 16gpus, ...); 25a-hgpn is the node name prefix.
-# Nodes are shared: sbatch --test-only accepts 1- and 8-GPU jobs on 8gpus.
+# Nodes are shared. 8gpus takes 1 to 8 GPUs per job; dev needs at least 16.
 
 envs:
   default: .venvs/core
@@ -23,6 +26,10 @@ paths:
   repo: /work/__NCHC_USER__/value-geometry/upstream
   finetune_root: /work/__NCHC_USER__/conflictscope-finetune
   finetune_root_legacy: /work/__NCHC_USER__/conflictscope-finetune
+  # Downloaded weights go to node-local /tmp (28 TB per compute node). Each node
+  # downloads its own copy. Our trained checkpoints stay on /work, because
+  # training and eval jobs can land on different nodes.
+  node_local_hf_home: /tmp/__NCHC_USER__/hf
   data: data
   slurm_logs: slurm_logs
 
