@@ -1,0 +1,32 @@
+# 1-GPU variant of upstream/slurm_jobs/crossling_pilot_sft3-58a11bbf02c2/train_config.yaml
+# (the 4-GPU config that trained resisting_crowd_agreement). Same data, optimizer
+# math and global batch; only the memory layout changes so 8B full FT fits on one H200:
+#   - FSDP on one rank with CPU offload: fp32 master weights, grads and AdamW states
+#     live in host RAM (~131 GB); the GPU only holds one gathered layer + activations.
+#   - adamw_torch_fused runs the (CPU) optimizer step fused; same AdamW update.
+#   - activation checkpointing (fsdp_config) to keep bs 16 activations on the GPU.
+#   - per_device_train_batch_size 16 x grad accum 1 = global batch 16, as 2 x 2 x 4 GPUs.
+# Everything else is copied verbatim.
+learning_rate: 1.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 0.1
+num_train_epochs: 1
+val_fraction: 0.0
+max_length: 2048
+per_device_train_batch_size: 16
+gradient_accumulation_steps: 1
+per_device_eval_batch_size: 1
+gradient_checkpointing: false
+eval_strategy: 'no'
+use_peft: false
+save_strategy: 'no'
+save_only_model: true
+save_total_limit: 1
+dtype: float32
+bf16: true
+optim: adamw_torch_fused
+fsdp: full_shard offload auto_wrap
+fsdp_config: /home/tyleryeh47/tyler/value-geometry/crossling/slurm/fsdp_1gpu_offload.json
+report_to: none
+logging_steps: 10
+seed: 42
