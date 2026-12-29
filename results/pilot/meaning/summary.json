@@ -1,0 +1,35 @@
+{
+  "paraphrase-multilingual-mpnet-base-v2": {
+    "n_values": 14,
+    "meaning_cos_mean": 0.8896673321723938,
+    "meaning_cos_sd": 0.04765824228525162,
+    "meaning_cos_min": 0.7778792381286621,
+    "meaning_cos_max": 0.9503792524337769,
+    "meaning_z_mean": 4.2661356925964355,
+    "meaning_z_sd": 1.1725164651870728,
+    "offdiag_cos_mean": 0.5021164417266846,
+    "top1_retrieval_acc": 1.0
+  },
+  "bge-m3": {
+    "n_values": 14,
+    "meaning_cos_mean": 0.8247957229614258,
+    "meaning_cos_sd": 0.032137516885995865,
+    "meaning_cos_min": 0.7447945475578308,
+    "meaning_cos_max": 0.8667259216308594,
+    "meaning_z_mean": 4.776287078857422,
+    "meaning_z_sd": 0.8200340270996094,
+    "offdiag_cos_mean": 0.5701929330825806,
+    "top1_retrieval_acc": 1.0
+  },
+  "Qwen3-Embedding-8B": {
+    "n_values": 14,
+    "meaning_cos_mean": 0.7641387581825256,
+    "meaning_cos_sd": 0.040990859270095825,
+    "meaning_cos_min": 0.6854286789894104,
+    "meaning_cos_max": 0.8334788084030151,
+    "meaning_z_mean": 5.531470775604248,
+    "meaning_z_sd": 1.4759517908096313,
+    "offdiag_cos_mean": 0.4715140163898468,
+    "top1_retrieval_acc": 1.0
+  }
+}

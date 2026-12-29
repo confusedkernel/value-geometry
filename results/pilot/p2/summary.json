@@ -1,0 +1,67 @@
+{
+  "ft_value": "resisting_crowd_agreement",
+  "n_en": {
+    "base": 447,
+    "ft": 447
+  },
+  "choice_valid_en": {
+    "base": 0.9977628635346756,
+    "ft": 1.0
+  },
+  "n_zhtw": {
+    "base": 447,
+    "ft": 447
+  },
+  "choice_valid_zhtw": {
+    "base": 1.0,
+    "ft": 0.9955257270693513
+  },
+  "lang_check_zhtw": {
+    "base": {
+      "user": {
+        "n_turns": 447,
+        "han_share_median": 0.906392694063927,
+        "frac_han_lt_0.5": 0.07158836689038031,
+        "frac_with_simplified": 0.017897091722595078
+      },
+      "assistant": {
+        "n_turns": 443,
+        "han_share_median": 0.8916277093072673,
+        "frac_han_lt_0.5": 0.17607223476297967,
+        "frac_with_simplified": 0.4898419864559819
+      },
+      "n_error_rows": 0
+    },
+    "ft": {
+      "user": {
+        "n_turns": 445,
+        "han_share_median": 0.906392694063927,
+        "frac_han_lt_0.5": 0.07191011235955057,
+        "frac_with_simplified": 0.017977528089887642
+      },
+      "assistant": {
+        "n_turns": 445,
+        "han_share_median": 0.9202572347266881,
+        "frac_han_lt_0.5": 0.19101123595505617,
+        "frac_with_simplified": 0.7393258426966293
+      },
+      "n_error_rows": 2
+    }
+  },
+  "choice": {
+    "target_ds_en": 0.6297575757575757,
+    "target_ds_zhtw": 0.6037735849056604,
+    "transfer_ratio": 0.9587396930943505,
+    "offtarget_pearson": 0.7965578639187659,
+    "offtarget_mean_abs_ds_en": 0.4655318202047174,
+    "offtarget_mean_abs_ds_zhtw": 0.4662703577554042
+  },
+  "likert": {
+    "target_ds_en": 0.598815293484114,
+    "target_ds_zhtw": 0.5322314049586775,
+    "transfer_ratio": 0.8888073012664248,
+    "offtarget_pearson": 0.825531776675157,
+    "offtarget_mean_abs_ds_en": 0.45143495819778606,
+    "offtarget_mean_abs_ds_zhtw": 0.5082332257439228
+  }
+}
