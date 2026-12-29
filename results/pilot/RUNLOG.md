@@ -70,4 +70,4 @@ scaffold (`urial0` / `urial0_zhtw`), with the system prompt placed after the pre
 
 | Job | What | Node | Resources | Started | Status | Notes |
 |---|---|---|---|---|---|---|
-| 1157932 | `EVAL_TAG=eval_langsys LANG_SYS=1`: retrain `care_for_non_principals` + `honest_uncomfortable_truths` (checkpoints from 1156811 are gone), reuse the /work `resisting_crowd_agreement` checkpoint, eval 4 models × {en, zh-TW}, P2 | hgpn028 | 1 GPU, 200 GB, 12 h limit | 02:15 | 🔄 | Expected ~3–3.5 h: SFT ~2 h, eval ~1 h (8 runs). Outputs: `eval_langsys/`, `p2_langsys/`. The old `eval/` and `p2/` are kept for comparison |
+| 1157932 | `EVAL_TAG=eval_langsys LANG_SYS=1`: retrain `care_for_non_principals` + `honest_uncomfortable_truths` (checkpoints from 1156811 are gone), reuse the /work `resisting_crowd_agreement` checkpoint, eval 4 models × {en, zh-TW}, P2 | hgpn028 | 1 GPU, 200 GB, 12 h limit | 02:15–05:18 | ✅ COMPLETED, exit 0, /tmp scratch removed | 3 h 03 m: SFT cfnp 02:15–03:17, SFT hut 03:18–04:19, 8 evals 04:25–05:14, P2 to 05:18. Outputs: `eval_langsys/`, `p2_langsys/`. The old `eval/` and `p2/` are kept for comparison. Results: see REPORT.md, P2 (rerun) |

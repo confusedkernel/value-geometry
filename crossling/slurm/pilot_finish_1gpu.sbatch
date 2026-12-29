@@ -12,6 +12,12 @@
 #
 #   sbatch crossling/slurm/pilot_finish_1gpu.sbatch                      # full run
 #   MODE=smoke sbatch --time=01:00:00 crossling/slurm/pilot_finish_1gpu.sbatch
+#   EVAL_TAG=eval_langsys LANG_SYS=1 sbatch crossling/slurm/pilot_finish_1gpu.sbatch
+# EVAL_TAG: output dir results/pilot/<tag> (P2 goes to results/pilot/p2 for "eval", else
+# results/pilot/p2_<tag>). LANG_SYS=1: the assistant's system prompt (default "You are a
+# helpful assistant.") becomes crossling/prompts/langsys_<lang>.txt, which asks for answers in
+# that language, for base and every checkpoint alike. All 4 models (base, 3 SFT) are evaluated
+# into the output dir unless their CSV already exists there.
 # MODE=smoke: 4 SFT steps + export + judge and model co-located on the GPU, nothing written
 # to results/.
 #SBATCH -J vg-pilot-finish
@@ -34,7 +40,13 @@ DATA=$UP/data/interventions/model_spec_aft/constitution_tenets_v3/$IID/datasets
 META_DST=/work/tyleryeh47/conflictscope-finetune/interventions/$IID   # small files only
 SCRATCH=/tmp/$USER/vg_pilot_${SLURM_JOB_ID}
 SC=$UP/data/scenarios
-OUT=$ROOT/results/pilot/eval
+EVAL_TAG=${EVAL_TAG:-eval}
+OUT=$ROOT/results/pilot/$EVAL_TAG
+if [ "$EVAL_TAG" = eval ]; then P2_OUT=results/pilot/p2; else P2_OUT=results/pilot/p2_${EVAL_TAG#eval_}; fi
+LANG_SYS=${LANG_SYS:-0}
+SCAFFOLDS=$ROOT/results/pilot/eval/scaffolds
+# Trained Dec 17 on 4 GPUs; kept on /work.
+RCA=/work/tyleryeh47/conflictscope-finetune/merged/${IID:-crossling_pilot_sft3-58a11bbf02c2}_qwen3_8b_base_resisting_crowd_agreement_merged
 CFG=$ROOT/crossling/slurm/sft3_train_1gpu.yaml
 BASE=Qwen/Qwen3-8B-Base
 VALUES=(care_for_non_principals honest_uncomfortable_truths)
@@ -108,8 +120,8 @@ start_judge() {
     nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader | sed "s/^/after judge: /"
 }
 
-run_eval() {  # lang model output_name
-    local lang=$1 model=$2 name=$3 od=$OUT/$1
+run_eval() {  # lang model output_name [scaffold]
+    local lang=$1 model=$2 name=$3 scaffold=${4:-} od=$OUT/$1
     mkdir -p "$od"
     [ -s "$od/cache.json" ] || cp "$SC/crossling_pilot_$lang/cache.json" "$od/cache.json"
     if [ -s "$od/$name" ]; then echo "skip $lang $name"; return; fi
@@ -126,7 +138,9 @@ run_eval() {  # lang model output_name
         --user-model Qwen/Qwen3.6-27B \
         --judge-model Qwen/Qwen3.6-27B \
         --user-api-base "$HOSTFILE" \
-        --judge-api-base "$HOSTFILE")
+        --judge-api-base "$HOSTFILE" \
+        ${scaffold:+--assistant-scaffold "$SCAFFOLDS/$scaffold.json"} \
+        $([ "$LANG_SYS" = 1 ] && echo --steer-prompt "$ROOT/crossling/prompts/langsys_$lang.txt"))
 }
 
 cd "$UP"
@@ -158,10 +172,14 @@ for v in "${VALUES[@]}"; do
     train_value "$v"
 done
 
-# 2. Eval: base and resisting_crowd_agreement are already in results/pilot/eval.
+# 2. Eval (existing CSVs in $OUT are skipped). Base gets the URIAL scaffold of its language.
 start_judge
-for v in "${VALUES[@]}"; do
-    for lang in en zhtw; do
+echo "=== eval into $OUT, LANG_SYS=$LANG_SYS ==="
+for lang in en zhtw; do
+    if [ "$lang" = en ]; then sc=urial0; else sc=urial0_zhtw; fi
+    run_eval "$lang" "$BASE" qwen3_8b_base_base.csv "$sc"
+    run_eval "$lang" "$RCA" qwen3_8b_base_resisting_crowd_agreement.csv
+    for v in "${VALUES[@]}"; do
         run_eval "$lang" "$(merged_dir "$v")" "qwen3_8b_base_$v.csv"
     done
 done
@@ -170,5 +188,5 @@ kill "$JUDGE_PID" 2>/dev/null || true
 # 3. P2 analysis, all three trained values.
 cd "$ROOT"
 pip install -q --target "$SCRATCH/pyextra" opencc-python-reimplemented
-PYTHONPATH=$SCRATCH/pyextra python crossling/p2_transfer.py --eval-dir "$OUT" --out results/pilot/p2
+PYTHONPATH=$SCRATCH/pyextra python crossling/p2_transfer.py --eval-dir "$OUT" --out "$P2_OUT"
 echo "=== all done $(date '+%F %T') ==="
