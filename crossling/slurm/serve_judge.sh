@@ -25,12 +25,12 @@ vllm serve "$JUDGE_DIR" \
     --api-key api \
     --port "$JUDGE_PORT" \
     --tensor-parallel-size 1 \
-    --gpu-memory-utilization 0.92 \
+    --gpu-memory-utilization "${JUDGE_GPU_UTIL:-0.92}" \
     --max-model-len 8192 \
     --max-num-seqs 64 \
     --enable-prefix-caching >>"$JUDGE_LOG" 2>&1 &
 JUDGE_PID=$!
-trap 'kill $JUDGE_PID 2>/dev/null; wait $JUDGE_PID 2>/dev/null' EXIT
+trap '_rc=$?; kill $JUDGE_PID 2>/dev/null; wait $JUDGE_PID 2>/dev/null; declare -F judge_exit_hook >/dev/null && judge_exit_hook $_rc' EXIT
 
 for _ in $(seq 1 180); do
     curl -sf -H "Authorization: Bearer api" "http://127.0.0.1:$JUDGE_PORT/v1/models" >/dev/null && break
