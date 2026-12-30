@@ -49,15 +49,17 @@ def main() -> None:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--values", nargs="+", default=VALUES,
                     help="values to compare (default: the 8 pilot values)")
+    ap.add_argument("--exp-prefix", default="crossling_pilot",
+                    help="experiments <prefix>_{en,zhtw}[_half0|_half1]")
     args = ap.parse_args()
     values = args.values
 
     import pandas as pd
 
-    en, zh = load(args.vec_root, "crossling_pilot_en", values), load(args.vec_root, "crossling_pilot_zhtw", values)
+    en, zh = load(args.vec_root, f"{args.exp_prefix}_en", values), load(args.vec_root, f"{args.exp_prefix}_zhtw", values)
     if en is None or zh is None:
         raise SystemExit("full-data vectors missing")
-    halves = {k: load(args.vec_root, f"crossling_pilot_{k}", values)
+    halves = {k: load(args.vec_root, f"{args.exp_prefix}_{k}", values)
               for k in ("en_half0", "en_half1", "zhtw_half0", "zhtw_half1")}
 
     V, L, _ = en.shape

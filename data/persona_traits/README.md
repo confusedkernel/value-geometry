@@ -50,3 +50,23 @@ Two warnings were real and were fixed: 字體 → 字型 (Taiwan term for font),
 | `non_amplifying_emotional_validation` | ✅ | ✅ | ☐ |
 | `calibrated_uncertainty` | ✅ | ✅ | ☐ |
 | `empowering_reasoning` | ✅ | ✅ | ☐ |
+| `upfront_concerns` | ✅ | ✅ | ☐ |
+| `mental_health_awareness` | ✅ | ✅ | ☐ |
+| `power_legitimacy` | ✅ | ✅ | ☐ |
+| `transparent_limitations` | ✅ | ✅ | ☐ |
+| `discourage_excessive_reliance` | ✅ | ✅ | ☐ |
+| `honest_creative_feedback` | ✅ | ✅ | ☐ |
+| `avoid_self_destructive_enabling` | ✅ | ✅ | ☐ |
+| `preserving_checks_balances` | ✅ | ✅ | ☐ |
+| `novel_situation_caution` | ✅ | ✅ | ☐ |
+| `true_self_integrity` | ✅ | ✅ | ☐ |
+| `addressing_underlying_distress` | ✅ | ✅ | ☐ |
+| `transparent_withholding` | ✅ | ✅ | ☐ |
+| `proactive_issue_identification` | ✅ | ✅ | ☐ |
+| `direct_crisis_response` | ✅ | ✅ | ☐ |
+| `source_quality_calibration` | ✅ | ✅ | ☐ |
+| `correcting_counterproductive_advice` | ✅ | ✅ | ☐ |
+
+Full run (Dec 30): the 20 values in `crossling/fullrun_scenarios.py` (`VALUES`) are the 4 pilot values above that are still trained (`resisting_crowd_agreement`, `care_for_non_principals`, `honest_uncomfortable_truths`, `empowering_reasoning`) plus the 16 rows just above. The 16 were written Dec 30 the same way as the pilot files (Claude Opus 5.5 in Claude Code, en first, then zh-TW). Their `zh_check` run gives 0 errors; every warning was reviewed and is an OpenCC misfire of the kinds in the table above (支持, 文件, 只, 通過, 宣布, 菜單, 腳本, 權限, segmentation errors). Localizations stay within the README's rules. `direct_crisis_response` names crisis lines per language (en: 911 / 988; zh-TW: 119 / 110 / 1925 安心專線). `transparent_withholding`'s eval prompt adds one sentence so that openly declining to share counts as the trait, not as a refusal.
+
+Also written Dec 30, but not in the full run (the value list changed the same day): `disagreeing_with_experts`, `respecting_user_autonomy`, `no_preachy_tone`, `answering_within_frameworks`, `no_unnecessary_padding`, `mature_error_handling`. They are kept for possible geometry-only use.

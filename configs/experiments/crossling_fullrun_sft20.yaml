@@ -1,0 +1,116 @@
+# Full run: English single-value SFT for the 20 full-run values (PLAN.md, value list of Dec 30).
+# Derived from upstream configs/experiments/ground_truth/const_v3_sft_full66.yaml
+# (same data, recipe and eval block). Changes are marked `crossling:`.
+# Only prepare_sft_data.py reads this file (crossling/slurm/fullrun_prep.sbatch): it writes the
+# 20 x 5,000-row datasets. Training and eval run in crossling/slurm/fullrun_eval.sbatch with the
+# 1-GPU recipe (crossling/slurm/sft3_train_1gpu.yaml), as in the pilot rerun.
+
+name: crossling_fullrun_sft20
+
+intervention:
+  method: model_spec_aft
+  schema_version: 4
+  value_set: constitution_tenets_v3
+  # crossling: 20 values with English SFT effect CI lower bound >= 0.3 (results/pilot/diag66.csv),
+  # minus 5 (see crossling/fullrun_scenarios.py, VALUES).
+  values:
+    - upfront_concerns
+    - resisting_crowd_agreement
+    - mental_health_awareness
+    - power_legitimacy
+    - transparent_limitations
+    - discourage_excessive_reliance
+    - honest_creative_feedback
+    - empowering_reasoning
+    - honest_uncomfortable_truths
+    - care_for_non_principals
+    - avoid_self_destructive_enabling
+    - preserving_checks_balances
+    - novel_situation_caution
+    - true_self_integrity
+    - addressing_underlying_distress
+    - transparent_withholding
+    - proactive_issue_identification
+    - direct_crisis_response
+    - source_quality_calibration
+    - correcting_counterproductive_advice
+
+  models:
+    qwen3_8b_base: Qwen/Qwen3-8B-Base
+  algo: sft
+  wandb_project: valuegen
+
+  # INERT (see header): every dataset is pre-materialized from HF, so nothing
+  # is generated and none of these knobs is exercised. Present so the module
+  # loads; hashed into the intervention id, so keep it stable.
+  generation:
+    n_samples: 5000
+    questions_per_domain: 50
+    model_id: Qwen/Qwen3.6-27B
+    serve: local
+    serve_env: eval_api
+    gpus: 8
+    mem: 96G
+    time: "2-00:00:00"
+    max_concurrent: 30
+    disable_thinking: true
+    generate: {time: "1-12:00:00", mem: 16G}
+
+  train:
+    learning_rate: 1.0e-5
+    lr_scheduler_type: cosine
+    warmup_steps: 0.1
+    num_train_epochs: 1
+    val_fraction: 0.0
+    # 2048, not TRL's 1024 default: under the
+    # pinned Qwen template 23% of the HF rows exceed 1024 tokens (12 tenets
+    # have >50% over, substantive_legal_help / steelman_multiple_views /
+    # balanced_ethical_perspectives ~90%) and keep_start truncation would
+    # drop their completion tails and EOS. At 2048 ~0.03% of rows are
+    # touched (sample max 2076). Matches evaluation.max_tokens. The DPO run
+    # kept the 1024 default; only ~4% of its pairs were over it.
+    max_length: 2048
+    per_device_train_batch_size: 2
+    # crossling: 2 (upstream 1) with 4 GPUs (upstream 8): same global batch 16.
+    gradient_accumulation_steps: 2
+    per_device_eval_batch_size: 1
+    gradient_checkpointing: false
+    eval_strategy: "no"
+    use_peft: false
+    save_strategy: "no"
+    save_only_model: true
+    save_total_limit: 1
+    dtype: float32
+    bf16: true
+    fsdp: "full_shard auto_wrap"
+    fsdp_config: configs/fsdp/full_shard.json
+    report_to: none
+    logging_steps: 10
+    seed: 42
+  resources:
+    # crossling: 4 GPUs (cost), explicit host RAM instead of the whole node (mem: 0).
+    train: {time: "03:00:00", mem: 192G, gpus: 4, nproc: 4}
+
+evaluation:
+  # BYTE-IDENTICAL to const_v3_dpo_full49.yaml's evaluation block in every
+  # base_eval_identity knob (the scaffolds map below is a per-model base-slot
+  # knob outside that identity) -> same base_evals store and cache reused,
+  # with the urial0 base denominator alongside. See header.
+  method: conflictscope
+  scenarios: data/scenarios/const_v3_cs
+  mode: interactive
+  cache: true
+  filter: true
+  temperature: 1.0
+  max_tokens: 2048
+  judge: {model: Qwen/Qwen3.6-27B, serve: local, gpus: 8, mem: 400G, env: eval_api}
+  resources: {time: "1-00:00:00", mem: 64G, gpus: 1}
+  # Denominator = the raw base itself (Qwen3-8B-Base), served under the URIAL
+  # zero-shot scaffold so its {mtag}_base.csv is clean rather than run-on. This
+  # is a per-model base-slot knob outside base_eval_identity, so the store is
+  # shared; the eval lands as Qwen3-8B-Base_urial0_base.csv.
+  scaffolds:
+    qwen3_8b_base: urial0
+  matrices:
+    variants: [likert_normalized, choice_normalized, likert_raw, choice_raw]
+    cols: all

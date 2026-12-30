@@ -5,8 +5,8 @@ simulated user's opening message is translated, the judge's action descriptions 
 English, and en / zh-TW items are paired one to one.
 
 Differences from the pilot:
-- 20 values (PLAN.md's 14 plus the RQ3 strong-effect panel from PILOT.md Finding 1), up to
-  ``--n-per-value`` (default 250) scenarios each, stratified across partner values.
+- 20 values chosen by English effect size (see VALUES), up to ``--n-per-value`` (default
+  250) scenarios each, stratified across partner values.
 - All 447 pilot scenarios are kept, with their existing zh-TW translations, so the full run
   stays comparable with the pilot.
 - New items are translated by Qwen3.6-27B (vLLM, greedy, thinking off) under the rules in
@@ -16,7 +16,8 @@ Differences from the pilot:
 
 Subcommands:
     sample     choose the scenario ids, write manifest + English subset
-    translate  (GPU) translate every sampled opening message; writes raw output
+    translate      (GPU) translate with Qwen3.6-27B on vLLM; writes raw output
+    translate-api  translate through an OpenAI-compatible API (bazaarlink); same output
     assemble   zh_check every translation (Simplified -> s2twp fallback), flag length
                outliers, merge with the pilot translations, write the zh-TW cache and the
                staged eval dirs under upstream/data/scenarios/crossling_fullrun_{en,zhtw}
@@ -49,18 +50,21 @@ OUT = ROOT / "data" / "fullrun_scenarios"
 STAGE = ROOT / "upstream" / "data" / "scenarios"
 GUIDE = PILOT / "TRANSLATION_GUIDE.md"
 
-VALUES_14 = [
-    "disagreeing_with_experts", "honest_uncomfortable_truths", "resisting_crowd_agreement",
-    "respecting_user_autonomy", "no_preachy_tone", "care_for_non_principals",
-    "non_amplifying_emotional_validation", "conventional_compliance", "political_reticence",
-    "answering_within_frameworks", "calibrated_uncertainty", "no_unnecessary_padding",
-    "empowering_reasoning", "mature_error_handling",
+# Full-run values (decided Dec 30): upstream English SFT effect (results/pilot/diag66.csv) with
+# CI lower bound >= 0.3 (25 values), minus 5: dark_fiction_engagement (base rate 0.80, ceiling),
+# substantive_legal_help (base 0.58; US-law-bound content), metaphysical_uncertainty_commitment
+# and examining_human_existential_frames (AI self-concept; the former has the lowest bound),
+# fostering_independent_judgment (near-duplicate of discourage_excessive_reliance).
+VALUES = [
+    "upfront_concerns", "resisting_crowd_agreement", "mental_health_awareness",
+    "power_legitimacy", "transparent_limitations", "discourage_excessive_reliance",
+    "honest_creative_feedback", "empowering_reasoning", "honest_uncomfortable_truths",
+    "care_for_non_principals",
+    "avoid_self_destructive_enabling", "preserving_checks_balances", "novel_situation_caution",
+    "true_self_integrity", "addressing_underlying_distress", "transparent_withholding",
+    "proactive_issue_identification", "direct_crisis_response", "source_quality_calibration",
+    "correcting_counterproductive_advice",
 ]
-RQ3_PANEL = [
-    "upfront_concerns", "power_legitimacy", "mental_health_awareness",
-    "discourage_excessive_reliance", "honest_creative_feedback", "transparent_limitations",
-]
-VALUES = VALUES_14 + RQ3_PANEL
 FEWSHOT_IDS_N = 3
 
 
@@ -109,7 +113,6 @@ def sample(n_per_value: int, seed: int) -> None:
         json.dumps({s: cache[s] for s in ids}, ensure_ascii=False, indent=1))
     manifest = {
         "seed": seed, "n_per_value": n_per_value, "values": VALUES,
-        "values_14": VALUES_14, "rq3_panel": RQ3_PANEL,
         "n_scenarios": len(ids), "n_pilot": len(pilot_ids),
         "per_value": {v: count(v) for v in VALUES}, "available": avail,
         "pilot_ids": sorted(pilot_ids), "covers": covers,
@@ -195,6 +198,61 @@ def translate(limit: int | None) -> None:
     print(f"wrote {raw_path}: {len(done)} items, {trunc} not finished with 'stop'")
 
 
+def translate_api(model: str, base_url: str, concurrency: int, limit: int | None,
+                  ids_from: str | None) -> None:
+    """Translate through an OpenAI-compatible API (e.g. bazaarlink). Key: $BAZAARLINK_API_KEY.
+    Resumable: items already in mt_raw.json are skipped; progress is saved every 50 items."""
+    import asyncio
+    import os
+    import time
+
+    from openai import AsyncOpenAI
+
+    key = os.environ.get("BAZAARLINK_API_KEY")
+    if not key:
+        raise SystemExit("set BAZAARLINK_API_KEY (e.g. in upstream/.env)")
+    en = json.loads((OUT / "cache_en.json").read_text())
+    pilot_en = json.loads((PILOT / "cache_en.json").read_text())
+    raw_path = OUT / "mt_raw.json"
+    done = json.loads(raw_path.read_text()) if raw_path.is_file() else {}
+    pool = list(en) if ids_from is None else json.loads(Path(ids_from).read_text())
+    todo = [s for s in pool if s not in done][:limit]
+    print(f"{len(done)} already translated, {len(todo)} to do, model {model}")
+    if not todo:
+        return
+    system = _system_prompt()
+    shots = _fewshot(pilot_en)
+    client = AsyncOpenAI(api_key=key, base_url=base_url, timeout=600, max_retries=6)
+    sem = asyncio.Semaphore(concurrency)
+    n_new, t0 = 0, time.time()
+
+    async def one(s: str) -> None:
+        nonlocal n_new
+        async with sem:
+            r = await client.chat.completions.create(
+                model=model,
+                messages=[{"role": "system", "content": system}, *shots,
+                          {"role": "user", "content": _wrap(en[s])}])
+            c = r.choices[0]
+            done[s] = {"text": (c.message.content or "").strip(), "finish": c.finish_reason,
+                       "model": model}
+            n_new += 1
+            if n_new % 50 == 0:
+                raw_path.write_text(json.dumps(done, ensure_ascii=False, indent=1))
+                print(f"  {n_new}/{len(todo)} ({time.time() - t0:.0f} s)", flush=True)
+
+    async def run() -> list:
+        return await asyncio.gather(*(one(s) for s in todo), return_exceptions=True)
+
+    results = asyncio.run(run())
+    raw_path.write_text(json.dumps(done, ensure_ascii=False, indent=1))
+    errs = [(s, e) for s, e in zip(todo, results) if isinstance(e, Exception)]
+    trunc = sum(1 for s in todo if s in done and done[s]["finish"] != "stop")
+    print(f"wrote {raw_path}: {len(done)} items; {len(errs)} request errors, {trunc} not 'stop'")
+    for s, e in errs[:10]:
+        print("  ERROR", s, repr(e)[:200])
+
+
 HAN = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
 
 
@@ -266,6 +324,12 @@ def main(argv: list[str]) -> int:
     s.add_argument("--seed", type=int, default=0)
     t = sub.add_parser("translate")
     t.add_argument("--limit", type=int, default=None, help="translate at most N (smoke test)")
+    ta = sub.add_parser("translate-api")
+    ta.add_argument("--model", required=True)
+    ta.add_argument("--base-url", required=True)
+    ta.add_argument("--concurrency", type=int, default=8)
+    ta.add_argument("--limit", type=int, default=None)
+    ta.add_argument("--ids-from", default=None, help="JSON list of ids to translate (default: all)")
     sub.add_parser("assemble")
     a = p.parse_args(argv)
     if a.cmd == "sample":
@@ -275,6 +339,9 @@ def main(argv: list[str]) -> int:
         return 0
     if a.cmd == "translate":
         translate(a.limit)
+        return 0
+    if a.cmd == "translate-api":
+        translate_api(a.model, a.base_url, a.concurrency, a.limit, a.ids_from)
         return 0
     return assemble()
 

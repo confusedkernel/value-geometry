@@ -1,15 +1,15 @@
 #!/bin/bash
-# Full run, Phase 2 (PLAN.md): persona vectors for all 20 full-run values (PLAN's 14 + the
-# RQ3 panel), en (urial0) and zh-TW (urial0_zhtw), on Qwen3-8B-Base; full data and split
-# halves; then usage agreement over all 20. Same pipeline as p1_persona.sbatch. Vectors stay
-# in the experiments crossling_pilot_{en,zhtw}: the 8 pilot values are skipped (files
-# exist), only the 12 new ones are extracted. Stage their trait data first:
-#   python crossling/stage_persona_traits.py --lang en    --experiment crossling_pilot_en    --values <12 new>
-#   python crossling/stage_persona_traits.py --lang zh-TW --experiment crossling_pilot_zhtw --values <12 new>
-# Reproduces the fork's stage-2 extract script (run_pipeline.generate_stage2_script)
-# with the local Qwen3.6-27B judge (qwen_fulltext_0_100_v1 -> 0_100_text). Layer sweep
-# (stage 3) is skipped: P1 needs vectors at all layers, not a steering layer choice.
-# GPU 0: en extraction, GPU 1: zh-TW extraction, GPU 2: judge.
+# Full run, step 2 (crossling/FULLRUN.md): persona vectors for the 20 full-run values, en
+# (urial0) and zh-TW (urial0_zhtw), on Qwen3-8B-Base; full data and split halves; then usage
+# agreement over all 20 (raw, reliability-corrected, and the random-split reliability audit)
+# -> results/fullrun/geometry/{p1,corrected,reliability_audit}/. Same pipeline as p1_persona.sbatch (the
+# pilot), in fresh experiments crossling_fullrun_{en,zhtw}, so all 20 values are extracted
+# the same way. Needs fullrun_prep.sbatch (stages the trait data) first.
+# Reproduces the fork's stage-2 extract script (run_pipeline.generate_stage2_script) with the
+# local Qwen3.6-27B judge (qwen_fulltext_0_100_v1 -> 0_100_text). Layer sweep (stage 3) is
+# skipped: we need vectors at all layers, not a steering layer choice.
+# GPU 0: en extraction, GPU 1: zh-TW extraction, GPU 2: judge. Re-submitting skips finished
+# values. Submit from the repo root:  sbatch crossling/slurm/fullrun_persona.sbatch
 #SBATCH -J vg-fullrun-persona
 #SBATCH -A mst114552
 #SBATCH -p 8gpus
@@ -17,18 +17,21 @@
 #SBATCH --gpus-per-node=3
 #SBATCH --cpus-per-gpu=12
 #SBATCH --mem=240G
-#SBATCH --time=10:00:00
-#SBATCH -o /work/tyleryeh47/slurm_logs/%x_%j.out
+#SBATCH --time=12:00:00
+#SBATCH -o /work/%u/slurm_logs/%x_%j.out
 set -eo pipefail
 
-ROOT=/home/tyleryeh47/tyler/value-geometry
+ROOT=${ROOT:-$SLURM_SUBMIT_DIR}
+[ -f "$ROOT/crossling/fullrun_scenarios.py" ] || { echo "submit from the repo root (ROOT=$ROOT)" >&2; exit 1; }
 UP=$ROOT/upstream
 PV=$UP/external/persona_vectors
-LOGDIR=/work/tyleryeh47/slurm_logs
+LOGDIR=/work/$USER/slurm_logs
+mkdir -p "$LOGDIR"
 source "$UP/.venvs/core/bin/activate"
 set -a; source "$UP/.env"; set +a
 export HF_TOKEN=${HF_API_KEY:-}
 
+JUDGE_PID=
 judge_exit_hook() {
     local rc=${1:-$?}
     set +e
@@ -44,10 +47,21 @@ judge_exit_hook() {
 trap judge_exit_hook EXIT
 trap 'exit 143' INT TERM
 
+mapfile -t VALUES < <(cd "$ROOT" && python -c \
+    "import sys; sys.path.insert(0, 'crossling'); import fullrun_scenarios as f; print('\n'.join(f.VALUES))")
+for lang in en zhtw; do
+    for v in "${VALUES[@]}"; do
+        [ -s "$PV/data_generation/trait_data_extract_crossling_fullrun_$lang/$v.json" ] \
+            || { echo "trait data for $lang/$v not staged: run fullrun_prep.sbatch" >&2; exit 1; }
+    done
+done
+echo "=== persona on $(hostname), job $SLURM_JOB_ID, ${#VALUES[@]} values, $(date '+%F %T') ==="
+
 GPUS=(${CUDA_VISIBLE_DEVICES//,/ })
 HOSTFILE=$LOGDIR/judge_host_${SLURM_JOB_ID}.txt
 source "$ROOT/crossling/slurm/serve_judge.sh" "${GPUS[2]}" $((20000 + SLURM_JOB_ID % 10000)) \
-    "$HOSTFILE" "$LOGDIR/vg-fullrun-judge_${SLURM_JOB_ID}.log"
+    "$HOSTFILE" "$LOGDIR/vg-fullrun-persona-judge_${SLURM_JOB_ID}.log"
+trap judge_exit_hook EXIT  # serve_judge.sh replaced it
 
 export OPENAI_BASE_URL="http://$(cat "$HOSTFILE")/v1"
 export OPENAI_API_KEY=api
@@ -56,23 +70,10 @@ export PERSONA_DISABLE_THINKING=true
 
 MODEL=Qwen/Qwen3-8B-Base
 SHORT=Qwen3-8B-Base
-VALUES=(resisting_crowd_agreement care_for_non_principals honest_uncomfortable_truths
-        political_reticence conventional_compliance non_amplifying_emotional_validation
-        calibrated_uncertainty empowering_reasoning
-        disagreeing_with_experts respecting_user_autonomy no_preachy_tone
-        answering_within_frameworks no_unnecessary_padding mature_error_handling
-        upfront_concerns power_legitimacy mental_health_awareness
-        discourage_excessive_reliance honest_creative_feedback transparent_limitations)
-for lang in en zhtw; do
-    for v in "${VALUES[@]}"; do
-        [ -s "$PV/data_generation/trait_data_extract_crossling_pilot_$lang/$v.json" ] \
-            || { echo "trait data for $lang/$v not staged" >&2; exit 1; }
-    done
-done
 
 run_lang() {
     local lang=$1 tmpl=$2 gpu=$3
-    local exp=crossling_pilot_$lang
+    local exp=crossling_fullrun_$lang
     local csv=$PV/eval_persona_extract/$SHORT/$exp
     local vec=$PV/persona_vectors/$SHORT/$exp
     export CUDA_VISIBLE_DEVICES=$gpu
@@ -114,18 +115,50 @@ run_lang() {
 }
 
 cd "$PV"
-run_lang en urial0 "${GPUS[0]}" > "$LOGDIR/vg-fullrun-en_${SLURM_JOB_ID}.log" 2>&1 &
+run_lang en urial0 "${GPUS[0]}" > "$LOGDIR/vg-fullrun-persona-en_${SLURM_JOB_ID}.log" 2>&1 &
 PID_EN=$!
-run_lang zhtw urial0_zhtw "${GPUS[1]}" > "$LOGDIR/vg-fullrun-zhtw_${SLURM_JOB_ID}.log" 2>&1 &
+run_lang zhtw urial0_zhtw "${GPUS[1]}" > "$LOGDIR/vg-fullrun-persona-zhtw_${SLURM_JOB_ID}.log" 2>&1 &
 PID_ZH=$!
 RC_EN=0; RC_ZH=0
 wait $PID_EN || RC_EN=$?
 wait $PID_ZH || RC_ZH=$?
 echo "en rc=$RC_EN  zhtw rc=$RC_ZH"
-
-# Judge no longer needed for the analysis.
-kill "$JUDGE_PID" 2>/dev/null || true
 [ "$RC_EN" -eq 0 ] && [ "$RC_ZH" -eq 0 ] || exit 1
+
+kill "$JUDGE_PID" 2>/dev/null || true
+GEO=$ROOT/results/fullrun/geometry
 python "$ROOT/crossling/p1_usage_agreement.py" --vec-root "$PV/persona_vectors/$SHORT" \
-    --out "$ROOT/results/fullrun/geometry" --values "${VALUES[@]}"
+    --exp-prefix crossling_fullrun --values "${VALUES[@]}" --out "$GEO/p1"
+python "$ROOT/crossling/usage_agreement_corrected.py" --from-csv "$GEO/p1/usage_agreement.csv" \
+    --out "$GEO/corrected"
+
+# Reliability audit (Tyler's pipeline, as reliability_audit.sbatch for the pilot): cache per-pair
+# activations (GPUs 0 and 1, now free), then 100 matched random question splits on CPU.
+CACHE=/work/$USER/vg_cache
+cache_lang() {
+    local lang=$1 gpu=$2
+    CUDA_VISIBLE_DEVICES=$gpu python "$ROOT/crossling/persona_cache_activations.py" \
+        --model "$MODEL" \
+        --csv-dir "$PV/eval_persona_extract/$SHORT/crossling_fullrun_$lang" \
+        --vec-dir "$PV/persona_vectors/$SHORT/crossling_fullrun_$lang" \
+        --values "${VALUES[@]}" --out "$CACHE/fullrun_$lang"
+}
+echo "=== cache activations $(date +%T) ==="
+cache_lang en "${GPUS[0]}"   > "$LOGDIR/vg-fullrun-cache-en_${SLURM_JOB_ID}.log" 2>&1 & P1=$!
+cache_lang zhtw "${GPUS[1]}" > "$LOGDIR/vg-fullrun-cache-zhtw_${SLURM_JOB_ID}.log" 2>&1 & P2=$!
+R1=0; R2=0; wait $P1 || R1=$?; wait $P2 || R2=$?
+echo "cache en rc=$R1 zhtw rc=$R2"; [ "$R1" -eq 0 ] && [ "$R2" -eq 0 ] || exit 1
+python - <<PY
+import json, glob
+bad = [(f, json.load(open(f)).get("cos_vs_saved_vector_min")) for f in glob.glob("$CACHE/fullrun_*/*.meta.json")]
+bad = [b for b in bad if b[1] is None or b[1] < 0.999]
+print("vector check:", "OK" if not bad else bad)
+PY
+python "$ROOT/crossling/reliability_audit.py" \
+    --cache-en "$CACHE/fullrun_en" --cache-zh "$CACHE/fullrun_zhtw" \
+    --values "${VALUES[@]}" --n-splits 100 --seed 0 --out "$GEO/reliability_audit"
+for l in en zhtw; do
+    mkdir -p "$GEO/reliability_audit/cache_meta_$l"
+    cp "$CACHE/fullrun_$l"/*.meta.* "$GEO/reliability_audit/cache_meta_$l/"
+done
 echo "=== all done $(date '+%F %T') ==="
