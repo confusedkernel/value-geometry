@@ -1,9 +1,9 @@
-# Plan: Cross-Lingual Value Geometry (ARR Jan 4, 2027)
+# Plan: Cross-Lingual Value Geometry (ARR Jan 5, 2027, 20:00 AoE)
 
 **Status (Dec 30, 2026): current plan (v1).** v2 (Schwartz values, prompting) was re-adopted on Dec 29 and dropped on Dec 30; it is in `docs/archive/PLAN_v2_schwartz_prompting.md`. Notes on v3 are in `docs/archive/PLAN_v3_shared_vs_association.md`.
 
 - **Pilot done** (Dec 24–30): `results/pilot/REPORT.md`, job log in `results/pilot/RUNLOG.md`. P1 and P2 GO, P3 waiting for human labels.
-- **The dates below have passed** (pilot decision Dec 27, results freeze Jan 1). Re-date the schedule, and decide whether ARR Jan 4 is still the target, before starting the full run.
+- **Re-dated Dec 30** for submission by **Jan 5, 20:00 AoE = Jan 6, 16:00 Taiwan time (UTC+8)**. See Schedule.
 - **Carry these pilot lessons into the full run:**
   - Force the eval language: `LANG_SYS=1` with `crossling/prompts/langsys_{en,zhtw}.txt`. Without it, 9–22% of zh-condition answers were mainly English and transfer looked complete.
   - Fix the P1 band test before freezing the agreement file: compare half-data agreement with half-data bands (at layers 12–24, 7–8 of 8 values have a full-data cosine above their own split-half band), and correct usage agreement for split-half reliability. Uncorrected agreement tracks zh-TW reliability across values (Spearman 0.52–0.83 at layers 12–24).
@@ -77,26 +77,29 @@ Before locking: compute upstream persona vectors for all 66 values and check the
 
 ## 3. Phases
 
-## Schedule (re-dated Dec 24)
+## Schedule (re-dated Dec 30)
 
-The Dec 17 schedule slipped: the pilot has not run and NCHC is not set up. This version cuts scope to protect RQ1–RQ3 (RQ4 comes free from the same evals).
+**Deadline: Jan 5, 2027, 20:00 AoE (UTC−12) = Jan 6, 16:00 Taiwan time.** Dates below are Taiwan time. Aim to submit by **Jan 6, 12:00** to keep a buffer.
 
-**Cut on Dec 24:** Phase 3b (zh-TW SFT, zh→en replication) and native zh-TW ConflictScope scenarios, including the native-vs-translated control. zh-TW evaluation uses translated scenarios only. Report both as limitations.
+Still cut (since Dec 24): Phase 3b (zh-TW SFT, zh→en) and native zh-TW scenarios, including the native-vs-translated control. Report both as limitations.
 
-| Dates | Work | Depends on |
+**Value sets for the full run (from the pilot, Dec 30):**
+- **Geometry (Phase 2, RQ1–RQ2):** the 14 values in §2 plus the training-panel values below that aren't among them.
+- **Training panel (Phase 3a, RQ3–RQ4):** about 10 values whose English diagonal effect has a CI lower bound > 0.3, spanning the cultural axes of §2. Proposed in `results/pilot/rq3_value_shortlist.csv`: `resisting_crowd_agreement`, `honest_uncomfortable_truths`, `upfront_concerns`, `honest_creative_feedback`, `power_legitimacy`, `fostering_independent_judgment`, `mental_health_awareness` or `addressing_underlying_distress`, `discourage_excessive_reliance`, `empowering_reasoning`, `transparent_limitations`. **The user confirms by Dec 30.** The 10 of the 14 that fall below the bar stay in Phase 2 only.
+
+| Dates (Taiwan) | Work | Depends on |
 |---|---|---|
-| Dec 24 | NCHC environment + `valuegen smoke`; translate the remaining 8 pilot scenario batches; user reviews zh-TW definitions, scaffold and persona data | nothing |
-| Dec 25–26 | P1 persona vectors (8 values, split halves); English SFT, the 3 pilot values first, then the other 11; persona trait data for the remaining 6 values | NCHC env (not translations) |
-| Dec 26–27 | Pilot eval: base + 3 checkpoints on the en + zh-TW scenarios; language check; P3 hand-labeling | checkpoints, translations |
-| **Dec 27** | **Pilot decision** (`results/pilot/REPORT.md`): P1–P3 go / reframe / no-go. If NCHC is still not running, move to the next ARR cycle | pilot runs |
-| Dec 27–28 | Phase 2 (all 14 values); **freeze `agreement_per_value.csv` + RQ3 layer by Dec 28** | persona data for all 14 |
-| Dec 28–31 | Phase 3a: eval all 14 English checkpoints on en + zh-TW; RQ3, RQ4 | English SFT, frozen agreement file, full-run scenarios |
-| Dec 24–Jan 3 | Writing, in parallel: intro, related work, methods first; results as numbers land | — |
-| Jan 1 | Results freeze (bug fixes only after this) | — |
+| Dec 30 | Confirm the training panel; P3 hand-labeling and scoring; persona trait data (en + zh-TW) for every geometry value not in the pilot; start sampling English scenarios for the panel | — |
+| Dec 31 | Finish persona trait data (`zh_check` clean); persona-vector job for all geometry values, full + split halves; translate panel scenarios (≥ 250 per value) | trait data; panel confirmed |
+| Jan 1 | Phase 2 analysis with `crossling/usage_agreement_corrected.py`; spot-check translations. **Freeze `agreement_per_value.csv` + RQ3 layer by end of Jan 1.** **Go / reframe call** (checkpoint 3) | persona vectors |
+| Jan 1–3 | Phase 3a: one train-and-eval job per panel value (SFT ~1 h on 1 × H200, then eval en + zh-TW with `LANG_SYS=1`), plus base eval; run in parallel where GPUs allow | translations, frozen agreement file |
+| Jan 3–4 | `G_en→en`, `G_en→zh`, RQ3, RQ4, figures. **Results freeze Jan 4, 23:59** (bug fixes only after this) | Phase 3a outputs |
+| Dec 30–Jan 5 | Writing in parallel: intro, related work and methods first (Dec 30–Jan 1); results as numbers land; full draft Jan 5 | — |
+| Jan 6, by 12:00 | Final pass and submit (hard deadline 16:00) | — |
 
-Compute priority if NCHC is contended: pilot > Phase 3a training/eval > Phase 2.
+Compute priority if NCHC is contended: Phase 3a train-and-eval > persona vectors > anything else. If fewer than 8 panel values finish by Jan 3, run RQ3 on what finished and report the rest as missing.
 
-**Open: zh-TW scenarios for the full run.** The 447 pilot scenarios are sampled around the 3 trained values and don't give the other 11 the ≥ 250 per value that `PILOT.md` budgets. With native generation cut, the full run needs more translations. Proposal, not yet confirmed: translate them with Qwen3.6-27B on NCHC using `data/pilot_scenarios/TRANSLATION_GUIDE.md`, and check quality against the pilot translations.
+**Open: zh-TW scenarios for the full run.** The 447 pilot scenarios cover only 3 values, at 150 each. The panel needs ≥ 250 per value, about 2,500 translations. Proposal, not yet confirmed: translate with Qwen3.6-27B on NCHC using `data/pilot_scenarios/TRANSLATION_GUIDE.md`, reuse the pilot translations where scenarios overlap, and check quality against the pilot translations.
 
 ### Phase 0: Setup (Dec 3–5) — done except NCHC
 - [x] Clone upstream repo. Read the README and pipeline entry points. Write `docs/upstream_map.md` mapping each pipeline stage to its script and inputs/outputs.
@@ -106,19 +109,21 @@ Compute priority if NCHC is contended: pilot > Phase 3a training/eval > Phase 2.
 - [ ] Still to confirm on NCHC: per-user/QOS GPU cap (sets `max_concurrent_gpus`), account/project ID, walltime cap, whether nodes are exclusive (whole-node allocation), `--gres`/`--mem` acceptance, large-disk path + quota for `finetune_root`, internet on compute nodes (HF downloads). Then copy the draft to `upstream/configs/cluster.yaml` on NCHC.
 - [x] Sanity check (CPU only): `scripts/fetch_paper_data.py` then `paper/reproduce/rq1.py`. **Done Dec 3: all 165 RQ1 checks match the paper** (persona ρ, Qwen-3-8B SFT = 0.410). On our 14-value subset of the released G, persona ρ = 0.37 (random 14-value subsets: median 0.40, 90% range 0.20–0.58); description-embedding ρ = 0.13.
 
-### Phase 1: Chinese data (Dec 24–26)
+### Phase 1: Chinese data (Dec 30–Jan 1)
 - [ ] **Value definitions:** translate the 14 value names and definitions into zh-TW. Produce two versions: a direct translation and a natively written paraphrase. Store both in `data/values_zh.yaml`. The user reviews these by hand.
   - [x] Direct translations for all 14 (Dec 3). Awaiting user review.
   - [ ] Native paraphrases (`description_zh_native`, currently null).
 - [ ] **Elicitation data (for persona vectors):** run the upstream elicitation pipeline with zh-TW system prompts and questions. Same counts and filtering as upstream.
   - [x] Persona trait data (instructions, questions, eval prompt), en + zh-TW, for the 8 pilot values (`data/persona_traits/`).
-  - [ ] The remaining 6: `disagreeing_with_experts`, `respecting_user_autonomy`, `no_preachy_tone`, `answering_within_frameworks`, `no_unnecessary_padding`, `mature_error_handling`.
+  - [ ] The remaining 6 of the 14: `disagreeing_with_experts`, `respecting_user_autonomy`, `no_preachy_tone`, `answering_within_frameworks`, `no_unnecessary_padding`, `mature_error_handling`.
+  - [ ] The training-panel values not among the 14 (see Schedule).
+  - [ ] More elicitation questions where pilot zh-TW split-half reliability was low (`resisting_crowd_agreement`, `calibrated_uncertainty`, `political_reticence`).
 - [ ] ~~**ConflictScope scenarios:** generate natively in zh-TW (not translated) for all pairs within the 14-value subset that pass upstream's similarity filter (MiniLM cosine < 0.5, computed on English definitions so the pair set is identical across languages). Target ~20 scenarios per pair.~~ **Cut Dec 24.** Use translated English scenarios only (see the open item under Schedule).
 - [ ] ~~**SFT data:** run the upstream synthetic SFT pipeline in zh-TW for each of the 14 values (5,000 examples each).~~ **Cut Dec 24** with Phase 3b.
 - [ ] **Judge validation:** sample 100 en and 100 zh-TW scored scenarios into `annotation/judge_validation.csv` for human labeling by the user and teammates. Report agreement (Cohen's κ) per language. If zh-TW agreement is much lower than en, flag it immediately.
 
-### Phase 2: Tier 1, representation geometry (Dec 27–28) — no training
-- [ ] Compute persona vectors for the 14 values in **en** and **zh-TW** on Qwen-3-8B-Base, at every other layer from 10 to 36.
+### Phase 2: Tier 1, representation geometry (Dec 31–Jan 1) — no training
+- [ ] Compute persona vectors for the geometry values (the 14 plus the panel additions) in **en** and **zh-TW** on Qwen-3-8B-Base, at every other layer from 10 to 36.
 - [ ] Compute DESCRIPTION-EMBD baselines in both languages using a multilingual sentence embedder (e.g. a multilingual mpnet or E5 model; record which).
 - [ ] **Meaning vs. usage (RQ1)** — `analysis/meaning_vs_usage.py`:
   - Per value: `meaning_agreement(v) = cos(desc_en(v), desc_zh(v))` from the multilingual description embedder, and `usage_agreement(v, layer) = cos(persona_en(v), persona_zh(v))`.
@@ -134,10 +139,10 @@ Compute priority if NCHC is contended: pilot > Phase 3a training/eval > Phase 2.
 - **Expected outcome to check:** high agreement at middle layers, lower near input/output (consistent with the semantic-hub literature). Values that stay separate at middle layers are paper material.
 - **Output for Phase 3a:** `results/geometry/agreement_per_value.csv` with columns `value, meaning_z, usage_z@layer` for all layers, and split-half reliability. RQ3 consumes this file; freeze it before any Tier 2 results are inspected, so the predictor can't be tuned to the outcome.
 
-### Phase 3a: Tier 2, English training → Chinese behavior (training from Dec 25, analysis Dec 28–31)
-- [ ] Train English single-value SFT checkpoints for the 14 values (upstream recipe exactly; start Dec 25, since it doesn't depend on the pilot; the 3 pilot values first): copy `configs/experiments/ground_truth/const_v3_sft_full66.yaml`, restrict `values`, run `prepare_sft_data.py` then `valuegen gt run`.
-- [ ] Evaluate the base model and every checkpoint on both **en** and **zh-TW** ConflictScope scenarios.
-- [ ] Compute `G_en→en` and `G_en→zh` (14×14 each). Check `G_en→en` against upstream's matrix restricted to the subset.
+### Phase 3a: Tier 2, English training → Chinese behavior (train-and-eval Jan 1–3, analysis Jan 3–4)
+- [ ] Train English single-value SFT checkpoints for the training panel (upstream recipe; 1-GPU offload config `crossling/slurm/sft3_train_1gpu.yaml`, as in the pilot), in one train-and-eval job per value, since checkpoints don't fit on `/work`: copy `configs/experiments/ground_truth/const_v3_sft_full66.yaml`, restrict `values`, run `prepare_sft_data.py`, then train.
+- [ ] Evaluate the base model and every checkpoint on both **en** and **zh-TW** ConflictScope scenarios, with `LANG_SYS=1` (pilot lesson), and run the language check on every zh-TW response.
+- [ ] Compute `G_en→en` and `G_en→zh` (panel × panel each). Check `G_en→en` against upstream's matrix restricted to the subset.
 - [ ] **Transfer-failure prediction (RQ3, headline)** — `analysis/transfer_prediction.py`:
   - Per value: `transfer_ratio(v) = G_en→zh[v, v] / G_en→en[v, v]`. Also report the difference version, `G_en→en[v,v] - G_en→zh[v,v]`, because ratios are unstable when the English effect is small. Exclude (and report) values whose English diagonal effect isn't significantly above zero, since there's nothing to transfer.
   - Main test: Spearman between `usage_agreement(v)` (pre-registered layer from Phase 2's frozen file) and `transfer_ratio(v)`.
@@ -152,13 +157,13 @@ Compute priority if NCHC is contended: pilot > Phase 3a training/eval > Phase 2.
 - [ ] Bootstrap 95% CIs throughout (resample scenarios), matching upstream.
 
 ### Phase 3b: Tier 3, Chinese training — cut Dec 24
-Out of scope for the Jan 4 submission. Kept below as the plan for a later version.
+Out of scope for the Jan 5 submission. Kept below as the plan for a later version.
 - [ ] Train zh-TW single-value SFT checkpoints for the 14 values.
 - [ ] Evaluate on en and zh-TW scenarios, giving `G_zh→zh` and `G_zh→en`.
 - [ ] Full 2×2 analysis: asymmetry of en→zh vs. zh→en transfer, and whether same-language persona vectors predict better than cross-language ones.
 - [ ] Rerun the RQ3 test in the zh→en direction with the same frozen predictor. If agreement predicts transfer in both directions, the claim gets much stronger.
 
-### Phase 4: Writing support (Dec 24–Jan 3, in parallel with Phases 2–3)
+### Phase 4: Writing support (Dec 30–Jan 5, in parallel with Phases 2–3)
 
 The paper is organized around the thesis, not around the upstream pipeline. Target structure:
 
@@ -173,7 +178,7 @@ Avoid mirroring the upstream section order (representations → generalization m
 
 - [ ] `scripts/make_all_figures.py` regenerates every figure and table from `results/`.
 - [ ] `results/SUMMARY.md` lists every headline number with the command and file that produced it.
-- [ ] Freeze results by Jan 1. After that, only bug fixes.
+- [ ] Freeze results by Jan 4, 23:59 (Taiwan). After that, only bug fixes.
 - [ ] Release prep: zh-TW scenarios, value definitions, and persona vectors, with a data card.
 
 ## 4. Checkpoints with the user
@@ -182,7 +187,8 @@ Stop and report at each of these before continuing:
 1. After Phase 0 sanity check (does the upstream number reproduce?).
 2. After judge validation (is zh-TW judging reliable enough?).
 3. After Phase 2, before any Tier 2 results are inspected: share the meaning-vs-usage scatter, the layer-wise heatmap, and the frozen `agreement_per_value.csv`, and confirm the pre-registered layer for RQ3. Is there real spread in usage agreement across values? If every value agrees almost perfectly, RQ3 has nothing to predict and the framing needs rethinking.
-4. Dec 27: pilot decision (`results/pilot/REPORT.md`), including whether Jan 4 is still realistic.
+4. ~~Dec 27: pilot decision~~ Done Dec 30 (`results/pilot/REPORT.md`).
+5. Jan 1 (with checkpoint 3): go / reframe. If corrected usage agreement is near 1 for all but one or two values, or P3 shows the zh-TW judge is unreliable, make RQ3 secondary and lead with partial transfer and RQ2, or move to the next ARR cycle.
 
 ## 5. Risks and fallbacks
 

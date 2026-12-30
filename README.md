@@ -1,6 +1,6 @@
 # Cross-Lingual Value Geometry
 
-*Working title: Lost in Value Translation: Predicting How Alignment Generalizes Across Languages* (target: ARR, Jan 4 2027)
+*Working title: Lost in Value Translation: Predicting How Alignment Generalizes Across Languages* (target: ARR, Jan 5 2027, 20:00 AoE = Jan 6, 16:00 Taiwan time)
 
 Translation-equivalent values (e.g. *honesty* / 誠實) can look the same in **meaning** while being used differently inside a model. This project tests whether that gap between meaning and **usage**:
 
@@ -22,7 +22,7 @@ As of **Dec 30, 2026**: the plan is v1 (`PLAN.md`), and the pilot is done.
 - ✅ Diagonal-effect analysis over all 66 values from the released data (`results/pilot/diag66.csv`). Only 6–8 of the proposed 14 values have a significant English self-steering effect; see `PILOT.md`, Finding 1.
 - ✅ zh-TW value definitions, `urial0_zhtw` scaffold, persona trait data (8 values) and 447 translated pilot scenarios. Reviews by the team still open.
 - ✅ **Pilot** (`results/pilot/REPORT.md`): usage agreement varies across values (P1, GO), and English SFT transfers only partly to zh-TW once the eval language is forced (P2, GO on partial transfer). zh-TW judge check (P3) waits for hand labels.
-- ☐ Before the full run: label P3, apply the pilot lessons listed at the top of `PLAN.md`, and re-date the schedule (the Dec 24 dates have passed).
+- ☐ Full run, re-dated Dec 30 (`PLAN.md`, Schedule): confirm the RQ3 training panel and label P3 (Dec 30), persona vectors and frozen agreement file (Jan 1), train-and-eval (Jan 1–3), results freeze (Jan 4), submit (Jan 6, 12:00 Taiwan time).
 
 ## Repository layout
 
