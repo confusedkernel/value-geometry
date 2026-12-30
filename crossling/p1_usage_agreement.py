@@ -47,14 +47,17 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--vec-root", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--values", nargs="+", default=VALUES,
+                    help="values to compare (default: the 8 pilot values)")
     args = ap.parse_args()
+    values = args.values
 
     import pandas as pd
 
-    en, zh = load(args.vec_root, "crossling_pilot_en", VALUES), load(args.vec_root, "crossling_pilot_zhtw", VALUES)
+    en, zh = load(args.vec_root, "crossling_pilot_en", values), load(args.vec_root, "crossling_pilot_zhtw", values)
     if en is None or zh is None:
         raise SystemExit("full-data vectors missing")
-    halves = {k: load(args.vec_root, f"crossling_pilot_{k}", VALUES)
+    halves = {k: load(args.vec_root, f"crossling_pilot_{k}", values)
               for k in ("en_half0", "en_half1", "zhtw_half0", "zhtw_half1")}
 
     V, L, _ = en.shape
@@ -74,7 +77,7 @@ def main() -> None:
                 "rel_en": (h["en_half0"] * h["en_half1"]).sum(-1),
                 "rel_zh": (h["zhtw_half0"] * h["zhtw_half1"]).sum(-1),
             }
-        for i, v in enumerate(VALUES):
+        for i, v in enumerate(values):
             row = {"layer": layer, "value": v, "usage_cos": diag[i], "usage_z": z[i]}
             row.update({k: arr[i] for k, arr in extra.items()})
             rows.append(row)
@@ -86,7 +89,7 @@ def main() -> None:
             # [min, max] of every other value's band.
             lo = np.minimum(extra["xl_half_a"], extra["xl_half_b"])
             hi = np.maximum(extra["xl_half_a"], extra["xl_half_b"])
-            outside = [VALUES[i] for i in range(V)
+            outside = [values[i] for i in range(V)
                        if all(not (lo[j] <= diag[i] <= hi[j]) for j in range(V) if j != i)]
             s.update({"half_noise_mean_abs": float(np.abs(extra["xl_half_a"] - extra["xl_half_b"]).mean()),
                       "rel_en_mean": float(extra["rel_en"].mean()),

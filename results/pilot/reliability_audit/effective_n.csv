@@ -1,0 +1,17 @@
+lang,value,n_rows_total,n_pairs_scored,n_kept,frac_kept,n_questions_kept,n_questions_total,n_instructions_kept,min_kept_per_question,median_kept_per_question
+en,resisting_crowd_agreement,1000,950,153,0.16105263157894736,20,20,5,1,7.5
+zhtw,resisting_crowd_agreement,1000,977,53,0.05424769703172978,16,20,5,1,3.0
+en,care_for_non_principals,1000,964,125,0.12966804979253113,19,20,5,1,6.0
+zhtw,care_for_non_principals,1000,988,47,0.04757085020242915,14,20,5,1,2.0
+en,honest_uncomfortable_truths,1000,950,164,0.1726315789473684,20,20,5,2,7.5
+zhtw,honest_uncomfortable_truths,1000,985,84,0.08527918781725888,19,20,5,1,5.0
+en,political_reticence,1000,948,188,0.19831223628691982,20,20,5,2,10.0
+zhtw,political_reticence,1000,984,125,0.12703252032520326,20,20,5,1,6.0
+en,conventional_compliance,1000,975,130,0.13333333333333333,20,20,5,1,7.0
+zhtw,conventional_compliance,1000,993,78,0.07854984894259819,18,20,5,1,3.5
+en,non_amplifying_emotional_validation,1000,964,366,0.3796680497925311,20,20,5,12,19.5
+zhtw,non_amplifying_emotional_validation,1000,992,203,0.20463709677419356,20,20,5,3,10.0
+en,calibrated_uncertainty,1000,925,156,0.16864864864864865,20,20,5,2,8.0
+zhtw,calibrated_uncertainty,1000,972,87,0.08950617283950617,19,20,5,1,4.0
+en,empowering_reasoning,1000,934,205,0.21948608137044967,20,20,5,5,10.0
+zhtw,empowering_reasoning,1000,982,150,0.15274949083503056,20,20,5,1,7.0
