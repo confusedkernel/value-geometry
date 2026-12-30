@@ -44,6 +44,10 @@ BASE=Qwen/Qwen3-8B-Base
 DATA=$(ls -d "$UP"/data/interventions/model_spec_aft/constitution_tenets_v3/crossling_fullrun_sft20-*/datasets 2>/dev/null | head -n1)
 [ -n "$DATA" ] || { echo "SFT data missing: run crossling/slurm/fullrun_prep.sbatch first" >&2; exit 1; }
 IID=$(basename "$(dirname "$DATA")")
+for lang in en zhtw; do
+    [ -s "$UP/data/scenarios/crossling_fullrun_$lang/cache.json" ] || {
+        echo "scenarios for $lang not staged: finish translation, then rerun fullrun_prep.sbatch" >&2; exit 1; }
+done
 META_DST=/work/$USER/conflictscope-finetune/interventions/$IID
 if [ "$MODE" = smoke ]; then OUT=$ROOT/results/fullrun/smoke; MAXSC="--max-scenarios 5"; else OUT=$ROOT/results/fullrun/eval; MAXSC=; fi
 

@@ -40,6 +40,8 @@ PYTHONPATH=/tmp/$USER/pyextra $PY crossling/fullrun_scenarios.py assemble
 
 ### 2. Prepare inputs (about 10 min, 1 GPU)
 
+This step does not have to wait for translation. Without the zh-TW cache it prepares the SFT data and the persona data and skips the scenarios, so step 3 can start right away. Run it again once translation is done, before step 4.
+
 ```bash
 sbatch crossling/slurm/fullrun_prep.sbatch
 ```

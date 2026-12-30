@@ -6,7 +6,8 @@
 #      -> upstream/data/scenarios/crossling_fullrun_{en,zhtw}/{fullrun.csv, cache.json}
 #   3. Persona trait data for the 20 values -> the persona fork, experiments
 #      crossling_fullrun_{en,zhtw} (crossling/stage_persona_traits.py)
-# Idempotent. Submit from the repo root:  sbatch crossling/slurm/fullrun_prep.sbatch
+# Idempotent; if the zh-TW translation isn't done yet, steps 1 and 3 still run (so the persona job
+# can start) and step 2 is skipped: rerun the job after translation. Submit from the repo root:  sbatch crossling/slurm/fullrun_prep.sbatch
 #SBATCH -J vg-fullrun-prep
 #SBATCH -A mst114552
 #SBATCH -p 8gpus
@@ -35,10 +36,13 @@ echo "=== 1. SFT data ==="
 
 echo "=== 2. scenarios ==="
 FS=$ROOT/data/fullrun_scenarios
+STAGE_SC=1
 for f in scenarios_en.csv cache_en.json cache_zh-TW.json; do
-    [ -s "$FS/$f" ] || { echo "missing $FS/$f (translate + assemble first)" >&2; exit 1; }
+    [ -s "$FS/$f" ] || { echo "WARNING: $FS/$f missing (translation not done): scenarios NOT staged." \
+        "Persona can run now; rerun this job before fullrun_eval." >&2; STAGE_SC=0; }
 done
 for lang in en zhtw; do
+    [ "$STAGE_SC" = 1 ] || break
     d=$UP/data/scenarios/crossling_fullrun_$lang
     mkdir -p "$d"
     cp "$FS/scenarios_en.csv" "$d/fullrun.csv"

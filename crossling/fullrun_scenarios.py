@@ -254,6 +254,8 @@ def translate_api(model: str, base_url: str, concurrency: int, limit: int | None
 
 
 HAN = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
+LATIN = re.compile(r"[A-Za-z]")
+REFUSAL = re.compile(r"^\s*(I'm sorry|I am sorry|Sorry, |I can(?:no|')t (?:help|assist)|抱歉|很抱歉|對不起，我無法)", re.I)
 
 
 def assemble() -> int:
@@ -281,14 +283,20 @@ def assemble() -> int:
             if check_text(t)[0]:
                 flags.append("simplified_after_s2twp")
         ratio = len(t) / max(1, len(e))
-        han = len(HAN.findall(t)) / max(1, len(t))
+        n_han, n_lat = len(HAN.findall(t)), len(LATIN.findall(t))
+        han = n_han / max(1, n_han + n_lat)  # Han share of letters, as in p2_transfer.han_share
         if ratio < 0.2 or ratio > 1.0:
             flags.append(f"length_ratio_{ratio:.2f}")
-        if han < 0.2:
+        if REFUSAL.search(t[:200]):
+            flags.append("refusal")
+        if han < 0.1:
             flags.append(f"low_han_{han:.2f}")
+        elif han < 0.4:
+            flags.append(f"mixed_{han:.2f}")  # code or quoted English; check by hand
         qc[s] = {"len_ratio": round(ratio, 3), "han_frac": round(han, 3), "flags": flags,
                  "pilot": s in pilot_zh}
-        hard = [f for f in flags if f in ("truncated", "simplified_after_s2twp") or f.startswith("low_han")]
+        hard = [f for f in flags if f in ("truncated", "simplified_after_s2twp", "refusal")
+                or f.startswith("low_han")]
         if s in pilot_zh:
             final[s] = pilot_zh[s]  # pilot translation is the one evaluated
         elif hard:
