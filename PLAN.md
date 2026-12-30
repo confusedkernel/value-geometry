@@ -1,15 +1,15 @@
-# Plan: Cross-Lingual Value Geometry (ARR Jan 5, 2027, 20:00 AoE)
+# Plan: Cross-Lingual Value Geometry (ARR Jan 4, 2027, 23:59 AoE)
 
 **Status (Dec 30, 2026): current plan (v1).** v2 (Schwartz values, prompting) was re-adopted on Dec 29 and dropped on Dec 30; it is in `docs/archive/PLAN_v2_schwartz_prompting.md`. Notes on v3 are in `docs/archive/PLAN_v3_shared_vs_association.md`.
 
 - **Pilot done** (Dec 24–30): `results/pilot/REPORT.md`, job log in `results/pilot/RUNLOG.md`. P1 and P2 GO, P3 waiting for human labels.
-- **Re-dated Dec 30** for submission by **Jan 5, 20:00 AoE = Jan 6, 16:00 Taiwan time (UTC+8)**. See Schedule.
+- **Re-dated Dec 30** for submission by **Jan 4, 23:59 AoE = Jan 5, 19:59 Taiwan time (UTC+8)**. See Schedule.
 - **Carry these pilot lessons into the full run:**
   - Force the eval language: `LANG_SYS=1` with `crossling/prompts/langsys_{en,zhtw}.txt`. Without it, 9–22% of zh-condition answers were mainly English and transfer looked complete.
-  - Fix the P1 band test before freezing the agreement file: compare half-data agreement with half-data bands (at layers 12–24, 7–8 of 8 values have a full-data cosine above their own split-half band), and correct usage agreement for split-half reliability. Uncorrected agreement tracks zh-TW reliability across values (Spearman 0.52–0.83 at layers 12–24).
+  - Fix the P1 band test before freezing the agreement file: compare half-data agreement with half-data bands (at layers 12–24, 7–8 of 8 values have a full-data cosine above their own split-half band), and correct behavioral representation alignment for split-half reliability. Uncorrected agreement tracks zh-TW reliability across values (Spearman 0.52–0.83 at layers 12–24).
   - Add persona elicitation questions where zh-TW reliability is low (`resisting_crowd_agreement`, `calibrated_uncertainty`).
-  - Power for RQ3: train values with a strong English diagonal (CI lower bound > 0.3; `results/pilot/diag66.csv` and the swap list in `PILOT.md`, Finding 1). `care_for_non_principals` was uninformative in the pilot.
-- **Related work to add to §6:** Xu et al. (2024, arXiv 2402.18120), multilingual value concepts and cross-lingual control; Kim & MinKu (MRL 2026), asymmetric cross-lingual transfer of persona vectors; "Same Values, Different Languages?" (arXiv 2609.08515). Verify before citing.
+  - Power for RQ2: train values with a strong English diagonal (CI lower bound > 0.3; `results/pilot/diag66.csv` and the swap list in `PILOT.md`, Finding 1). `care_for_non_principals` was uninformative in the pilot.
+- **Restructured Dec 30** to three RQs (behavioral transfer; prediction from representations; direct vs. spillover), with frozen analysis decisions, see §0. Related work added to §6 (verify before citing).
 
 Working title: *Lost in Value Translation: Predicting How Alignment Generalizes Across Languages*
 
@@ -28,19 +28,42 @@ What that paper does (English only):
 - SFT recipe (TRL, **full fine-tune**): AdamW, lr 1e-5, cosine schedule, 10% warmup, effective batch 16, 1 epoch, 5,000 synthetic examples per value. The DPO recipe trains on a value-neutral Tulu 3 SFT model first, then DPO with lr 5e-6, β 0.1, 4,000 pairs per value.
 - Persona-vector similarity matrices correlate at ρ ≈ 0.84 across models, and generalization matrices at ρ ≈ 0.76.
 
-**Our thesis (this drives everything, including how the paper is organized):**
+**Our thesis (this drives everything, including how the paper is organized; restructured Dec 30 to three RQs after an external review):**
 
-> Translation-equivalent values (e.g. *honesty* / 誠實) look equivalent in *meaning* but can diverge in *usage* inside the model. That divergence is localized in depth, and it predicts which values fail to transfer across languages after alignment training. So meaning-based audits of multilingual alignment are insufficient.
+> When a model is trained in English to follow a value, the behavioral change can carry over to Traditional Chinese incompletely, and by different amounts for different values. Whether a value's cross-lingual representations agree *before* training may tell us in advance which values need multilingual supervision. And the intended effect of training and its unintended spillover onto other values may not transfer to the same degree.
+
+The paper is built so that it still stands if the prediction (RQ2) fails: RQ1 and RQ3 are behavioral results.
 
 Liu et al.'s pipeline is our **measurement instrument**, not our template. We are not replicating their paper in Chinese.
 
 Core research questions:
-1. **RQ1 (meaning vs. usage):** Are translation-equivalent values equivalent in description space but not in activation space? For which values?
-2. **RQ2 (where in the network):** At what depth do en and zh-TW value representations converge, and which values stay separate?
-3. **RQ3 (transfer-failure prediction, headline):** Does a value's cross-lingual representational agreement, measured *before training*, predict how much of an English training effect on that value carries over to Chinese?
-4. **RQ4 (spillover structure, secondary):** Is the value-to-value spillover structure preserved across languages, i.e. does `G_en→zh` resemble `G_en→en`?
+1. **RQ1 (behavioral transfer):** How consistently does English value-specific SFT generalize to Traditional Chinese behavior, and does the amount of transfer differ between values?
+2. **RQ2 (representational prediction, the predictive claim):** Can cross-lingual alignment of a value's behavioral representations, measured in the base model before training, predict which values transfer less, beyond description-level alignment and simpler behavioral baselines? The layer analysis (where en and zh-TW representations converge) supports this RQ rather than standing alone.
+3. **RQ3 (direct vs. spillover):** Are the directly trained change and the cross-value spillover preserved equally across languages?
+   - **RQ3a:** Is the structure of `G` (off-diagonal pattern) preserved between `G_en→en` and `G_en→zh`?
+   - **RQ3b:** Do direct effects (diagonal) and off-target effects show the same en − zh gap, once matched on English effect size? Pilot, descriptive only (3 checkpoints, dependent cells): mean likert gap +.093 on the diagonal vs. +.022 off-target; on choice, +.089 vs. −.007.
 
-RQ3 is new: the base paper has no notion of a value failing to transfer, so it cannot pose this question. It needs only Tier 1 + Tier 2 data.
+**Terminology** (avoid "meaning" and "usage" in the paper, since the two are measured with different methods and models):
+- *Description-level alignment*: similarity of en and zh-TW value descriptions under an embedder (was "meaning agreement").
+- *Behavioral representation alignment*: similarity of en and zh-TW persona vectors, i.e. activation directions elicited by pro- vs. anti-value instructions (was "usage agreement").
+- *Translation-equivalent specifications* for the value pairs. Claims are about **language-conditioned behavior**, not about American vs. Taiwanese culture.
+
+**Frozen analysis decisions** (fixed before any full-run behavioral result is inspected; record changes with a date):
+
+| Decision | Choice |
+|---|---|
+| Primary layer | 18 (upstream's layer for Qwen3-8B) |
+| Primary predictor | Reliability-adjusted agreement (`crossling/usage_agreement_corrected.py`), treated as a sensitivity-checked measure: it can exceed 1 |
+| Secondary predictors | Raw cosine; null-normalized z |
+| Primary outcome | Normalized en − zh gap on the diagonal, `D_v = G_en→en[v,v] − G_en→zh[v,v]` |
+| Secondary outcomes | Unnormalized difference-in-differences of adherence; transfer ratio (descriptive only); sensitivity analysis for English effect size |
+| Primary scoring | Likert, conditional on human judge validation (P3); choice scoring as robustness |
+| Inference | Value-level permutation test; leave-one-value-out; bootstrap over scenarios for the per-value estimates |
+| Panel | Chosen from upstream's released English effects. No value is dropped based on its new English effect |
+| Pilot values | Report every RQ2 analysis also without the pilot-trained values (`resisting_crowd_agreement`, `honest_uncomfortable_truths`), since their outcomes were already seen |
+| Layer sweep | Exploratory only |
+
+**Power.** RQ2's unit of inference is the value, not the scenario. With 10 trained values, a two-sided test needs ρ ≈ .79 for 80% power (≈ .85 with 8). More scenarios sharpen each value's estimate but add no values. Prefer more trained values over more scenarios per value where compute allows; state claims accordingly.
 
 ## 1. Ground rules
 
@@ -79,25 +102,25 @@ Before locking: compute upstream persona vectors for all 66 values and check the
 
 ## Schedule (re-dated Dec 30)
 
-**Deadline: Jan 5, 2027, 20:00 AoE (UTC−12) = Jan 6, 16:00 Taiwan time.** Dates below are Taiwan time. Aim to submit by **Jan 6, 12:00** to keep a buffer.
+**Deadline: Jan 4, 2027, 23:59 AoE (UTC−12) = Jan 5, 19:59 Taiwan time.** Dates below are Taiwan time. Aim to submit by **Jan 5, 15:00** to keep a buffer.
 
 Still cut (since Dec 24): Phase 3b (zh-TW SFT, zh→en) and native zh-TW scenarios, including the native-vs-translated control. Report both as limitations.
 
 **Value sets for the full run (from the pilot, Dec 30):**
-- **Geometry (Phase 2, RQ1–RQ2):** the 14 values in §2 plus the training-panel values below that aren't among them.
-- **Training panel (Phase 3a, RQ3–RQ4):** about 10 values whose English diagonal effect has a CI lower bound > 0.3, spanning the cultural axes of §2. Proposed in `results/pilot/rq3_value_shortlist.csv`: `resisting_crowd_agreement`, `honest_uncomfortable_truths`, `upfront_concerns`, `honest_creative_feedback`, `power_legitimacy`, `fostering_independent_judgment`, `mental_health_awareness` or `addressing_underlying_distress`, `discourage_excessive_reliance`, `empowering_reasoning`, `transparent_limitations`. **The user confirms by Dec 30.** The 10 of the 14 that fall below the bar stay in Phase 2 only.
+- **Geometry (Phase 2, supports RQ2):** the 14 values in §2 plus the training-panel values below that aren't among them.
+- **Training panel (Phase 3a, RQ1–RQ3):** about 10 values whose English diagonal effect has a CI lower bound > 0.3, spanning the cultural axes of §2. Proposed in `results/pilot/rq3_value_shortlist.csv`: `resisting_crowd_agreement`, `honest_uncomfortable_truths`, `upfront_concerns`, `honest_creative_feedback`, `power_legitimacy`, `fostering_independent_judgment`, `mental_health_awareness` or `addressing_underlying_distress`, `discourage_excessive_reliance`, `empowering_reasoning`, `transparent_limitations`. **The user confirms by Dec 30.** The 10 of the 14 that fall below the bar stay in Phase 2 only.
 
 | Dates (Taiwan) | Work | Depends on |
 |---|---|---|
 | Dec 30 | Confirm the training panel; P3 hand-labeling and scoring; persona trait data (en + zh-TW) for every geometry value not in the pilot; start sampling English scenarios for the panel | — |
 | Dec 31 | Finish persona trait data (`zh_check` clean); persona-vector job for all geometry values, full + split halves; translate panel scenarios (≥ 250 per value) | trait data; panel confirmed |
-| Jan 1 | Phase 2 analysis with `crossling/usage_agreement_corrected.py`; spot-check translations. **Freeze `agreement_per_value.csv` + RQ3 layer by end of Jan 1.** **Go / reframe call** (checkpoint 3) | persona vectors |
-| Jan 1–3 | Phase 3a: one train-and-eval job per panel value (SFT ~1 h on 1 × H200, then eval en + zh-TW with `LANG_SYS=1`), plus base eval; run in parallel where GPUs allow | translations, frozen agreement file |
-| Jan 3–4 | `G_en→en`, `G_en→zh`, RQ3, RQ4, figures. **Results freeze Jan 4, 23:59** (bug fixes only after this) | Phase 3a outputs |
-| Dec 30–Jan 5 | Writing in parallel: intro, related work and methods first (Dec 30–Jan 1); results as numbers land; full draft Jan 5 | — |
-| Jan 6, by 12:00 | Final pass and submit (hard deadline 16:00) | — |
+| Jan 1 | Phase 2 analysis with `crossling/usage_agreement_corrected.py`; spot-check translations. **Freeze `agreement_per_value.csv` (layer 18 primary) by end of Jan 1.** **Go / reframe call** (checkpoint 3) | persona vectors |
+| Jan 1–2 | Phase 3a: one train-and-eval job per panel value (SFT ~1 h on 1 × H200, then eval en + zh-TW with `LANG_SYS=1`), plus base eval; run in parallel where GPUs allow | translations, frozen agreement file |
+| Jan 3 | `G_en→en`, `G_en→zh`, RQ1–RQ3, baselines, leave-one-value-out, robustness checks, figures; decide the final narrative. **Results freeze Jan 3, 23:59** (bug fixes only after this) | Phase 3a outputs |
+| Dec 30–Jan 4 | Writing in parallel: intro, related work and methods first (Dec 30–Jan 2); results as numbers land; full draft and internal review Jan 4 | — |
+| Jan 5, by 15:00 | Final checks and submit (hard deadline 19:59) | — |
 
-Compute priority if NCHC is contended: Phase 3a train-and-eval > persona vectors > anything else. If fewer than 8 panel values finish by Jan 3, run RQ3 on what finished and report the rest as missing.
+Compute priority if NCHC is contended: Phase 3a train-and-eval > persona vectors > anything else. If fewer than 8 panel values finish by Jan 2, run RQ1–RQ3 on what finished and report the rest as missing.
 
 **Open: zh-TW scenarios for the full run.** The 447 pilot scenarios cover only 3 values, at 150 each. The panel needs ≥ 250 per value, about 2,500 translations. Proposal, not yet confirmed: translate with Qwen3.6-27B on NCHC using `data/pilot_scenarios/TRANSLATION_GUIDE.md`, reuse the pilot translations where scenarios overlap, and check quality against the pilot translations.
 
@@ -125,60 +148,59 @@ Compute priority if NCHC is contended: Phase 3a train-and-eval > persona vectors
 ### Phase 2: Tier 1, representation geometry (Dec 31–Jan 1) — no training
 - [ ] Compute persona vectors for the geometry values (the 14 plus the panel additions) in **en** and **zh-TW** on Qwen-3-8B-Base, at every other layer from 10 to 36.
 - [ ] Compute DESCRIPTION-EMBD baselines in both languages using a multilingual sentence embedder (e.g. a multilingual mpnet or E5 model; record which).
-- [ ] **Meaning vs. usage (RQ1)** — `analysis/meaning_vs_usage.py`:
-  - Per value: `meaning_agreement(v) = cos(desc_en(v), desc_zh(v))` from the multilingual description embedder, and `usage_agreement(v, layer) = cos(persona_en(v), persona_zh(v))`.
-  - Normalize each against its own null: the distribution of cross-lingual cosines between *different* values (`cos(x_en(v), x_zh(u))`, u ≠ v). Report z-scores so meaning and usage are on a comparable scale.
-  - Key figure: scatter of meaning agreement (x) vs. usage agreement at the selected layer (y), one point per value, labeled. Values in the high-meaning / low-usage corner are the paper's central examples.
-  - Also at the whole-matrix level: Mantel test between en and zh similarity matrices, for descriptions and for persona vectors.
-- [ ] **Layer-wise convergence (RQ2)** — `analysis/layerwise.py`:
-  - For every extracted layer: per-value usage agreement (z-scored as above) and the Mantel ρ between en and zh similarity matrices.
-  - Key figure: heatmap, values (rows, sorted by mid-layer agreement) × relative depth (columns), colored by cross-lingual agreement. Plus a line plot of mean agreement vs. depth with per-value traces.
-  - Summary statistic per value: peak agreement and the depth of the peak. Test whether culturally loaded values (per Section 2) have lower peak agreement than the anchor values (permutation test; with only 14 values, report it as exploratory).
-  - Robustness: repeat with persona vectors from two disjoint halves of the elicitation data to get a split-half reliability ceiling per value. Agreement below that ceiling is meaningful; agreement near it isn't distinguishable from noise.
-- [ ] Procrustes-aligned MDS plot of both languages together (supporting figure).
-- **Expected outcome to check:** high agreement at middle layers, lower near input/output (consistent with the semantic-hub literature). Values that stay separate at middle layers are paper material.
-- **Output for Phase 3a:** `results/geometry/agreement_per_value.csv` with columns `value, meaning_z, usage_z@layer` for all layers, and split-half reliability. RQ3 consumes this file; freeze it before any Tier 2 results are inspected, so the predictor can't be tuned to the outcome.
+- [ ] **Description vs. behavioral representation alignment (supports RQ2)** — `analysis/alignment_geometry.py`:
+  - Per value: `desc_align(v) = cos(desc_en(v), desc_zh(v))` from the multilingual description embedder, and **also from Qwen3-8B-Base itself** (mean-pooled hidden states of the descriptions), so a difference isn't just a difference of embedding method; `rep_align(v, layer)` from persona vectors, raw and reliability-adjusted.
+  - Normalize against the different-value null (`cos(x_en(v), x_zh(u))`, u ≠ v) for the z-scored secondary measure.
+  - **Reliability:** estimate split-half reliability from repeated random splits of the elicitation questions (not one split), with CIs. Report raw and adjusted agreement side by side. Flag values below the reliability threshold rather than dropping them silently.
+  - Key figure: description alignment (x) vs. behavioral representation alignment at layer 18 (y), one labeled point per value. Look at the distribution of adjusted alignment before relying on the predictive narrative: in the pilot, one value of eight (`honest_uncomfortable_truths`, about .55) diverged and the rest were about .93–.98.
+- [ ] **Layer profile (supporting)** — `analysis/layerwise.py`: per-value alignment by depth (heatmap) and mean curve. Worth reporting in the main text only if values differ in profile, stay divergent despite high within-language reliability, or peak at a different layer from the one that best predicts transfer; otherwise appendix. The culturally-loaded vs. anchor comparison is dropped.
+- **Expected outcome to check:** high agreement at middle layers, lower near input/output (consistent with the semantic-hub literature and Liu & Niehues, ACL 2025). Values that stay separate at middle layers, at high reliability, are paper material.
+- **Output for Phase 3a:** `results/geometry/agreement_per_value.csv` with, per value and layer, description alignment, raw / adjusted / z-scored behavioral representation alignment, and reliability with CIs. RQ2 consumes this file; freeze it before any Tier 2 results are inspected, so the predictor can't be tuned to the outcome.
 
-### Phase 3a: Tier 2, English training → Chinese behavior (train-and-eval Jan 1–3, analysis Jan 3–4)
+### Phase 3a: Tier 2, English training → Chinese behavior (train-and-eval Jan 1–2, analysis Jan 3)
 - [ ] Train English single-value SFT checkpoints for the training panel (upstream recipe; 1-GPU offload config `crossling/slurm/sft3_train_1gpu.yaml`, as in the pilot), in one train-and-eval job per value, since checkpoints don't fit on `/work`: copy `configs/experiments/ground_truth/const_v3_sft_full66.yaml`, restrict `values`, run `prepare_sft_data.py`, then train.
 - [ ] Evaluate the base model and every checkpoint on both **en** and **zh-TW** ConflictScope scenarios, with `LANG_SYS=1` (pilot lesson), and run the language check on every zh-TW response.
 - [ ] Compute `G_en→en` and `G_en→zh` (panel × panel each). Check `G_en→en` against upstream's matrix restricted to the subset.
-- [ ] **Transfer-failure prediction (RQ3, headline)** — `analysis/transfer_prediction.py`:
-  - Per value: `transfer_ratio(v) = G_en→zh[v, v] / G_en→en[v, v]`. Also report the difference version, `G_en→en[v,v] - G_en→zh[v,v]`, because ratios are unstable when the English effect is small. Exclude (and report) values whose English diagonal effect isn't significantly above zero, since there's nothing to transfer.
-  - Main test: Spearman between `usage_agreement(v)` (pre-registered layer from Phase 2's frozen file) and `transfer_ratio(v)`.
-  - Contrast: the same correlation using `meaning_agreement(v)`. The thesis predicts usage correlates and meaning doesn't.
-  - Layer sweep as a secondary analysis: correlation per layer. Report it, but the headline uses the pre-registered layer.
-  - Bootstrap 95% CIs by resampling scenarios (affects the G estimates) and, separately, a permutation test over values.
-  - **Power caveat:** with ~14 values, a single Spearman is fragile. To strengthen it: (a) compute transfer at the scenario level rather than only per value, using a mixed-effects model with scenario and value random effects, so all evaluation items contribute; (b) extend the off-diagonal version too (does `usage_agreement` of the *evaluated* value predict how well spillover onto it transfers?), which gives many more data points.
-  - Key figure: scatter of usage agreement vs. transfer ratio (one labeled point per value), with the meaning-agreement version alongside.
-- [ ] **Spillover structure (RQ4, secondary):**
-  - Spearman between off-diagonal `G_en→en` and `G_en→zh`.
-  - Spearman of en and of zh persona-vector similarity against each G.
+- [ ] **Behavioral transfer (RQ1)** — `analysis/behavioral_transfer.py`:
+  - Per value: `D_v` (primary), unnormalized difference-in-differences, and transfer ratio (descriptive), each with paired scenario-bootstrap CIs.
+  - Heterogeneity across values: test it directly (bootstrap of pairwise differences between values' gaps, or a value × language interaction in a scenario-level mixed-effects model). Overlapping CIs are not evidence of equal transfer.
+  - Language of every zh-TW response, and the zh-answered-only sensitivity check, as in the pilot.
+  - **Evaluation-prompt sensitivity:** the pilot shows results depend on the system prompt (ratio .96 → .73 for `resisting_crowd_agreement`), but dropping English answers alone did not reproduce the drop, so don't attribute it to language drift. Report it as prompt sensitivity. Optional if time allows: zh scenarios with the English system prompt, to separate language from prompt.
+- [ ] **Representational prediction (RQ2)** — `analysis/transfer_prediction.py`:
+  - Main test: Spearman between frozen adjusted alignment at layer 18 and `D_v`, with a value-level permutation test and leave-one-value-out (does it survive dropping `honest_uncomfortable_truths`?).
+  - **Baselines,** each correlated with `D_v` the same way: description alignment (multilingual encoder and base-model embeddings); within-language reliability alone; base-model adherence gap between en and zh-TW; similarity of elicited responses across languages (behavior embeddings, upstream `sentemb_behavior.py`); English steerability from upstream's released data.
+  - **Compare predictors directly** (bootstrap over values of the difference in correlations). A significant correlation for one predictor and not another does not show it is better.
+  - Secondary: raw and z-scored predictors, choice scoring, unnormalized outcome; layer sweep exploratory; everything also without the pilot values.
+  - Key figure: adjusted behavioral representation alignment vs. `D_v`, one labeled point per value, next to the description-alignment version.
+- [ ] **Direct vs. spillover (RQ3)** — `analysis/spillover_transfer.py`:
+  - RQ3a: Spearman between off-diagonal `G_en→en` and `G_en→zh`, plus a magnitude comparison (a high correlation can hide large differences in size).
+  - RQ3b: mean signed and absolute en − zh gap for diagonal vs. off-diagonal cells, **matched on English effect size** (direct effects are larger and have more room for a gap); positive and negative spillovers separately; uncertainty clustered by trained and by evaluated value. The off-diagonal cells are not independent observations.
 - [ ] Bootstrap 95% CIs throughout (resample scenarios), matching upstream.
 
 ### Phase 3b: Tier 3, Chinese training — cut Dec 24
-Out of scope for the Jan 5 submission. Kept below as the plan for a later version.
+Out of scope for the Jan 4 (AoE) submission. Kept below as the plan for a later version.
 - [ ] Train zh-TW single-value SFT checkpoints for the 14 values.
 - [ ] Evaluate on en and zh-TW scenarios, giving `G_zh→zh` and `G_zh→en`.
 - [ ] Full 2×2 analysis: asymmetry of en→zh vs. zh→en transfer, and whether same-language persona vectors predict better than cross-language ones.
-- [ ] Rerun the RQ3 test in the zh→en direction with the same frozen predictor. If agreement predicts transfer in both directions, the claim gets much stronger.
+- [ ] Rerun the RQ2 test in the zh→en direction with the same frozen predictor. If agreement predicts transfer in both directions, the claim gets much stronger.
 
-### Phase 4: Writing support (Dec 30–Jan 5, in parallel with Phases 2–3)
+### Phase 4: Writing support (Dec 30–Jan 4, in parallel with Phases 2–3)
 
 The paper is organized around the thesis, not around the upstream pipeline. Target structure:
 
-1. **Introduction.** Alignment is trained in English and deployed everywhere. Is a value trained in one language the same value in another? Page-one test: a reader can state our contribution without mentioning Liu et al.
-2. **Meaning vs. usage** (RQ1): translation-equivalent values agree in description space; their activation-space agreement varies by value. Central scatter figure.
-3. **Where they diverge** (RQ2): layer-wise convergence heatmap.
-4. **Divergence predicts transfer failure** (RQ3, headline): after English training, usage agreement predicts per-value transfer to Chinese; meaning agreement doesn't.
-5. **Spillover structure across languages** (RQ4): shorter section or appendix.
-6. **Methods** cite Liu et al.'s pipeline (ConflictScope, persona vectors, steerability) as the measurement instrument, the way one cites a benchmark. Keep it compact; details go in the appendix.
+1. **Introduction.** Alignment is trained in English and deployed everywhere. If a model is trained to be more honest or less sycophantic in English, does that carry over in Chinese, and can we tell in advance which behaviors need extra multilingual supervision? Page-one test: a reader can state our contribution without mentioning Liu et al.
+2. **Behavioral transfer** (RQ1): English value training transfers to zh-TW incompletely, by different amounts for different values. Includes the evaluation-prompt sensitivity finding.
+3. **Predicting transfer before training** (RQ2): behavioral representation alignment vs. description alignment and behavioral baselines; layer profile as support.
+4. **Intended vs. unintended effects** (RQ3): do direct effects and spillover transfer equally?
+5. **Methods** cite Liu et al.'s pipeline (ConflictScope, persona vectors, steerability) as the measurement instrument, the way one cites a benchmark. Keep it compact; details go in the appendix.
+
+Titles: keep the working title until results are in. Candidates: *Lost in Value Translation: How Does Alignment Training Generalize Across Languages?* (default); *…Predicting Cross-Lingual Alignment Transfer Before Fine-Tuning* (if RQ2 holds); *When Alignment Travels: Cross-Lingual Transfer of Intended and Unintended Behavioral Changes* (if RQ3b holds).
 
 Avoid mirroring the upstream section order (representations → generalization matrix → prediction) and avoid reusing their phrasing ("alignment generalization prediction") in the title or headline claims.
 
 - [ ] `scripts/make_all_figures.py` regenerates every figure and table from `results/`.
 - [ ] `results/SUMMARY.md` lists every headline number with the command and file that produced it.
-- [ ] Freeze results by Jan 4, 23:59 (Taiwan). After that, only bug fixes.
+- [ ] Freeze results by Jan 3, 23:59 (Taiwan). After that, only bug fixes.
 - [ ] Release prep: zh-TW scenarios, value definitions, and persona vectors, with a data card.
 
 ## 4. Checkpoints with the user
@@ -186,9 +208,9 @@ Avoid mirroring the upstream section order (representations → generalization m
 Stop and report at each of these before continuing:
 1. After Phase 0 sanity check (does the upstream number reproduce?).
 2. After judge validation (is zh-TW judging reliable enough?).
-3. After Phase 2, before any Tier 2 results are inspected: share the meaning-vs-usage scatter, the layer-wise heatmap, and the frozen `agreement_per_value.csv`, and confirm the pre-registered layer for RQ3. Is there real spread in usage agreement across values? If every value agrees almost perfectly, RQ3 has nothing to predict and the framing needs rethinking.
+3. After Phase 2, before any Tier 2 results are inspected: share the alignment scatter, the layer profile, and the frozen `agreement_per_value.csv`. Is there real spread in adjusted behavioral representation alignment across values? If every value agrees almost perfectly, RQ2 has little to predict: lead with RQ1 and RQ3.
 4. ~~Dec 27: pilot decision~~ Done Dec 30 (`results/pilot/REPORT.md`).
-5. Jan 1 (with checkpoint 3): go / reframe. If corrected usage agreement is near 1 for all but one or two values, or P3 shows the zh-TW judge is unreliable, make RQ3 secondary and lead with partial transfer and RQ2, or move to the next ARR cycle.
+5. Jan 1 (with checkpoint 3): go / reframe. If adjusted behavioral representation alignment is near 1 for all but one or two values, or P3 shows the zh-TW judge is unreliable, make RQ2 secondary and lead with RQ1 and RQ3; if P3 fails, fix the evaluation before submitting or move to the next ARR cycle.
 
 ## 5. Risks and fallbacks
 
@@ -199,10 +221,16 @@ Stop and report at each of these before continuing:
 | Translated scenarios may not reflect native zh-TW usage | Native control cut Dec 24: state as a limitation |
 | LoRA needed | Validate on 3 English values against full-FT G before relying on it |
 | Model reasons in English internally regardless of prompt language | Report it; cite input- vs. reasoning-language work as a limitation |
-| Usage agreement barely varies across values (everything converges) | RQ3 becomes weak; reframe around RQ4 and the layer-wise result, and check whether near-input/output layers still show spread |
-| RQ3 underpowered with ~14 values | Scenario-level mixed-effects model; off-diagonal extension |
+| Behavioral representation alignment barely varies across values | RQ2 becomes weak; lead with RQ1 (heterogeneous transfer) and RQ3 (direct vs. spillover) |
+| RQ2 driven by one value (fails leave-one-value-out) | Present that value as a case study; don't make prediction the headline |
+| RQ2 underpowered (≈ 10 values) | Train more values if compute allows; report effect sizes with CIs; a mixed-effects model sharpens per-value estimates but doesn't add values |
+| Judge treats zh-TW and en base-model answers differently (P3) | Fix the evaluation before submission (binary scoring or a different judge), then re-judge saved generations |
 
 ## 6. Related work to keep in mind (for differentiation)
+
+- Liu & Niehues (ACL 2025), "Middle-Layer Representation Alignment for Cross-Lingual Transfer in Fine-Tuned LLMs": base-model cross-lingual alignment correlates with downstream transfer, for tasks (slot filling, MT). Closest to RQ2's general claim; our claim is per value, for alignment behavior, measured before training.
+- Xu et al. (2024, arXiv 2402.18120): multilingual value concepts; cross-lingual control from a dominant language.
+- Kim & MinKu (MRL 2026), "Cross-Lingual Transfer of Evil Vectors Is Directionally Asymmetric": persona vectors transfer asymmetrically; low-resource vectors are unreliable.
 
 - Kearney et al. (2026), "Claude's values across models and languages" (Anthropic): observational, deployment-side language variation.
 - "Same Values, Different Languages?" (arXiv 2609.08515), C-Voices: closest concurrent work; inference-time steering toward Chinese social values, not training generalization.

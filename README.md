@@ -1,15 +1,12 @@
 # Cross-Lingual Value Geometry
 
-*Working title: Lost in Value Translation: Predicting How Alignment Generalizes Across Languages* (target: ARR, Jan 5 2027, 20:00 AoE = Jan 6, 16:00 Taiwan time)
+*Working title: Lost in Value Translation: Predicting How Alignment Generalizes Across Languages* (target: ARR, Jan 4 2027, 23:59 AoE = Jan 5, 19:59 Taiwan time)
 
-Translation-equivalent values (e.g. *honesty* / 誠實) can look the same in **meaning** while being used differently inside a model. This project tests whether that gap between meaning and **usage**:
+When a model is trained in English to follow a value (e.g. *honesty*, 誠實), does the behavioral change carry over to Traditional Chinese (zh-TW)? Three research questions:
 
-1. differs from value to value (**RQ1**),
-2. sits at particular depths in the network (**RQ2**),
-3. predicts, before any training, which values fail to transfer from English alignment training to Traditional Chinese (zh-TW) behavior (**RQ3**, the headline), and
-4. whether value-to-value spillover keeps the same structure across languages (**RQ4**).
-
-If usage agreement predicts transfer and meaning agreement doesn't, meaning-based audits of multilingual alignment are not enough.
+1. **RQ1, behavioral transfer:** how consistently English value-specific SFT generalizes to zh-TW behavior, and whether transfer differs between values.
+2. **RQ2, prediction:** whether cross-lingual alignment of a value's behavioral representations (persona vectors), measured before training, predicts which values transfer less, beyond description-level alignment and simpler behavioral baselines.
+3. **RQ3, direct vs. spillover:** whether the directly trained change and its spillover onto other values are preserved equally across languages.
 
 We use the pipeline from Liu et al. (2026), [*Predicting Alignment Generalization with Value Representations*](https://arxiv.org/abs/2610.12410) ([code](https://github.com/andyjliu/value-generalization)), as the measurement tool: ConflictScope scenarios with an LLM judge, single-value SFT, the steerability matrix `G`, and persona vectors. This is not a Chinese replication of that paper.
 
@@ -21,8 +18,8 @@ As of **Dec 30, 2026**: the plan is v1 (`PLAN.md`), and the pilot is done.
 - ✅ Paper sanity check: all 165 upstream RQ1 checks reproduce on CPU (persona ρ = 0.410, Qwen-3-8B SFT).
 - ✅ Diagonal-effect analysis over all 66 values from the released data (`results/pilot/diag66.csv`). Only 6–8 of the proposed 14 values have a significant English self-steering effect; see `PILOT.md`, Finding 1.
 - ✅ zh-TW value definitions, `urial0_zhtw` scaffold, persona trait data (8 values) and 447 translated pilot scenarios. Reviews by the team still open.
-- ✅ **Pilot** (`results/pilot/REPORT.md`): usage agreement varies across values (P1, GO), and English SFT transfers only partly to zh-TW once the eval language is forced (P2, GO on partial transfer). zh-TW judge check (P3) waits for hand labels.
-- ☐ Full run, re-dated Dec 30 (`PLAN.md`, Schedule): confirm the RQ3 training panel and label P3 (Dec 30), persona vectors and frozen agreement file (Jan 1), train-and-eval (Jan 1–3), results freeze (Jan 4), submit (Jan 6, 12:00 Taiwan time).
+- ✅ **Pilot** (`results/pilot/REPORT.md`): behavioral representation alignment varies across values (P1, GO; after reliability correction mostly one value diverges), and English SFT transfers only partly to zh-TW once the eval language is forced (P2, GO on partial transfer). zh-TW judge check (P3) waits for hand labels.
+- ☐ Full run, re-dated Dec 30 (`PLAN.md`, Schedule): confirm the RQ3 training panel and label P3 (Dec 30), persona vectors and frozen agreement file (Jan 1), train-and-eval (Jan 1–2), results freeze (Jan 3), submit (Jan 5, 15:00 Taiwan time).
 
 ## Repository layout
 
@@ -81,7 +78,7 @@ An **ERROR** means a character is Simplified Chinese: regenerate the text or con
 - **Same instrument in both languages.** The judge, generator, scenario pairs and judge instructions stay fixed. Only the language changes.
 - **zh-TW only.** All Chinese text is Traditional Chinese in Taiwan usage and passes `zh_check.py`.
 - **Config-driven and reproducible.** Every run is driven by YAML, writes to `results/<experiment>/` with its config copied alongside, and uses fixed seeds.
-- **Pre-registration.** The per-value agreement file from Phase 2 (`results/geometry/agreement_per_value.csv`) and the RQ3 layer are frozen before any Tier 2 transfer results are looked at.
+- **Pre-registration.** The per-value agreement file from Phase 2 (`results/geometry/agreement_per_value.csv`) and the analysis decisions in `PLAN.md` §0 (layer 18, predictor, outcome, inference) are frozen before any full-run transfer results are looked at.
 
 ## Values
 
