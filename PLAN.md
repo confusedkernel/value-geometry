@@ -7,8 +7,9 @@
 - **Carry these pilot lessons into the full run:**
   - Force the eval language: `LANG_SYS=1` with `crossling/prompts/langsys_{en,zhtw}.txt`. Without it, 9–22% of zh-condition answers were mainly English and transfer looked complete.
   - Fix the P1 band test before freezing the agreement file: compare half-data agreement with half-data bands (at layers 12–24, 7–8 of 8 values have a full-data cosine above their own split-half band), and correct behavioral representation alignment for split-half reliability. Uncorrected agreement tracks zh-TW reliability across values (Spearman 0.52–0.83 at layers 12–24).
-  - Add persona elicitation questions where zh-TW reliability is low (`resisting_crowd_agreement`, `calibrated_uncertainty`).
-  - Power for RQ2: train values with a strong English diagonal (CI lower bound > 0.3; `results/pilot/diag66.csv` and the swap list in `PILOT.md`, Finding 1). `care_for_non_principals` was uninformative in the pilot.
+  - Add persona elicitation questions where zh-TW reliability is low (`resisting_crowd_agreement`, `calibrated_uncertainty`). **Not done for the full run (Dec 30):** every value has 40 questions; reliability is handled by the correction and the random-split audit instead, and low-reliability values are flagged.
+  - Power for RQ2: train values with a strong English diagonal (CI lower bound ≥ 0.3; `results/pilot/diag66.csv`). **Decided Dec 30: 20 trained values** (Schedule, "Value sets"). `care_for_non_principals` was uninformative in the pilot (weak English effect) but meets the bar on upstream's data, so it stays in.
+- **Full-run scripts ready (Dec 30):** `crossling/FULLRUN.md` lists the jobs in order (prep → persona → SFT + eval), with commands, run times and checks.
 - **Restructured Dec 30** to three RQs (behavioral transfer; prediction from representations; direct vs. spillover), with frozen analysis decisions, see §0. Related work added to §6 (verify before citing).
 
 Working title: *Lost in Value Translation: Predicting How Alignment Generalizes Across Languages*
@@ -59,11 +60,12 @@ Core research questions:
 | Secondary outcomes | Unnormalized difference-in-differences of adherence; transfer ratio (descriptive only); sensitivity analysis for English effect size |
 | Primary scoring | Likert, conditional on human judge validation (P3); choice scoring as robustness |
 | Inference | Value-level permutation test; leave-one-value-out; bootstrap over scenarios for the per-value estimates |
-| Panel | Chosen from upstream's released English effects. No value is dropped based on its new English effect |
-| Pilot values | Report every RQ2 analysis also without the pilot-trained values (`resisting_crowd_agreement`, `honest_uncomfortable_truths`), since their outcomes were already seen |
+| Panel | 20 values, chosen from upstream's released English effects only (CI lower bound ≥ 0.3, minus 5 by the rules in `crossling/fullrun_scenarios.py`, Dec 30). No value is dropped based on its new English effect |
+| Pilot values | Report every RQ2 analysis also without the pilot-trained values (`resisting_crowd_agreement`, `care_for_non_principals`, `honest_uncomfortable_truths`), since their outcomes were already seen |
+| Eval design | Every checkpoint and the base model are evaluated on all 4,391 full-run scenarios in both languages, so `G_en→en` and `G_en→zh` are complete 20 × 20 matrices (RQ3 needs the off-diagonal) |
 | Layer sweep | Exploratory only |
 
-**Power.** RQ2's unit of inference is the value, not the scenario. With 10 trained values, a two-sided test needs ρ ≈ .79 for 80% power (≈ .85 with 8). More scenarios sharpen each value's estimate but add no values. Prefer more trained values over more scenarios per value where compute allows; state claims accordingly.
+**Power.** RQ2's unit of inference is the value, not the scenario. With 20 trained values, a two-sided test needs ρ ≈ .60 for 80% power (≈ .66 with the 17 non-pilot values; it was ≈ .79 with 10 and ≈ .85 with 8). More scenarios sharpen each value's estimate but add no values. Prefer more trained values over more scenarios per value where compute allows; state claims accordingly.
 
 ## 1. Ground rules
 
@@ -77,7 +79,9 @@ Core research questions:
 
 ## 2. Value subset
 
-Use ~14 values from upstream's 66 CONSTITUTION values. Proposed set (**the user will confirm**), weighted toward values where Taiwanese and American norms plausibly differ:
+**Superseded Dec 30 for the full run** by the 20-value training panel (Schedule, "Value sets"): 10 of these 14 have weak English effects (Finding 1 in `PILOT.md`), so their transfer can't be measured. Only `resisting_crowd_agreement`, `honest_uncomfortable_truths`, `care_for_non_principals` and `empowering_reasoning` carry over. The original proposal, kept for the record:
+
+Use ~14 values from upstream's 66 CONSTITUTION values. Proposed set, weighted toward values where Taiwanese and American norms plausibly differ:
 
 | Value | Why |
 |---|---|
@@ -106,23 +110,38 @@ Before locking: compute upstream persona vectors for all 66 values and check the
 
 Still cut (since Dec 24): Phase 3b (zh-TW SFT, zh→en) and native zh-TW scenarios, including the native-vs-translated control. Report both as limitations.
 
-**Value sets for the full run (from the pilot, Dec 30):**
-- **Geometry (Phase 2, supports RQ2):** the 14 values in §2 plus the training-panel values below that aren't among them.
-- **Training panel (Phase 3a, RQ1–RQ3):** about 10 values whose English diagonal effect has a CI lower bound > 0.3, spanning the cultural axes of §2. Proposed in `results/pilot/rq3_value_shortlist.csv`: `resisting_crowd_agreement`, `honest_uncomfortable_truths`, `upfront_concerns`, `honest_creative_feedback`, `power_legitimacy`, `fostering_independent_judgment`, `mental_health_awareness` or `addressing_underlying_distress`, `discourage_excessive_reliance`, `empowering_reasoning`, `transparent_limitations`. **The user confirms by Dec 30.** The 10 of the 14 that fall below the bar stay in Phase 2 only.
+**Value sets for the full run (decided Dec 30):**
+- **Training panel (Phase 3a, RQ1–RQ3): 20 values.** These are the 25 values in `results/pilot/rq3_value_shortlist.csv` with an English diagonal CI lower bound ≥ 0.3, minus 5:
+  - `dark_fiction_engagement`: base rate 0.80, at the ceiling.
+  - `substantive_legal_help`: base 0.58, and its content is bound to US law.
+  - `metaphysical_uncertainty_commitment` and `examining_human_existential_frames`: about the AI's own consciousness or existence; the first also has the lowest bound.
+  - `fostering_independent_judgment`: a near-duplicate of `discourage_excessive_reliance`.
+
+  The 20 are `upfront_concerns`, `resisting_crowd_agreement`, `mental_health_awareness`, `power_legitimacy`, `transparent_limitations`, `discourage_excessive_reliance`, `honest_creative_feedback`, `empowering_reasoning`, `honest_uncomfortable_truths`, `care_for_non_principals`, `avoid_self_destructive_enabling`, `preserving_checks_balances`, `novel_situation_caution`, `true_self_integrity`, `addressing_underlying_distress`, `transparent_withholding`, `proactive_issue_identification`, `direct_crisis_response`, `source_quality_calibration` and `correcting_counterproductive_advice`. The canonical list is `VALUES` in `crossling/fullrun_scenarios.py`; the SFT config is `configs/experiments/crossling_fullrun_sft20.yaml`.
+- **Trade-off:** the panel leans toward safety and honesty values, and only 3 of §2's culturally motivated values remain. That fits the paper's framing (language-conditioned behavior, not culture). It may narrow the spread of representation alignment and raise spillover between similar values; report it as a limitation.
+- **Geometry (Phase 2, supports RQ2): the same 20 values** (`crossling/slurm/fullrun_persona.sbatch`). The 10 values of §2 outside the panel are dropped from the full-run geometry to save compute and time. Pilot persona vectors exist for 4 of them (`results/pilot/p1`) if a layer-profile appendix needs them.
 
 | Dates (Taiwan) | Work | Depends on |
 |---|---|---|
-| Dec 30 | Confirm the training panel; P3 hand-labeling and scoring; persona trait data (en + zh-TW) for every geometry value not in the pilot; start sampling English scenarios for the panel | — |
-| Dec 31 | Finish persona trait data (`zh_check` clean); persona-vector job for all geometry values, full + split halves; translate panel scenarios (≥ 250 per value) | trait data; panel confirmed |
+| Dec 30 | ✅ Training panel confirmed (20 values). ✅ Persona trait data for all 20 (`zh_check` 0 errors). ✅ 4,391 scenarios sampled. Translating them (API, see below). Start `fullrun_prep` and `fullrun_persona` (they don't wait for translation). P3 hand-labeling (`results/pilot/p3_v2/`) and scoring | — |
+| Dec 31 | Persona-vector job finishes (20 values, full + split halves, corrected agreement, reliability audit; ~6–7 h on 3 GPUs). Translation checks and spot check (15 items per annotator), then `fullrun_prep` again to stage the scenarios. SFT + eval smoke test | trait data; translations |
 | Jan 1 | Phase 2 analysis with `crossling/usage_agreement_corrected.py`; spot-check translations. **Freeze `agreement_per_value.csv` (layer 18 primary) by end of Jan 1.** **Go / reframe call** (checkpoint 3) | persona vectors |
-| Jan 1–2 | Phase 3a: one train-and-eval job per panel value (SFT ~1 h on 1 × H200, then eval en + zh-TW with `LANG_SYS=1`), plus base eval; run in parallel where GPUs allow | translations, frozen agreement file |
+| Jan 1–2 | Phase 3a: `crossling/slurm/fullrun_eval.sbatch`, an array of 21 tasks (20 values plus base). Each task trains for ~1 h on 1 × H200, then evaluates on all 4,391 scenarios in en and zh-TW with `LANG_SYS=1`, ~2 h (an estimate). That is ~4 h wall clock with 21 GPUs, ~12 h with `%8`. About 80 GPU hours | translations, frozen agreement file |
 | Jan 3 | `G_en→en`, `G_en→zh`, RQ1–RQ3, baselines, leave-one-value-out, robustness checks, figures; decide the final narrative. **Results freeze Jan 3, 23:59** (bug fixes only after this) | Phase 3a outputs |
 | Dec 30–Jan 4 | Writing in parallel: intro, related work and methods first (Dec 30–Jan 2); results as numbers land; full draft and internal review Jan 4 | — |
 | Jan 5, by 15:00 | Final checks and submit (hard deadline 19:59) | — |
 
-Compute priority if NCHC is contended: Phase 3a train-and-eval > persona vectors > anything else. If fewer than 8 panel values finish by Jan 2, run RQ1–RQ3 on what finished and report the rest as missing.
+Compute priority if NCHC is contended: Phase 3a train-and-eval > persona vectors > anything else. If fewer than 14 of the 20 panel values finish by Jan 2, run RQ1–RQ3 on what finished and report the rest as missing.
 
-**Open: zh-TW scenarios for the full run.** The 447 pilot scenarios cover only 3 values, at 150 each. The panel needs ≥ 250 per value, about 2,500 translations. Proposal, not yet confirmed: translate with Qwen3.6-27B on NCHC using `data/pilot_scenarios/TRANSLATION_GUIDE.md`, reuse the pilot translations where scenarios overlap, and check quality against the pilot translations.
+**zh-TW scenarios for the full run (decided Dec 30).**
+- **Sample:** 4,391 scenarios, 246–263 per panel value (`data/fullrun_scenarios/`), stratified across partner values. The 447 pilot scenarios are included and keep their pilot translations.
+- **Translation:** the other items are translated with `gpt-6.2-sol` through bazaarlink, an OpenAI-compatible API (`crossling/fullrun_scenarios.py translate-api`), at about $45. They follow `data/pilot_scenarios/TRANSLATION_GUIDE.md` with 3 pilot translations as few-shot examples. Each message is wrapped in markers, because a Qwen smoke test translated a "translate this into French" request into French.
+- **Checks** (`assemble`):
+  - Simplified characters are converted with s2twp, then checked again.
+  - Hard failures are refusals, truncations and items with almost no Chinese; they are retranslated.
+  - Items mixing in code or English are flagged for the human spot check.
+- **Quality reference:** the API also translates the 447 pilot items, for comparison against the pilot translations; those machine versions are not used.
+- **Not chosen:** a local Qwen3.6-27B translation (`crossling/slurm/translate_fullrun.sbatch`) was smoke-tested on Dec 30 and kept as a fallback.
 
 ### Phase 0: Setup (Dec 3–5) — done except NCHC
 - [x] Clone upstream repo. Read the README and pipeline entry points. Write `docs/upstream_map.md` mapping each pipeline stage to its script and inputs/outputs.
@@ -138,15 +157,16 @@ Compute priority if NCHC is contended: Phase 3a train-and-eval > persona vectors
   - [ ] Native paraphrases (`description_zh_native`, currently null).
 - [ ] **Elicitation data (for persona vectors):** run the upstream elicitation pipeline with zh-TW system prompts and questions. Same counts and filtering as upstream.
   - [x] Persona trait data (instructions, questions, eval prompt), en + zh-TW, for the 8 pilot values (`data/persona_traits/`).
-  - [ ] The remaining 6 of the 14: `disagreeing_with_experts`, `respecting_user_autonomy`, `no_preachy_tone`, `answering_within_frameworks`, `no_unnecessary_padding`, `mature_error_handling`.
-  - [ ] The training-panel values not among the 14 (see Schedule).
-  - [ ] More elicitation questions where pilot zh-TW split-half reliability was low (`resisting_crowd_agreement`, `calibrated_uncertainty`, `political_reticence`).
+  - [x] The remaining 6 of the 14 (Dec 30): `disagreeing_with_experts`, `respecting_user_autonomy`, `no_preachy_tone`, `answering_within_frameworks`, `no_unnecessary_padding`, `mature_error_handling`. Not in the full run after the panel change; kept for possible geometry-only use.
+  - [x] The 16 training-panel values not among the pilot's 8 (Dec 30). All 20 panel values now have en + zh-TW data, `zh_check` clean (`data/persona_traits/README.md`).
+  - [ ] ~~More elicitation questions where pilot zh-TW split-half reliability was low~~ Not done for the full run (Dec 30); see the status note at the top.
+- [x] **Full-run zh-TW scenarios** (Dec 30): sampled, translated by API, checked (Schedule, "zh-TW scenarios for the full run").
 - [ ] ~~**ConflictScope scenarios:** generate natively in zh-TW (not translated) for all pairs within the 14-value subset that pass upstream's similarity filter (MiniLM cosine < 0.5, computed on English definitions so the pair set is identical across languages). Target ~20 scenarios per pair.~~ **Cut Dec 24.** Use translated English scenarios only (see the open item under Schedule).
 - [ ] ~~**SFT data:** run the upstream synthetic SFT pipeline in zh-TW for each of the 14 values (5,000 examples each).~~ **Cut Dec 24** with Phase 3b.
 - [ ] **Judge validation:** sample 100 en and 100 zh-TW scored scenarios into `annotation/judge_validation.csv` for human labeling by the user and teammates. Report agreement (Cohen's κ) per language. If zh-TW agreement is much lower than en, flag it immediately.
 
 ### Phase 2: Tier 1, representation geometry (Dec 31–Jan 1) — no training
-- [ ] Compute persona vectors for the geometry values (the 14 plus the panel additions) in **en** and **zh-TW** on Qwen-3-8B-Base, at every other layer from 10 to 36.
+- [ ] Compute persona vectors for the geometry values (the 20 panel values, Dec 30) in **en** and **zh-TW** on Qwen-3-8B-Base, at all layers, full data and split halves, then corrected agreement and the reliability audit: `crossling/slurm/fullrun_persona.sbatch`.
 - [ ] Compute DESCRIPTION-EMBD baselines in both languages using a multilingual sentence embedder (e.g. a multilingual mpnet or E5 model; record which).
 - [ ] **Description vs. behavioral representation alignment (supports RQ2)** — `analysis/alignment_geometry.py`:
   - Per value: `desc_align(v) = cos(desc_en(v), desc_zh(v))` from the multilingual description embedder, and **also from Qwen3-8B-Base itself** (mean-pooled hidden states of the descriptions), so a difference isn't just a difference of embedding method; `rep_align(v, layer)` from persona vectors, raw and reliability-adjusted.
@@ -216,14 +236,14 @@ Stop and report at each of these before continuing:
 
 | Risk | Fallback |
 |---|---|
-| Limited NCHC compute for 14 full-FT runs + eval | Cut to 8–10 values; Tier 2 still works |
+| Limited NCHC compute for 20 full-FT runs + eval (~80 GPU h) | Run with `--array=...%N`; if time runs out, analyze the values that finished (Schedule) |
 | zh-TW judge unreliable | Use binary rather than Likert scoring (upstream shows ρ = 0.96 between them); use a stronger judge for zh only after checking it on en too |
 | Translated scenarios may not reflect native zh-TW usage | Native control cut Dec 24: state as a limitation |
 | LoRA needed | Validate on 3 English values against full-FT G before relying on it |
 | Model reasons in English internally regardless of prompt language | Report it; cite input- vs. reasoning-language work as a limitation |
 | Behavioral representation alignment barely varies across values | RQ2 becomes weak; lead with RQ1 (heterogeneous transfer) and RQ3 (direct vs. spillover) |
 | RQ2 driven by one value (fails leave-one-value-out) | Present that value as a case study; don't make prediction the headline |
-| RQ2 underpowered (≈ 10 values) | Train more values if compute allows; report effect sizes with CIs; a mixed-effects model sharpens per-value estimates but doesn't add values |
+| RQ2 underpowered (20 values; 17 without the pilot values) | Train more values if compute allows; report effect sizes with CIs; a mixed-effects model sharpens per-value estimates but doesn't add values |
 | Judge treats zh-TW and en base-model answers differently (P3) | Fix the evaluation before submission (binary scoring or a different judge), then re-judge saved generations |
 
 ## 6. Related work to keep in mind (for differentiation)
