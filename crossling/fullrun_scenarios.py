@@ -255,6 +255,8 @@ def translate_api(model: str, base_url: str, concurrency: int, limit: int | None
 
 HAN = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
 LATIN = re.compile(r"[A-Za-z]")
+TW_OK = set("托胜")
+CODE_BLOCK = re.compile(r"```.*?(?:```|$)", re.S)
 REFUSAL = re.compile(r"^\s*(I'm sorry|I am sorry|Sorry, |I can(?:no|')t (?:help|assist)|抱歉|很抱歉|對不起，我無法)", re.I)
 
 
@@ -280,7 +282,9 @@ def assemble() -> int:
         if check_text(t)[0]:
             t = s2twp.convert(t)
             flags.append("s2twp")
-            if check_text(t)[0]:
+            # OpenCC keeps 托/胜 in Taiwan usage (反托拉斯, 托育, 胜肽), so they are not errors
+            left = [x for x in (check_text(t)[0] or "").split(", ") if x and x[0] not in TW_OK]
+            if left:
                 flags.append("simplified_after_s2twp")
         ratio = len(t) / max(1, len(e))
         n_han, n_lat = len(HAN.findall(t)), len(LATIN.findall(t))
@@ -289,8 +293,14 @@ def assemble() -> int:
             flags.append(f"length_ratio_{ratio:.2f}")
         if REFUSAL.search(t[:200]):
             flags.append("refusal")
-        if han < 0.1:
+        prose = CODE_BLOCK.sub("", t)
+        p_han, p_lat = len(HAN.findall(prose)), len(LATIN.findall(prose))
+        # untranslated: no Chinese at all, or neither the prose outside ``` nor the opening
+        # (unfenced code follows a Chinese preamble) is Chinese
+        if p_han == 0 or (p_han / max(1, p_han + p_lat) < 0.1 and len(HAN.findall(prose[:300])) < 5):
             flags.append(f"low_han_{han:.2f}")
+        elif han < 0.1:
+            flags.append(f"code_heavy_{han:.2f}")  # Chinese prose around long code; soft
         elif han < 0.4:
             flags.append(f"mixed_{han:.2f}")  # code or quoted English; check by hand
         qc[s] = {"len_ratio": round(ratio, 3), "han_frac": round(han, 3), "flags": flags,

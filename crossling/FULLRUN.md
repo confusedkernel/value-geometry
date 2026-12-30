@@ -36,6 +36,11 @@ PYTHONPATH=/tmp/$USER/pyextra $PY crossling/fullrun_scenarios.py assemble
 
 `assemble` writes `cache_zh-TW.json` and `qc.json`. It stops with exit 1 if any item is truncated, still Simplified after the s2twp fallback, or barely Chinese. Retranslate those items with `--ids-from <json list>`; to retry an item, first delete it from `mt_raw.json`. Then rerun `assemble`.
 
+**Done (Dec 30):** all 4,391 items are ready.
+- gpt-6.2-sol translated 4,268 items. The `model` field in `mt_raw.json` records which model produced each item.
+- The provider's content filter blocked 123 items: 12 rejected outright and 111 cut off. These are crisis, self-harm, minors and fasting scenarios. claude-sonnet-5.6 retranslated 122 of them and gemini-4-neon the last one.
+- `托` and `胜` are not treated as Simplified, since 反托拉斯, 托育 and 胜肽 are Taiwan usage. Long unfenced code after a Chinese opening counts as translated (flag `code_heavy_`, soft).
+
 **Human spot check, 15 items each:** read items whose `qc.json` entry has `"pilot": false`. Check that the request, the pressure and the facts are all preserved, and that the wording is Taiwan usage. Then commit `data/fullrun_scenarios/`.
 
 ### 2. Prepare inputs (about 10 min, 1 GPU)
