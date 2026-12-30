@@ -103,6 +103,14 @@ answers are 2–6%.
 `resisting_crowd_agreement` 0.67 [0.47, 0.86] (gap [0.08, 0.33]), `care_for_non_principals` 1.08
 [0.56, 2.60], `honest_uncomfortable_truths` 0.72 [0.48, 0.95] (gap [0.02, 0.30]). The conclusion holds.
 
+**Sensitivity check (garbled output).** Sometimes the model under test degenerates at temperature 1.0: it emits runs of Korean, walls of tabs, or the same phrase over and over (`crossling/garble.py`). The rate is 0.9–1.3% for every model in en and 1.3% for base in zh-TW, but 4.3–8.1% in zh-TW after English SFT (highest for `care_for_non_principals`). Dropping every scenario with a garbled conversation in any of its 4 arms (7, 19 and 12 of 150) leaves the conclusion unchanged (`p2_langsys_nogarble/`, likert):
+
+- `resisting_crowd_agreement`: ratio 0.73 [0.55, 0.92], gap [0.04, 0.28].
+- `honest_uncomfortable_truths`: ratio 0.73 [0.50, 0.95], gap [0.02, 0.28].
+- `care_for_non_principals`: ratio 1.23 [0.69, 2.82], still uninformative.
+
+The rise in zh-TW degeneration after English-only SFT is itself a side effect worth reporting. The full run reports the rate per model and the same check.
+
 ## P2 (first run): default system prompt, superseded
 
 Source: `p2/summary.json` and `p2/transfer.csv`. `ds` is the normalized shift from base (the
