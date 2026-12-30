@@ -15,25 +15,24 @@ We use the pipeline from Liu et al. (2026), [*Predicting Alignment Generalizatio
 
 ## Status
 
-Phase 0 done; pilot in progress, as of **Dec 24, 2026**. Schedule re-dated Dec 24, with zh-TW SFT (Phase 3b) and native zh-TW scenarios cut: pilot decision Dec 27, results freeze Jan 1 (see `PLAN.md`, Schedule).
+As of **Dec 30, 2026**: the plan is v1 (`PLAN.md`), and the pilot is done.
 
-- ✅ Upstream cloned and mapped (`docs/upstream_map.md`).
+- ✅ Upstream cloned and mapped (`docs/upstream_map.md`); NCHC environment running (`configs/cluster.nchc.yaml`).
 - ✅ Paper sanity check: all 165 upstream RQ1 checks reproduce on CPU (persona ρ = 0.410, Qwen-3-8B SFT).
 - ✅ Diagonal-effect analysis over all 66 values from the released data (`results/pilot/diag66.csv`). Only 6–8 of the proposed 14 values have a significant English self-steering effect; see `PILOT.md`, Finding 1.
-- ✅ zh-TW value definitions (direct translations, all 14; native paraphrases to do) and zh-TW URIAL scaffold `urial0_zhtw`, both awaiting review.
-- ✅ Persona trait data, en + zh-TW, for all 8 pilot values.
-- ✅ Pilot scenario translation: all 447 scenarios (`data/pilot_scenarios/cache_zh-TW.json`), awaiting review.
-- ☐ NCHC environment, pilot training, persona vectors, evaluation, judge check.
-
-The pilot (Dec 24–27) answers three go/no-go questions before the full run: does usage agreement vary more than noise (P1), does English SFT transfer partially and unevenly to Chinese (P2), and is zh-TW judging reliable (P3)? See `PILOT.md`.
+- ✅ zh-TW value definitions, `urial0_zhtw` scaffold, persona trait data (8 values) and 447 translated pilot scenarios. Reviews by the team still open.
+- ✅ **Pilot** (`results/pilot/REPORT.md`): usage agreement varies across values (P1, GO), and English SFT transfers only partly to zh-TW once the eval language is forced (P2, GO on partial transfer). zh-TW judge check (P3) waits for hand labels.
+- ☐ Before the full run: label P3, apply the pilot lessons listed at the top of `PLAN.md`, and re-date the schedule (the Dec 24 dates have passed).
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
-| `PLAN.md` | Full research plan: thesis, RQs, value subset, phases, risks, related work |
-| `PILOT.md` | Feasibility pilot: go/no-go criteria, findings so far, steps |
-| `2610.12410v1.pdf` | The upstream paper |
+| `PLAN.md` | Current research plan (v1): thesis, RQs, value subset, phases, risks, related work |
+| `PILOT.md` | Feasibility pilot: go/no-go criteria, findings, steps |
+| `results/pilot/` | Pilot outputs: `REPORT.md` (go/no-go), `RUNLOG.md` (Slurm jobs), P1–P3 data |
+| `docs/archive/` | Superseded plans (v2 Schwartz/prompting; v3 notes) |
+| `docs/references/` | The upstream paper (Liu et al., 2026) |
 | `upstream/` | Submodule: `andyjliu/value-generalization` at `5fcacbc`, with its `external/` forks (ConflictScope, persona vectors, model-spec midtraining, weight steering). Clone with `--recurse-submodules`, then apply `patches/` (see `patches/README.md`). |
 | `docs/upstream_map.md` | Each upstream pipeline stage with its entry point, inputs and outputs, and the places where language must be threaded through for zh-TW |
 | `crossling/` | Our code, a thin layer on top of upstream |

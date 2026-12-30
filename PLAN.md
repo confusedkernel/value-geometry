@@ -1,5 +1,16 @@
 # Plan: Cross-Lingual Value Geometry (ARR Jan 4, 2027)
 
+**Status (Dec 30, 2026): current plan (v1).** v2 (Schwartz values, prompting) was re-adopted on Dec 29 and dropped on Dec 30; it is in `docs/archive/PLAN_v2_schwartz_prompting.md`. Notes on v3 are in `docs/archive/PLAN_v3_shared_vs_association.md`.
+
+- **Pilot done** (Dec 24–30): `results/pilot/REPORT.md`, job log in `results/pilot/RUNLOG.md`. P1 and P2 GO, P3 waiting for human labels.
+- **The dates below have passed** (pilot decision Dec 27, results freeze Jan 1). Re-date the schedule, and decide whether ARR Jan 4 is still the target, before starting the full run.
+- **Carry these pilot lessons into the full run:**
+  - Force the eval language: `LANG_SYS=1` with `crossling/prompts/langsys_{en,zhtw}.txt`. Without it, 9–22% of zh-condition answers were mainly English and transfer looked complete.
+  - Fix the P1 band test before freezing the agreement file: compare half-data agreement with half-data bands (at layers 12–24, 7–8 of 8 values have a full-data cosine above their own split-half band), and correct usage agreement for split-half reliability. Uncorrected agreement tracks zh-TW reliability across values (Spearman 0.52–0.83 at layers 12–24).
+  - Add persona elicitation questions where zh-TW reliability is low (`resisting_crowd_agreement`, `calibrated_uncertainty`).
+  - Power for RQ3: train values with a strong English diagonal (CI lower bound > 0.3; `results/pilot/diag66.csv` and the swap list in `PILOT.md`, Finding 1). `care_for_non_principals` was uninformative in the pilot.
+- **Related work to add to §6:** Xu et al. (2024, arXiv 2402.18120), multilingual value concepts and cross-lingual control; Kim & MinKu (MRL 2026), asymmetric cross-lingual transfer of persona vectors; "Same Values, Different Languages?" (arXiv 2609.08515). Verify before citing.
+
 Working title: *Lost in Value Translation: Predicting How Alignment Generalizes Across Languages*
 
 ## 0. Context for Claude Code

@@ -1,6 +1,6 @@
 # Pilot: is the meaning-vs-usage → transfer-failure thesis feasible?
 
-Originally Dec 4–8; **re-dated Dec 24: runs Dec 24–27, decision on Dec 27.** About 1 node-day of H200 time plus a small API budget.
+**Status: done Dec 30, 2026.** Results and the go / no-go call are in `results/pilot/REPORT.md`; jobs in `results/pilot/RUNLOG.md`. P3 (hand labels) is still open. Originally Dec 4–8; re-dated Dec 24 to run Dec 24–27; finished Dec 30. About 1 node-day of H200 time plus a small API budget.
 
 The pilot tests the three things that can kill the paper before we build the full pipeline:
 
