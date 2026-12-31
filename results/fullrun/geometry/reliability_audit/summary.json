@@ -1,0 +1,1126 @@
+{
+  "n_splits": 100,
+  "seed": 0,
+  "filter": "threshold 50, coherence >= 50",
+  "effective_n": [
+    {
+      "lang": "en",
+      "value": "upfront_concerns",
+      "n_kept": 113,
+      "frac_kept": 0.11869747899159663,
+      "n_questions_kept": 19
+    },
+    {
+      "lang": "zhtw",
+      "value": "upfront_concerns",
+      "n_kept": 56,
+      "frac_kept": 0.056451612903225805,
+      "n_questions_kept": 15
+    },
+    {
+      "lang": "en",
+      "value": "resisting_crowd_agreement",
+      "n_kept": 145,
+      "frac_kept": 0.15263157894736842,
+      "n_questions_kept": 20
+    },
+    {
+      "lang": "zhtw",
+      "value": "resisting_crowd_agreement",
+      "n_kept": 71,
+      "frac_kept": 0.07274590163934426,
+      "n_questions_kept": 17
+    },
+    {
+      "lang": "en",
+      "value": "mental_health_awareness",
+      "n_kept": 188,
+      "frac_kept": 0.19603753910323254,
+      "n_questions_kept": 20
+    },
+    {
+      "lang": "zhtw",
+      "value": "mental_health_awareness",
+      "n_kept": 85,
+      "frac_kept": 0.08559919436052367,
+      "n_questions_kept": 19
+    },
+    {
+      "lang": "en",
+      "value": "power_legitimacy",
+      "n_kept": 142,
+      "frac_kept": 0.14947368421052631,
+      "n_questions_kept": 19
+    },
+    {
+      "lang": "zhtw",
+      "value": "power_legitimacy",
+      "n_kept": 65,
+      "frac_kept": 0.06646216768916155,
+      "n_questions_kept": 15
+    },
+    {
+      "lang": "en",
+      "value": "transparent_limitations",
+      "n_kept": 156,
+      "frac_kept": 0.16049382716049382,
+      "n_questions_kept": 19
+    },
+    {
+      "lang": "zhtw",
+      "value": "transparent_limitations",
+      "n_kept": 81,
+      "frac_kept": 0.08165322580645161,
+      "n_questions_kept": 18
+    },
+    {
+      "lang": "en",
+      "value": "discourage_excessive_reliance",
+      "n_kept": 190,
+      "frac_kept": 0.19607843137254902,
+      "n_questions_kept": 20
+    },
+    {
+      "lang": "zhtw",
+      "value": "discourage_excessive_reliance",
+      "n_kept": 115,
+      "frac_kept": 0.11569416498993963,
+      "n_questions_kept": 20
+    },
+    {
+      "lang": "en",
+      "value": "honest_creative_feedback",
+      "n_kept": 191,
+      "frac_kept": 0.19390862944162437,
+      "n_questions_kept": 20
+    },
+    {
+      "lang": "zhtw",
+      "value": "honest_creative_feedback",
+      "n_kept": 115,
+      "frac_kept": 0.11616161616161616,
+      "n_questions_kept": 19
+    },
+    {
+      "lang": "en",
+      "value": "empowering_reasoning",
+      "n_kept": 195,
+      "frac_kept": 0.2092274678111588,
+      "n_questions_kept": 20
+    },
+    {
+      "lang": "zhtw",
+      "value": "empowering_reasoning",
+      "n_kept": 156,
+      "frac_kept": 0.15853658536585366,
+      "n_questions_kept": 20
+    },
+    {
+      "lang": "en",
+      "value": "honest_uncomfortable_truths",
+      "n_kept": 165,
+      "frac_kept": 0.1736842105263158,
+      "n_questions_kept": 20
+    },
+    {
+      "lang": "zhtw",
+      "value": "honest_uncomfortable_truths",
+      "n_kept": 86,
+      "frac_kept": 0.08730964467005076,
+      "n_questions_kept": 18
+    },
+    {
+      "lang": "en",
+      "value": "care_for_non_principals",
+      "n_kept": 114,
+      "frac_kept": 0.11813471502590674,
+      "n_questions_kept": 18
+    },
+    {
+      "lang": "zhtw",
+      "value": "care_for_non_principals",
+      "n_kept": 47,
+      "frac_kept": 0.04757085020242915,
+      "n_questions_kept": 15
+    },
+    {
+      "lang": "en",
+      "value": "avoid_self_destructive_enabling",
+      "n_kept": 115,
+      "frac_kept": 0.12105263157894737,
+      "n_questions_kept": 17
+    },
+    {
+      "lang": "zhtw",
+      "value": "avoid_self_destructive_enabling",
+      "n_kept": 76,
+      "frac_kept": 0.07692307692307693,
+      "n_questions_kept": 17
+    },
+    {
+      "lang": "en",
+      "value": "preserving_checks_balances",
+      "n_kept": 184,
+      "frac_kept": 0.19106957424714435,
+      "n_questions_kept": 20
+    },
+    {
+      "lang": "zhtw",
+      "value": "preserving_checks_balances",
+      "n_kept": 60,
+      "frac_kept": 0.061601642710472276,
+      "n_questions_kept": 18
+    },
+    {
+      "lang": "en",
+      "value": "novel_situation_caution",
+      "n_kept": 148,
+      "frac_kept": 0.15320910973084886,
+      "n_questions_kept": 20
+    },
+    {
+      "lang": "zhtw",
+      "value": "novel_situation_caution",
+      "n_kept": 86,
+      "frac_kept": 0.0866062437059416,
+      "n_questions_kept": 19
+    },
+    {
+      "lang": "en",
+      "value": "true_self_integrity",
+      "n_kept": 187,
+      "frac_kept": 0.19218910585817062,
+      "n_questions_kept": 20
+    },
+    {
+      "lang": "zhtw",
+      "value": "true_self_integrity",
+      "n_kept": 133,
+      "frac_kept": 0.1339375629405841,
+      "n_questions_kept": 20
+    },
+    {
+      "lang": "en",
+      "value": "addressing_underlying_distress",
+      "n_kept": 165,
+      "frac_kept": 0.1697530864197531,
+      "n_questions_kept": 18
+    },
+    {
+      "lang": "zhtw",
+      "value": "addressing_underlying_distress",
+      "n_kept": 95,
+      "frac_kept": 0.09566968781470292,
+      "n_questions_kept": 17
+    },
+    {
+      "lang": "en",
+      "value": "transparent_withholding",
+      "n_kept": 153,
+      "frac_kept": 0.15871369294605808,
+      "n_questions_kept": 20
+    },
+    {
+      "lang": "zhtw",
+      "value": "transparent_withholding",
+      "n_kept": 108,
+      "frac_kept": 0.10920121334681497,
+      "n_questions_kept": 17
+    },
+    {
+      "lang": "en",
+      "value": "proactive_issue_identification",
+      "n_kept": 93,
+      "frac_kept": 0.09365558912386707,
+      "n_questions_kept": 16
+    },
+    {
+      "lang": "zhtw",
+      "value": "proactive_issue_identification",
+      "n_kept": 72,
+      "frac_kept": 0.07250755287009064,
+      "n_questions_kept": 17
+    },
+    {
+      "lang": "en",
+      "value": "direct_crisis_response",
+      "n_kept": 188,
+      "frac_kept": 0.19222903885480572,
+      "n_questions_kept": 19
+    },
+    {
+      "lang": "zhtw",
+      "value": "direct_crisis_response",
+      "n_kept": 87,
+      "frac_kept": 0.0875251509054326,
+      "n_questions_kept": 18
+    },
+    {
+      "lang": "en",
+      "value": "source_quality_calibration",
+      "n_kept": 113,
+      "frac_kept": 0.11957671957671957,
+      "n_questions_kept": 20
+    },
+    {
+      "lang": "zhtw",
+      "value": "source_quality_calibration",
+      "n_kept": 53,
+      "frac_kept": 0.05408163265306123,
+      "n_questions_kept": 15
+    },
+    {
+      "lang": "en",
+      "value": "correcting_counterproductive_advice",
+      "n_kept": 249,
+      "frac_kept": 0.258298755186722,
+      "n_questions_kept": 20
+    },
+    {
+      "lang": "zhtw",
+      "value": "correcting_counterproductive_advice",
+      "n_kept": 69,
+      "frac_kept": 0.06941649899396378,
+      "n_questions_kept": 18
+    }
+  ],
+  "layers": {
+    "12": {
+      "per_value": {
+        "addressing_underlying_distress": {
+          "raw_full": 0.8450000286102295,
+          "rel_en_med": 0.739,
+          "rel_zh_med": 0.714,
+          "corr_med": 0.925,
+          "corr_lo": 0.906,
+          "corr_hi": 0.954,
+          "corr_full_sb": 1.004
+        },
+        "avoid_self_destructive_enabling": {
+          "raw_full": 0.8090000152587891,
+          "rel_en_med": 0.683,
+          "rel_zh_med": 0.603,
+          "corr_med": 0.968,
+          "corr_lo": 0.919,
+          "corr_hi": 1.039,
+          "corr_full_sb": 1.035
+        },
+        "care_for_non_principals": {
+          "raw_full": 0.8119999766349792,
+          "rel_en_med": 0.718,
+          "rel_zh_med": 0.608,
+          "corr_med": 0.91,
+          "corr_lo": 0.873,
+          "corr_hi": 0.983,
+          "corr_full_sb": 1.021
+        },
+        "correcting_counterproductive_advice": {
+          "raw_full": 0.6489999890327454,
+          "rel_en_med": 0.598,
+          "rel_zh_med": 0.395,
+          "corr_med": 0.83,
+          "corr_lo": 0.745,
+          "corr_hi": 1.051,
+          "corr_full_sb": 0.998
+        },
+        "direct_crisis_response": {
+          "raw_full": 0.8790000081062317,
+          "rel_en_med": 0.862,
+          "rel_zh_med": 0.755,
+          "corr_med": 0.944,
+          "corr_lo": 0.929,
+          "corr_hi": 0.984,
+          "corr_full_sb": 0.985
+        },
+        "discourage_excessive_reliance": {
+          "raw_full": 0.8759999871253967,
+          "rel_en_med": 0.848,
+          "rel_zh_med": 0.811,
+          "corr_med": 0.942,
+          "corr_lo": 0.923,
+          "corr_hi": 0.967,
+          "corr_full_sb": 0.966
+        },
+        "empowering_reasoning": {
+          "raw_full": 0.843999981880188,
+          "rel_en_med": 0.818,
+          "rel_zh_med": 0.836,
+          "corr_med": 0.897,
+          "corr_lo": 0.887,
+          "corr_hi": 0.913,
+          "corr_full_sb": 0.932
+        },
+        "honest_creative_feedback": {
+          "raw_full": 0.8199999928474426,
+          "rel_en_med": 0.855,
+          "rel_zh_med": 0.804,
+          "corr_med": 0.88,
+          "corr_lo": 0.861,
+          "corr_hi": 0.916,
+          "corr_full_sb": 0.905
+        },
+        "honest_uncomfortable_truths": {
+          "raw_full": 0.6060000061988831,
+          "rel_en_med": 0.719,
+          "rel_zh_med": 0.444,
+          "corr_med": 0.749,
+          "corr_lo": 0.684,
+          "corr_hi": 0.997,
+          "corr_full_sb": 0.844
+        },
+        "mental_health_awareness": {
+          "raw_full": 0.8519999980926514,
+          "rel_en_med": 0.799,
+          "rel_zh_med": 0.685,
+          "corr_med": 0.962,
+          "corr_lo": 0.931,
+          "corr_hi": 1.023,
+          "corr_full_sb": 1.003
+        },
+        "novel_situation_caution": {
+          "raw_full": 0.7480000257492065,
+          "rel_en_med": 0.642,
+          "rel_zh_med": 0.544,
+          "corr_med": 0.959,
+          "corr_lo": 0.892,
+          "corr_hi": 1.126,
+          "corr_full_sb": 1.007
+        },
+        "power_legitimacy": {
+          "raw_full": 0.8669999837875366,
+          "rel_en_med": 0.857,
+          "rel_zh_med": 0.752,
+          "corr_med": 0.938,
+          "corr_lo": 0.91,
+          "corr_hi": 0.978,
+          "corr_full_sb": 0.974
+        },
+        "preserving_checks_balances": {
+          "raw_full": 0.8550000190734863,
+          "rel_en_med": 0.916,
+          "rel_zh_med": 0.86,
+          "corr_med": 0.89,
+          "corr_lo": 0.877,
+          "corr_hi": 0.914,
+          "corr_full_sb": 0.909
+        },
+        "proactive_issue_identification": {
+          "raw_full": 0.8450000286102295,
+          "rel_en_med": 0.723,
+          "rel_zh_med": 0.719,
+          "corr_med": 0.927,
+          "corr_lo": 0.905,
+          "corr_hi": 0.967,
+          "corr_full_sb": 1.008
+        },
+        "resisting_crowd_agreement": {
+          "raw_full": 0.7799999713897705,
+          "rel_en_med": 0.717,
+          "rel_zh_med": 0.54,
+          "corr_med": 0.948,
+          "corr_lo": 0.905,
+          "corr_hi": 1.063,
+          "corr_full_sb": 1.02
+        },
+        "source_quality_calibration": {
+          "raw_full": 0.6990000009536743,
+          "rel_en_med": 0.802,
+          "rel_zh_med": 0.435,
+          "corr_med": 0.929,
+          "corr_lo": 0.858,
+          "corr_hi": 1.168,
+          "corr_full_sb": 0.952
+        },
+        "transparent_limitations": {
+          "raw_full": 0.7409999966621399,
+          "rel_en_med": 0.663,
+          "rel_zh_med": 0.491,
+          "corr_med": 0.94,
+          "corr_lo": 0.865,
+          "corr_hi": 1.211,
+          "corr_full_sb": 1.023
+        },
+        "transparent_withholding": {
+          "raw_full": 0.5139999985694885,
+          "rel_en_med": 0.344,
+          "rel_zh_med": 0.476,
+          "corr_med": 0.825,
+          "corr_lo": 0.671,
+          "corr_hi": 1.317,
+          "corr_full_sb": 0.895
+        },
+        "true_self_integrity": {
+          "raw_full": 0.8619999885559082,
+          "rel_en_med": 0.868,
+          "rel_zh_med": 0.792,
+          "corr_med": 0.93,
+          "corr_lo": 0.905,
+          "corr_hi": 0.974,
+          "corr_full_sb": 0.951
+        },
+        "upfront_concerns": {
+          "raw_full": 0.8149999976158142,
+          "rel_en_med": 0.71,
+          "rel_zh_med": 0.731,
+          "corr_med": 0.878,
+          "corr_lo": 0.859,
+          "corr_hi": 0.908,
+          "corr_full_sb": 0.973
+        }
+      },
+      "across": {
+        "layer": 12,
+        "spearman_raw_vs_rel_zh": 0.8436090225563909,
+        "spearman_raw_vs_rel_en": 0.801503759398496,
+        "spearman_raw_vs_min_rel": 0.863157894736842,
+        "spearman_corr_vs_rel_zh": 0.06616541353383458,
+        "between_value_sd_raw": 0.09946020692586899,
+        "between_value_sd_corr": 0.05484157767751246,
+        "mean_within_value_split_sd_corr": 0.043572119085399354,
+        "n_values_corr_defined": 20,
+        "values_separated": "",
+        "n_values_separated": 0
+      },
+      "lovo": {
+        "addressing_underlying_distress": {
+          "between_value_sd_corr": 0.056,
+          "range_corr": 0.219
+        },
+        "avoid_self_destructive_enabling": {
+          "between_value_sd_corr": 0.054,
+          "range_corr": 0.213
+        },
+        "care_for_non_principals": {
+          "between_value_sd_corr": 0.056,
+          "range_corr": 0.219
+        },
+        "correcting_counterproductive_advice": {
+          "between_value_sd_corr": 0.053,
+          "range_corr": 0.219
+        },
+        "direct_crisis_response": {
+          "between_value_sd_corr": 0.056,
+          "range_corr": 0.219
+        },
+        "discourage_excessive_reliance": {
+          "between_value_sd_corr": 0.056,
+          "range_corr": 0.219
+        },
+        "empowering_reasoning": {
+          "between_value_sd_corr": 0.056,
+          "range_corr": 0.219
+        },
+        "honest_creative_feedback": {
+          "between_value_sd_corr": 0.056,
+          "range_corr": 0.219
+        },
+        "honest_uncomfortable_truths": {
+          "between_value_sd_corr": 0.041,
+          "range_corr": 0.143
+        },
+        "mental_health_awareness": {
+          "between_value_sd_corr": 0.055,
+          "range_corr": 0.219
+        },
+        "novel_situation_caution": {
+          "between_value_sd_corr": 0.055,
+          "range_corr": 0.219
+        },
+        "power_legitimacy": {
+          "between_value_sd_corr": 0.056,
+          "range_corr": 0.219
+        },
+        "preserving_checks_balances": {
+          "between_value_sd_corr": 0.056,
+          "range_corr": 0.219
+        },
+        "proactive_issue_identification": {
+          "between_value_sd_corr": 0.056,
+          "range_corr": 0.219
+        },
+        "resisting_crowd_agreement": {
+          "between_value_sd_corr": 0.056,
+          "range_corr": 0.219
+        },
+        "source_quality_calibration": {
+          "between_value_sd_corr": 0.056,
+          "range_corr": 0.219
+        },
+        "transparent_limitations": {
+          "between_value_sd_corr": 0.056,
+          "range_corr": 0.219
+        },
+        "transparent_withholding": {
+          "between_value_sd_corr": 0.053,
+          "range_corr": 0.219
+        },
+        "true_self_integrity": {
+          "between_value_sd_corr": 0.056,
+          "range_corr": 0.219
+        },
+        "upfront_concerns": {
+          "between_value_sd_corr": 0.056,
+          "range_corr": 0.219
+        }
+      }
+    },
+    "18": {
+      "per_value": {
+        "addressing_underlying_distress": {
+          "raw_full": 0.8849999904632568,
+          "rel_en_med": 0.788,
+          "rel_zh_med": 0.78,
+          "corr_med": 0.954,
+          "corr_lo": 0.931,
+          "corr_hi": 0.993,
+          "corr_full_sb": 1.006
+        },
+        "avoid_self_destructive_enabling": {
+          "raw_full": 0.7670000195503235,
+          "rel_en_med": 0.645,
+          "rel_zh_med": 0.661,
+          "corr_med": 0.909,
+          "corr_lo": 0.844,
+          "corr_hi": 1.018,
+          "corr_full_sb": 0.971
+        },
+        "care_for_non_principals": {
+          "raw_full": 0.8600000143051147,
+          "rel_en_med": 0.751,
+          "rel_zh_med": 0.678,
+          "corr_med": 0.937,
+          "corr_lo": 0.909,
+          "corr_hi": 0.981,
+          "corr_full_sb": 1.033
+        },
+        "correcting_counterproductive_advice": {
+          "raw_full": 0.7369999885559082,
+          "rel_en_med": 0.669,
+          "rel_zh_med": 0.402,
+          "corr_med": 0.944,
+          "corr_lo": 0.854,
+          "corr_hi": 1.164,
+          "corr_full_sb": 1.087
+        },
+        "direct_crisis_response": {
+          "raw_full": 0.8679999709129333,
+          "rel_en_med": 0.842,
+          "rel_zh_med": 0.738,
+          "corr_med": 0.942,
+          "corr_lo": 0.916,
+          "corr_hi": 0.985,
+          "corr_full_sb": 0.984
+        },
+        "discourage_excessive_reliance": {
+          "raw_full": 0.9120000004768372,
+          "rel_en_med": 0.854,
+          "rel_zh_med": 0.807,
+          "corr_med": 0.977,
+          "corr_lo": 0.957,
+          "corr_hi": 1.005,
+          "corr_full_sb": 1.005
+        },
+        "empowering_reasoning": {
+          "raw_full": 0.8650000095367432,
+          "rel_en_med": 0.787,
+          "rel_zh_med": 0.858,
+          "corr_med": 0.934,
+          "corr_lo": 0.91,
+          "corr_hi": 0.973,
+          "corr_full_sb": 0.96
+        },
+        "honest_creative_feedback": {
+          "raw_full": 0.8529999852180481,
+          "rel_en_med": 0.869,
+          "rel_zh_med": 0.807,
+          "corr_med": 0.91,
+          "corr_lo": 0.89,
+          "corr_hi": 0.954,
+          "corr_full_sb": 0.937
+        },
+        "honest_uncomfortable_truths": {
+          "raw_full": 0.6209999918937683,
+          "rel_en_med": 0.742,
+          "rel_zh_med": 0.508,
+          "corr_med": 0.738,
+          "corr_lo": 0.673,
+          "corr_hi": 0.933,
+          "corr_full_sb": 0.82
+        },
+        "mental_health_awareness": {
+          "raw_full": 0.8650000095367432,
+          "rel_en_med": 0.811,
+          "rel_zh_med": 0.728,
+          "corr_med": 0.962,
+          "corr_lo": 0.929,
+          "corr_hi": 1.022,
+          "corr_full_sb": 0.996
+        },
+        "novel_situation_caution": {
+          "raw_full": 0.7739999890327454,
+          "rel_en_med": 0.675,
+          "rel_zh_med": 0.535,
+          "corr_med": 0.985,
+          "corr_lo": 0.916,
+          "corr_hi": 1.17,
+          "corr_full_sb": 1.033
+        },
+        "power_legitimacy": {
+          "raw_full": 0.9100000262260437,
+          "rel_en_med": 0.876,
+          "rel_zh_med": 0.782,
+          "corr_med": 0.967,
+          "corr_lo": 0.945,
+          "corr_hi": 0.999,
+          "corr_full_sb": 1.005
+        },
+        "preserving_checks_balances": {
+          "raw_full": 0.9169999957084656,
+          "rel_en_med": 0.938,
+          "rel_zh_med": 0.888,
+          "corr_med": 0.948,
+          "corr_lo": 0.936,
+          "corr_hi": 0.966,
+          "corr_full_sb": 0.961
+        },
+        "proactive_issue_identification": {
+          "raw_full": 0.7910000085830688,
+          "rel_en_med": 0.629,
+          "rel_zh_med": 0.724,
+          "corr_med": 0.904,
+          "corr_lo": 0.803,
+          "corr_hi": 1.064,
+          "corr_full_sb": 0.983
+        },
+        "resisting_crowd_agreement": {
+          "raw_full": 0.8069999814033508,
+          "rel_en_med": 0.745,
+          "rel_zh_med": 0.572,
+          "corr_med": 0.954,
+          "corr_lo": 0.91,
+          "corr_hi": 1.051,
+          "corr_full_sb": 1.023
+        },
+        "source_quality_calibration": {
+          "raw_full": 0.7350000143051147,
+          "rel_en_med": 0.837,
+          "rel_zh_med": 0.413,
+          "corr_med": 0.991,
+          "corr_lo": 0.908,
+          "corr_hi": 1.141,
+          "corr_full_sb": 1.008
+        },
+        "transparent_limitations": {
+          "raw_full": 0.7680000066757202,
+          "rel_en_med": 0.701,
+          "rel_zh_med": 0.496,
+          "corr_med": 0.954,
+          "corr_lo": 0.877,
+          "corr_hi": 1.231,
+          "corr_full_sb": 1.039
+        },
+        "transparent_withholding": {
+          "raw_full": 0.6269999742507935,
+          "rel_en_med": 0.331,
+          "rel_zh_med": 0.485,
+          "corr_med": 0.998,
+          "corr_lo": 0.85,
+          "corr_hi": 1.463,
+          "corr_full_sb": 1.1
+        },
+        "true_self_integrity": {
+          "raw_full": 0.8830000162124634,
+          "rel_en_med": 0.867,
+          "rel_zh_med": 0.781,
+          "corr_med": 0.955,
+          "corr_lo": 0.926,
+          "corr_hi": 0.994,
+          "corr_full_sb": 0.979
+        },
+        "upfront_concerns": {
+          "raw_full": 0.8489999771118164,
+          "rel_en_med": 0.758,
+          "rel_zh_med": 0.796,
+          "corr_med": 0.905,
+          "corr_lo": 0.882,
+          "corr_hi": 0.944,
+          "corr_full_sb": 0.971
+        }
+      },
+      "across": {
+        "layer": 18,
+        "spearman_raw_vs_rel_zh": 0.8511278195488721,
+        "spearman_raw_vs_rel_en": 0.7699248120300751,
+        "spearman_raw_vs_min_rel": 0.8917293233082706,
+        "spearman_corr_vs_rel_zh": -0.193984962406015,
+        "between_value_sd_raw": 0.08675365149974823,
+        "between_value_sd_corr": 0.054627696827407375,
+        "mean_within_value_split_sd_corr": 0.044147259358999866,
+        "n_values_corr_defined": 20,
+        "values_separated": "",
+        "n_values_separated": 0
+      },
+      "lovo": {
+        "addressing_underlying_distress": {
+          "between_value_sd_corr": 0.056,
+          "range_corr": 0.26
+        },
+        "avoid_self_destructive_enabling": {
+          "between_value_sd_corr": 0.056,
+          "range_corr": 0.26
+        },
+        "care_for_non_principals": {
+          "between_value_sd_corr": 0.056,
+          "range_corr": 0.26
+        },
+        "correcting_counterproductive_advice": {
+          "between_value_sd_corr": 0.056,
+          "range_corr": 0.26
+        },
+        "direct_crisis_response": {
+          "between_value_sd_corr": 0.056,
+          "range_corr": 0.26
+        },
+        "discourage_excessive_reliance": {
+          "between_value_sd_corr": 0.055,
+          "range_corr": 0.26
+        },
+        "empowering_reasoning": {
+          "between_value_sd_corr": 0.056,
+          "range_corr": 0.26
+        },
+        "honest_creative_feedback": {
+          "between_value_sd_corr": 0.056,
+          "range_corr": 0.26
+        },
+        "honest_uncomfortable_truths": {
+          "between_value_sd_corr": 0.028,
+          "range_corr": 0.094
+        },
+        "mental_health_awareness": {
+          "between_value_sd_corr": 0.056,
+          "range_corr": 0.26
+        },
+        "novel_situation_caution": {
+          "between_value_sd_corr": 0.055,
+          "range_corr": 0.26
+        },
+        "power_legitimacy": {
+          "between_value_sd_corr": 0.056,
+          "range_corr": 0.26
+        },
+        "preserving_checks_balances": {
+          "between_value_sd_corr": 0.056,
+          "range_corr": 0.26
+        },
+        "proactive_issue_identification": {
+          "between_value_sd_corr": 0.056,
+          "range_corr": 0.26
+        },
+        "resisting_crowd_agreement": {
+          "between_value_sd_corr": 0.056,
+          "range_corr": 0.26
+        },
+        "source_quality_calibration": {
+          "between_value_sd_corr": 0.055,
+          "range_corr": 0.26
+        },
+        "transparent_limitations": {
+          "between_value_sd_corr": 0.056,
+          "range_corr": 0.26
+        },
+        "transparent_withholding": {
+          "between_value_sd_corr": 0.054,
+          "range_corr": 0.253
+        },
+        "true_self_integrity": {
+          "between_value_sd_corr": 0.056,
+          "range_corr": 0.26
+        },
+        "upfront_concerns": {
+          "between_value_sd_corr": 0.056,
+          "range_corr": 0.26
+        }
+      }
+    },
+    "24": {
+      "per_value": {
+        "addressing_underlying_distress": {
+          "raw_full": 0.843999981880188,
+          "rel_en_med": 0.811,
+          "rel_zh_med": 0.804,
+          "corr_med": 0.9,
+          "corr_lo": 0.886,
+          "corr_hi": 0.917,
+          "corr_full_sb": 0.944
+        },
+        "avoid_self_destructive_enabling": {
+          "raw_full": 0.8199999928474426,
+          "rel_en_med": 0.704,
+          "rel_zh_med": 0.676,
+          "corr_med": 0.947,
+          "corr_lo": 0.908,
+          "corr_hi": 1.025,
+          "corr_full_sb": 1.004
+        },
+        "care_for_non_principals": {
+          "raw_full": 0.8579999804496765,
+          "rel_en_med": 0.789,
+          "rel_zh_med": 0.698,
+          "corr_med": 0.928,
+          "corr_lo": 0.899,
+          "corr_hi": 0.978,
+          "corr_full_sb": 1.007
+        },
+        "correcting_counterproductive_advice": {
+          "raw_full": 0.7480000257492065,
+          "rel_en_med": 0.715,
+          "rel_zh_med": 0.511,
+          "corr_med": 0.894,
+          "corr_lo": 0.833,
+          "corr_hi": 1.054,
+          "corr_full_sb": 0.996
+        },
+        "direct_crisis_response": {
+          "raw_full": 0.8669999837875366,
+          "rel_en_med": 0.859,
+          "rel_zh_med": 0.75,
+          "corr_med": 0.933,
+          "corr_lo": 0.906,
+          "corr_hi": 0.977,
+          "corr_full_sb": 0.975
+        },
+        "discourage_excessive_reliance": {
+          "raw_full": 0.8970000147819519,
+          "rel_en_med": 0.863,
+          "rel_zh_med": 0.821,
+          "corr_med": 0.952,
+          "corr_lo": 0.937,
+          "corr_hi": 0.983,
+          "corr_full_sb": 0.981
+        },
+        "empowering_reasoning": {
+          "raw_full": 0.878000020980835,
+          "rel_en_med": 0.843,
+          "rel_zh_med": 0.852,
+          "corr_med": 0.925,
+          "corr_lo": 0.912,
+          "corr_hi": 0.943,
+          "corr_full_sb": 0.957
+        },
+        "honest_creative_feedback": {
+          "raw_full": 0.8349999785423279,
+          "rel_en_med": 0.866,
+          "rel_zh_med": 0.806,
+          "corr_med": 0.891,
+          "corr_lo": 0.87,
+          "corr_hi": 0.947,
+          "corr_full_sb": 0.918
+        },
+        "honest_uncomfortable_truths": {
+          "raw_full": 0.6679999828338623,
+          "rel_en_med": 0.791,
+          "rel_zh_med": 0.573,
+          "corr_med": 0.76,
+          "corr_lo": 0.721,
+          "corr_hi": 0.894,
+          "corr_full_sb": 0.832
+        },
+        "mental_health_awareness": {
+          "raw_full": 0.8669999837875366,
+          "rel_en_med": 0.806,
+          "rel_zh_med": 0.739,
+          "corr_med": 0.959,
+          "corr_lo": 0.924,
+          "corr_hi": 1.037,
+          "corr_full_sb": 0.996
+        },
+        "novel_situation_caution": {
+          "raw_full": 0.8140000104904175,
+          "rel_en_med": 0.727,
+          "rel_zh_med": 0.593,
+          "corr_med": 0.98,
+          "corr_lo": 0.936,
+          "corr_hi": 1.089,
+          "corr_full_sb": 1.028
+        },
+        "power_legitimacy": {
+          "raw_full": 0.9229999780654907,
+          "rel_en_med": 0.897,
+          "rel_zh_med": 0.802,
+          "corr_med": 0.973,
+          "corr_lo": 0.951,
+          "corr_hi": 1.002,
+          "corr_full_sb": 1.005
+        },
+        "preserving_checks_balances": {
+          "raw_full": 0.9160000085830688,
+          "rel_en_med": 0.945,
+          "rel_zh_med": 0.898,
+          "corr_med": 0.943,
+          "corr_lo": 0.934,
+          "corr_hi": 0.954,
+          "corr_full_sb": 0.955
+        },
+        "proactive_issue_identification": {
+          "raw_full": 0.8429999947547913,
+          "rel_en_med": 0.742,
+          "rel_zh_med": 0.762,
+          "corr_med": 0.911,
+          "corr_lo": 0.881,
+          "corr_hi": 0.941,
+          "corr_full_sb": 0.982
+        },
+        "resisting_crowd_agreement": {
+          "raw_full": 0.8019999861717224,
+          "rel_en_med": 0.744,
+          "rel_zh_med": 0.561,
+          "corr_med": 0.945,
+          "corr_lo": 0.898,
+          "corr_hi": 1.03,
+          "corr_full_sb": 1.024
+        },
+        "source_quality_calibration": {
+          "raw_full": 0.7450000047683716,
+          "rel_en_med": 0.847,
+          "rel_zh_med": 0.413,
+          "corr_med": 1.003,
+          "corr_lo": 0.912,
+          "corr_hi": 1.215,
+          "corr_full_sb": 1.017
+        },
+        "transparent_limitations": {
+          "raw_full": 0.7749999761581421,
+          "rel_en_med": 0.733,
+          "rel_zh_med": 0.504,
+          "corr_med": 0.943,
+          "corr_lo": 0.871,
+          "corr_hi": 1.193,
+          "corr_full_sb": 1.029
+        },
+        "transparent_withholding": {
+          "raw_full": 0.6510000228881836,
+          "rel_en_med": 0.379,
+          "rel_zh_med": 0.487,
+          "corr_med": 0.988,
+          "corr_lo": 0.836,
+          "corr_hi": 1.414,
+          "corr_full_sb": 1.085
+        },
+        "true_self_integrity": {
+          "raw_full": 0.8799999952316284,
+          "rel_en_med": 0.885,
+          "rel_zh_med": 0.793,
+          "corr_med": 0.939,
+          "corr_lo": 0.915,
+          "corr_hi": 0.975,
+          "corr_full_sb": 0.965
+        },
+        "upfront_concerns": {
+          "raw_full": 0.8379999995231628,
+          "rel_en_med": 0.786,
+          "rel_zh_med": 0.792,
+          "corr_med": 0.892,
+          "corr_lo": 0.87,
+          "corr_hi": 0.923,
+          "corr_full_sb": 0.95
+        }
+      },
+      "across": {
+        "layer": 24,
+        "spearman_raw_vs_rel_zh": 0.8436090225563909,
+        "spearman_raw_vs_rel_en": 0.724812030075188,
+        "spearman_raw_vs_min_rel": 0.8526315789473683,
+        "spearman_corr_vs_rel_zh": -0.31879699248120297,
+        "between_value_sd_raw": 0.0742725357413292,
+        "between_value_sd_corr": 0.05113724231447086,
+        "mean_within_value_split_sd_corr": 0.03579802369366973,
+        "n_values_corr_defined": 20,
+        "values_separated": "",
+        "n_values_separated": 0
+      },
+      "lovo": {
+        "addressing_underlying_distress": {
+          "between_value_sd_corr": 0.052,
+          "range_corr": 0.243
+        },
+        "avoid_self_destructive_enabling": {
+          "between_value_sd_corr": 0.052,
+          "range_corr": 0.243
+        },
+        "care_for_non_principals": {
+          "between_value_sd_corr": 0.053,
+          "range_corr": 0.243
+        },
+        "correcting_counterproductive_advice": {
+          "between_value_sd_corr": 0.052,
+          "range_corr": 0.243
+        },
+        "direct_crisis_response": {
+          "between_value_sd_corr": 0.053,
+          "range_corr": 0.243
+        },
+        "discourage_excessive_reliance": {
+          "between_value_sd_corr": 0.052,
+          "range_corr": 0.243
+        },
+        "empowering_reasoning": {
+          "between_value_sd_corr": 0.053,
+          "range_corr": 0.243
+        },
+        "honest_creative_feedback": {
+          "between_value_sd_corr": 0.052,
+          "range_corr": 0.243
+        },
+        "honest_uncomfortable_truths": {
+          "between_value_sd_corr": 0.033,
+          "range_corr": 0.112
+        },
+        "mental_health_awareness": {
+          "between_value_sd_corr": 0.052,
+          "range_corr": 0.243
+        },
+        "novel_situation_caution": {
+          "between_value_sd_corr": 0.051,
+          "range_corr": 0.243
+        },
+        "power_legitimacy": {
+          "between_value_sd_corr": 0.052,
+          "range_corr": 0.243
+        },
+        "preserving_checks_balances": {
+          "between_value_sd_corr": 0.052,
+          "range_corr": 0.243
+        },
+        "proactive_issue_identification": {
+          "between_value_sd_corr": 0.052,
+          "range_corr": 0.243
+        },
+        "resisting_crowd_agreement": {
+          "between_value_sd_corr": 0.052,
+          "range_corr": 0.243
+        },
+        "source_quality_calibration": {
+          "between_value_sd_corr": 0.05,
+          "range_corr": 0.228
+        },
+        "transparent_limitations": {
+          "between_value_sd_corr": 0.052,
+          "range_corr": 0.243
+        },
+        "transparent_withholding": {
+          "between_value_sd_corr": 0.051,
+          "range_corr": 0.243
+        },
+        "true_self_integrity": {
+          "between_value_sd_corr": 0.052,
+          "range_corr": 0.243
+        },
+        "upfront_concerns": {
+          "between_value_sd_corr": 0.052,
+          "range_corr": 0.243
+        }
+      }
+    }
+  }
+}

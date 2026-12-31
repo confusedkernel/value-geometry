@@ -1,0 +1,5 @@
+# Raw eval CSVs and judge caches stay on NCHC; the gzipped CSVs are committed.
+eval/**/*.csv
+eval/**/cache.json
+eval/**/cache.json.lock
+smoke*/
