@@ -1,0 +1,13 @@
+metric,subset,value_a,value_b,D_a_minus_D_b,lo,hi,excludes_0
+likert,all,care_for_non_principals,honest_uncomfortable_truths,-0.2607623362184229,-0.4907699572701952,-0.05673458668673833,True
+likert,all,care_for_non_principals,resisting_crowd_agreement,-0.23495012574848018,-0.4537490459679708,-0.035574144166447275,True
+likert,all,honest_uncomfortable_truths,resisting_crowd_agreement,0.025812210469942698,-0.14839940485335326,0.19449565162502486,False
+likert,zh_answered_only,care_for_non_principals,honest_uncomfortable_truths,-0.1581261259624378,-0.41360968317108726,0.07803184976279944,False
+likert,zh_answered_only,care_for_non_principals,resisting_crowd_agreement,-0.2130747443656581,-0.47162187258840793,0.018264598547684464,False
+likert,zh_answered_only,honest_uncomfortable_truths,resisting_crowd_agreement,-0.054948618403220295,-0.2481437293618746,0.12831329813876194,False
+choice,all,care_for_non_principals,honest_uncomfortable_truths,-0.12232812547961425,-0.3432128092267824,0.07055101790781132,False
+choice,all,care_for_non_principals,resisting_crowd_agreement,-0.19110432962690138,-0.39350363842858516,-0.0022900153347163916,True
+choice,all,honest_uncomfortable_truths,resisting_crowd_agreement,-0.06877620414728713,-0.24904143271329615,0.09810597372777352,False
+choice,zh_answered_only,care_for_non_principals,honest_uncomfortable_truths,0.0667988145824015,-0.19432108638505188,0.29371983326873735,False
+choice,zh_answered_only,care_for_non_principals,resisting_crowd_agreement,-0.061852635573391934,-0.3077699089229288,0.16313505177893856,False
+choice,zh_answered_only,honest_uncomfortable_truths,resisting_crowd_agreement,-0.12865145015579343,-0.35110981227169674,0.07161306947483194,False
