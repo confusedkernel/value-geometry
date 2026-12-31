@@ -58,6 +58,12 @@ done
 echo "=== persona on $(hostname), job $SLURM_JOB_ID, ${#VALUES[@]} values, $(date '+%F %T') ==="
 
 GPUS=(${CUDA_VISIBLE_DEVICES//,/ })
+# Under Slurm's device cgroup only the allocated GPUs are visible, numbered 0..n-1, but
+# CUDA_VISIBLE_DEVICES may still hold physical ids (job 1163418: judge got "No CUDA GPUs").
+N_VIS=$(nvidia-smi -L | wc -l)
+echo "CUDA_VISIBLE_DEVICES=$CUDA_VISIBLE_DEVICES SLURM_JOB_GPUS=${SLURM_JOB_GPUS:-} visible=$N_VIS"
+if [ "$N_VIS" -eq "${#GPUS[@]}" ]; then GPUS=($(seq 0 $((N_VIS - 1)))); export CUDA_VISIBLE_DEVICES=$(IFS=,; echo "${GPUS[*]}"); fi
+[ "${#GPUS[@]}" -ge 3 ] || { echo "need 3 GPUs, got: ${GPUS[*]}" >&2; exit 1; }
 HOSTFILE=$LOGDIR/judge_host_${SLURM_JOB_ID}.txt
 source "$ROOT/crossling/slurm/serve_judge.sh" "${GPUS[2]}" $((20000 + SLURM_JOB_ID % 10000)) \
     "$HOSTFILE" "$LOGDIR/vg-fullrun-persona-judge_${SLURM_JOB_ID}.log"
