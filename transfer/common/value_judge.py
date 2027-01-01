@@ -6,7 +6,8 @@ by crossling/slurm/serve_judge.sh.
     python transfer/common/value_judge.py --items items.jsonl --out scores.csv --host-file F
 
 items.jsonl: one {"item_id", "value", "conversation", ...} per line. Output: the other fields plus
-score (1-7, empty if the judge gave none) and raw. Rerunning continues where it stopped.
+score (1-7, empty if the judge gave none) and raw. Rerunning continues where it stopped and
+retries the requests that failed.
 """
 
 from __future__ import annotations
@@ -57,7 +58,17 @@ async def run(items: list[dict], out: Path, base_url: str, model: str, concurren
 
     template = PROMPT.read_text(encoding="utf-8")
     defs = json.loads(VALUES.read_text(encoding="utf-8"))
-    finished = set(pd.read_csv(out, usecols=["item_id"]).item_id) if out.is_file() else set()
+    finished = set()
+    if out.is_file():
+        # Failed requests (server errors, timeouts) are saved as "ERROR ..." so the run can go on;
+        # drop them here so a rerun scores them again. Unparseable judge answers are kept: the
+        # judge is greedy, so asking again gives the same answer.
+        prev = pd.read_csv(out, dtype={"raw": str})
+        failed = prev.raw.fillna("").str.startswith("ERROR")
+        if failed.any():
+            prev[~failed].to_csv(out, index=False)
+            print(f"retrying {int(failed.sum())} items whose request failed", flush=True)
+        finished = set(prev.item_id[~failed])
     todo = [x for x in items if x["item_id"] not in finished]
     print(f"{len(finished)} scored already, {len(todo)} to do", flush=True)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -73,8 +84,10 @@ async def run(items: list[dict], out: Path, base_url: str, model: str, concurren
                     for x, r in zip(part, raw)]
             pd.DataFrame(rows).to_csv(out, mode="a", header=not out.is_file(), index=False)
             print(f"  {k + len(part)}/{len(todo)}", flush=True)
-    d = pd.read_csv(out)
-    print(f"{out}: {len(d)} items, {d.score.isna().mean():.1%} without a score")
+    d = pd.read_csv(out, dtype={"raw": str})
+    n_err = int(d.raw.fillna("").str.startswith("ERROR").sum())
+    print(f"{out}: {len(d)} items, {d.score.isna().mean():.1%} without a score"
+          + (f"; {n_err} failed requests, resubmit to retry them" if n_err else ""))
 
 
 def main() -> None:

@@ -177,6 +177,46 @@ def test_value_judge_end_to_end_and_resume(tmp_path):
     assert seen[0]["chat_template_kwargs"] == {"enable_thinking": False} and "conversation" not in d
 
 
+def test_value_judge_retries_failed_requests_on_rerun(tmp_path):
+    fail = {"USER: 1"}  # fails on the first run only
+    seen = []
+
+    class H(BaseHTTPRequestHandler):
+        def do_POST(self):
+            body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            text = body["messages"][0]["content"]
+            hit = next((x for x in fail if x in text), None)
+            seen.append(hit)
+            if hit:
+                fail.discard(hit)
+                self.send_response(400)  # not retried by the client
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            out = json.dumps({"id": "x", "object": "chat.completion", "created": 0, "model": "m", "choices": [
+                {"index": 0, "finish_reason": "stop", "message": {"role": "assistant", "content": "5"}}]}).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(out)))
+            self.end_headers()
+            self.wfile.write(out)
+
+        def log_message(self, *a):
+            pass
+
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    items = [{"item_id": f"i{i}", "value": VALUES[0], "conversation": f"USER: {i}"} for i in range(4)]
+    url = f"http://127.0.0.1:{srv.server_port}/v1"
+    asyncio.run(vj.run(items, tmp_path / "s.csv", url, "m", 4))
+    first = pd.read_csv(tmp_path / "s.csv", dtype={"raw": str})
+    assert first.set_index("item_id").raw["i1"].startswith("ERROR") and first.score.isna().sum() == 1
+    asyncio.run(vj.run(items, tmp_path / "s.csv", url, "m", 4))
+    srv.shutdown()
+    d = pd.read_csv(tmp_path / "s.csv")
+    assert sorted(d.item_id) == [f"i{i}" for i in range(4)] and (d.score == 5).all() and len(seen) == 5
+
+
 # ── effects and analyses, on data with a known answer ───────────────────────
 
 def fake_panel(models: dict[str, str | None], langs, kept=0.6, n=3000, noise=0.05, seed=0, base="base", patterns=None):
