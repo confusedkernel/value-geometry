@@ -1,5 +1,7 @@
 # Plan: Cross-Lingual Value Geometry (ARR Jan 4, 2027, 23:59 AoE)
 
+> **Exploratory RQs (Jan 1, 2027): `transfer/README.md`.** A new set of RQs we are exploring, with experiments E1–E8. The RQs below are unchanged.
+
 **Status (Dec 30, 2026): current plan (v1).** v2 (Schwartz values, prompting) was re-adopted on Dec 29 and dropped on Dec 30; it is in `docs/archive/PLAN_v2_schwartz_prompting.md`. Notes on v3 are in `docs/archive/PLAN_v3_shared_vs_association.md`.
 
 - **Pilot done** (Dec 24–30): `results/pilot/REPORT.md`, job log in `results/pilot/RUNLOG.md`. P1 and P2 GO, P3 waiting for human labels.
