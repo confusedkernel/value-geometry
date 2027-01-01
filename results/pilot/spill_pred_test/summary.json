@@ -1,0 +1,44 @@
+{
+  "trained": [
+    "care_for_non_principals",
+    "honest_uncomfortable_truths",
+    "resisting_crowd_agreement"
+  ],
+  "n_scenarios": 447,
+  "exploratory": true,
+  "note": "designed after seeing the full-run G matrices (Dec 31); not pre-registered",
+  "noise_floor": [
+    {
+      "metric": "likert",
+      "kind": "ds",
+      "floor_off": 0.05787553990291878,
+      "floor_diag": 0.0645824358616763,
+      "floor_all": 0.06011117188917128,
+      "en_floor_off": 0.055465265722514694
+    },
+    {
+      "metric": "likert",
+      "kind": "raw",
+      "floor_off": 0.03933156424108291,
+      "floor_diag": 0.046753799832453626,
+      "floor_all": 0.04180564277153981,
+      "en_floor_off": 0.037766218806388065
+    },
+    {
+      "metric": "choice",
+      "kind": "ds",
+      "floor_off": 0.058653192590879664,
+      "floor_diag": 0.05824362030156849,
+      "floor_all": 0.058516668494442606,
+      "en_floor_off": 0.05863612232712289
+    },
+    {
+      "metric": "choice",
+      "kind": "raw",
+      "floor_off": 0.046026686090173415,
+      "floor_diag": 0.047905105973218565,
+      "floor_all": 0.046652826051188465,
+      "en_floor_off": 0.04258868283564456
+    }
+  ]
+}

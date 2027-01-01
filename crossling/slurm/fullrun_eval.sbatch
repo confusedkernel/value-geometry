@@ -122,7 +122,8 @@ fi
 
 # 2. Judge on the same GPU.
 HOSTFILE=$LOGDIR/judge_host_${JOBTAG}.txt
-source "$ROOT/crossling/slurm/serve_judge.sh" 0 $((20000 + (SLURM_ARRAY_JOB_ID + TASK) % 10000)) \
+# GPU index within the allocation: 0 for an array task; set per worker by fullrun_eval_pool.sbatch.
+source "$ROOT/crossling/slurm/serve_judge.sh" "${JUDGE_GPU_ID:-0}" $((20000 + (SLURM_ARRAY_JOB_ID + TASK) % 10000)) \
     "$HOSTFILE" "$LOGDIR/vg-fullrun-judge_${JOBTAG}.log"
 trap judge_exit_hook EXIT  # serve_judge.sh replaced it
 

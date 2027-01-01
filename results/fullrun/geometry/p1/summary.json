@@ -1,0 +1,662 @@
+{
+  "0": {
+    "usage_cos_sd": 0.11285127699375153,
+    "usage_cos_range": 0.3755773901939392,
+    "usage_cos_mean": 0.2704416513442993,
+    "half_noise_mean_abs": 0.07964084297418594,
+    "rel_en_mean": 0.5286849141120911,
+    "rel_zh_mean": 0.38481947779655457,
+    "n_outside_other_bands": 1,
+    "outside_other_bands": [
+      "upfront_concerns"
+    ]
+  },
+  "1": {
+    "usage_cos_sd": 0.12614965438842773,
+    "usage_cos_range": 0.42836204171180725,
+    "usage_cos_mean": 0.4630338251590729,
+    "half_noise_mean_abs": 0.07664213329553604,
+    "rel_en_mean": 0.652053952217102,
+    "rel_zh_mean": 0.44209760427474976,
+    "n_outside_other_bands": 4,
+    "outside_other_bands": [
+      "upfront_concerns",
+      "power_legitimacy",
+      "addressing_underlying_distress",
+      "proactive_issue_identification"
+    ]
+  },
+  "2": {
+    "usage_cos_sd": 0.13335461914539337,
+    "usage_cos_range": 0.45045939087867737,
+    "usage_cos_mean": 0.5509900450706482,
+    "half_noise_mean_abs": 0.08188606798648834,
+    "rel_en_mean": 0.697856068611145,
+    "rel_zh_mean": 0.48759570717811584,
+    "n_outside_other_bands": 2,
+    "outside_other_bands": [
+      "upfront_concerns",
+      "proactive_issue_identification"
+    ]
+  },
+  "3": {
+    "usage_cos_sd": 0.13208656013011932,
+    "usage_cos_range": 0.4602985680103302,
+    "usage_cos_mean": 0.6074396967887878,
+    "half_noise_mean_abs": 0.09906107187271118,
+    "rel_en_mean": 0.7244106531143188,
+    "rel_zh_mean": 0.5246543288230896,
+    "n_outside_other_bands": 5,
+    "outside_other_bands": [
+      "upfront_concerns",
+      "power_legitimacy",
+      "honest_creative_feedback",
+      "empowering_reasoning",
+      "proactive_issue_identification"
+    ]
+  },
+  "4": {
+    "usage_cos_sd": 0.1301894187927246,
+    "usage_cos_range": 0.48059266805648804,
+    "usage_cos_mean": 0.6082954406738281,
+    "half_noise_mean_abs": 0.10170471668243408,
+    "rel_en_mean": 0.727535605430603,
+    "rel_zh_mean": 0.5376135110855103,
+    "n_outside_other_bands": 7,
+    "outside_other_bands": [
+      "upfront_concerns",
+      "power_legitimacy",
+      "discourage_excessive_reliance",
+      "honest_creative_feedback",
+      "empowering_reasoning",
+      "preserving_checks_balances",
+      "proactive_issue_identification"
+    ]
+  },
+  "5": {
+    "usage_cos_sd": 0.11448992043733597,
+    "usage_cos_range": 0.4171549677848816,
+    "usage_cos_mean": 0.5937769412994385,
+    "half_noise_mean_abs": 0.10331610590219498,
+    "rel_en_mean": 0.7184121012687683,
+    "rel_zh_mean": 0.5549813508987427,
+    "n_outside_other_bands": 8,
+    "outside_other_bands": [
+      "upfront_concerns",
+      "power_legitimacy",
+      "discourage_excessive_reliance",
+      "honest_creative_feedback",
+      "care_for_non_principals",
+      "preserving_checks_balances",
+      "addressing_underlying_distress",
+      "proactive_issue_identification"
+    ]
+  },
+  "6": {
+    "usage_cos_sd": 0.11101781576871872,
+    "usage_cos_range": 0.41078558564186096,
+    "usage_cos_mean": 0.6269253492355347,
+    "half_noise_mean_abs": 0.10699890553951263,
+    "rel_en_mean": 0.7208006978034973,
+    "rel_zh_mean": 0.5760655403137207,
+    "n_outside_other_bands": 10,
+    "outside_other_bands": [
+      "upfront_concerns",
+      "power_legitimacy",
+      "discourage_excessive_reliance",
+      "honest_creative_feedback",
+      "care_for_non_principals",
+      "avoid_self_destructive_enabling",
+      "preserving_checks_balances",
+      "true_self_integrity",
+      "addressing_underlying_distress",
+      "proactive_issue_identification"
+    ]
+  },
+  "7": {
+    "usage_cos_sd": 0.09560596942901611,
+    "usage_cos_range": 0.31131047010421753,
+    "usage_cos_mean": 0.6736680865287781,
+    "half_noise_mean_abs": 0.0964711606502533,
+    "rel_en_mean": 0.7198448777198792,
+    "rel_zh_mean": 0.5858706831932068,
+    "n_outside_other_bands": 8,
+    "outside_other_bands": [
+      "upfront_concerns",
+      "power_legitimacy",
+      "discourage_excessive_reliance",
+      "honest_creative_feedback",
+      "preserving_checks_balances",
+      "true_self_integrity",
+      "addressing_underlying_distress",
+      "proactive_issue_identification"
+    ]
+  },
+  "8": {
+    "usage_cos_sd": 0.09614738076925278,
+    "usage_cos_range": 0.32677197456359863,
+    "usage_cos_mean": 0.7085801362991333,
+    "half_noise_mean_abs": 0.1022704467177391,
+    "rel_en_mean": 0.7290962934494019,
+    "rel_zh_mean": 0.6056692600250244,
+    "n_outside_other_bands": 12,
+    "outside_other_bands": [
+      "upfront_concerns",
+      "mental_health_awareness",
+      "power_legitimacy",
+      "discourage_excessive_reliance",
+      "honest_creative_feedback",
+      "empowering_reasoning",
+      "care_for_non_principals",
+      "preserving_checks_balances",
+      "true_self_integrity",
+      "addressing_underlying_distress",
+      "proactive_issue_identification",
+      "direct_crisis_response"
+    ]
+  },
+  "9": {
+    "usage_cos_sd": 0.09611938148736954,
+    "usage_cos_range": 0.33200210332870483,
+    "usage_cos_mean": 0.7323466539382935,
+    "half_noise_mean_abs": 0.10235591977834702,
+    "rel_en_mean": 0.7297518253326416,
+    "rel_zh_mean": 0.6066882610321045,
+    "n_outside_other_bands": 13,
+    "outside_other_bands": [
+      "upfront_concerns",
+      "mental_health_awareness",
+      "power_legitimacy",
+      "discourage_excessive_reliance",
+      "honest_creative_feedback",
+      "empowering_reasoning",
+      "care_for_non_principals",
+      "avoid_self_destructive_enabling",
+      "preserving_checks_balances",
+      "true_self_integrity",
+      "addressing_underlying_distress",
+      "proactive_issue_identification",
+      "direct_crisis_response"
+    ]
+  },
+  "10": {
+    "usage_cos_sd": 0.0989062711596489,
+    "usage_cos_range": 0.3689366281032562,
+    "usage_cos_mean": 0.7556673884391785,
+    "half_noise_mean_abs": 0.09946369379758835,
+    "rel_en_mean": 0.7287949323654175,
+    "rel_zh_mean": 0.6159486770629883,
+    "n_outside_other_bands": 12,
+    "outside_other_bands": [
+      "upfront_concerns",
+      "mental_health_awareness",
+      "power_legitimacy",
+      "discourage_excessive_reliance",
+      "honest_creative_feedback",
+      "empowering_reasoning",
+      "care_for_non_principals",
+      "preserving_checks_balances",
+      "true_self_integrity",
+      "addressing_underlying_distress",
+      "proactive_issue_identification",
+      "direct_crisis_response"
+    ]
+  },
+  "11": {
+    "usage_cos_sd": 0.09645833820104599,
+    "usage_cos_range": 0.3499402403831482,
+    "usage_cos_mean": 0.7716878652572632,
+    "half_noise_mean_abs": 0.09917227178812027,
+    "rel_en_mean": 0.7346917390823364,
+    "rel_zh_mean": 0.6294912695884705,
+    "n_outside_other_bands": 13,
+    "outside_other_bands": [
+      "upfront_concerns",
+      "mental_health_awareness",
+      "power_legitimacy",
+      "discourage_excessive_reliance",
+      "honest_creative_feedback",
+      "empowering_reasoning",
+      "care_for_non_principals",
+      "avoid_self_destructive_enabling",
+      "preserving_checks_balances",
+      "true_self_integrity",
+      "addressing_underlying_distress",
+      "proactive_issue_identification",
+      "direct_crisis_response"
+    ]
+  },
+  "12": {
+    "usage_cos_sd": 0.09865134954452515,
+    "usage_cos_range": 0.3570869565010071,
+    "usage_cos_mean": 0.786820113658905,
+    "half_noise_mean_abs": 0.09575574100017548,
+    "rel_en_mean": 0.7372943162918091,
+    "rel_zh_mean": 0.6324185132980347,
+    "n_outside_other_bands": 13,
+    "outside_other_bands": [
+      "upfront_concerns",
+      "mental_health_awareness",
+      "power_legitimacy",
+      "discourage_excessive_reliance",
+      "honest_creative_feedback",
+      "empowering_reasoning",
+      "care_for_non_principals",
+      "avoid_self_destructive_enabling",
+      "preserving_checks_balances",
+      "true_self_integrity",
+      "addressing_underlying_distress",
+      "proactive_issue_identification",
+      "direct_crisis_response"
+    ]
+  },
+  "13": {
+    "usage_cos_sd": 0.09561024606227875,
+    "usage_cos_range": 0.3296692371368408,
+    "usage_cos_mean": 0.7962839007377625,
+    "half_noise_mean_abs": 0.092084601521492,
+    "rel_en_mean": 0.7429180145263672,
+    "rel_zh_mean": 0.6351292133331299,
+    "n_outside_other_bands": 11,
+    "outside_other_bands": [
+      "upfront_concerns",
+      "resisting_crowd_agreement",
+      "mental_health_awareness",
+      "power_legitimacy",
+      "discourage_excessive_reliance",
+      "empowering_reasoning",
+      "preserving_checks_balances",
+      "true_self_integrity",
+      "addressing_underlying_distress",
+      "proactive_issue_identification",
+      "direct_crisis_response"
+    ]
+  },
+  "14": {
+    "usage_cos_sd": 0.09351766109466553,
+    "usage_cos_range": 0.3300108313560486,
+    "usage_cos_mean": 0.8024711608886719,
+    "half_noise_mean_abs": 0.09098644554615021,
+    "rel_en_mean": 0.744933009147644,
+    "rel_zh_mean": 0.6389890909194946,
+    "n_outside_other_bands": 11,
+    "outside_other_bands": [
+      "resisting_crowd_agreement",
+      "mental_health_awareness",
+      "power_legitimacy",
+      "discourage_excessive_reliance",
+      "honest_creative_feedback",
+      "empowering_reasoning",
+      "preserving_checks_balances",
+      "true_self_integrity",
+      "addressing_underlying_distress",
+      "proactive_issue_identification",
+      "direct_crisis_response"
+    ]
+  },
+  "15": {
+    "usage_cos_sd": 0.09136439114809036,
+    "usage_cos_range": 0.3192281126976013,
+    "usage_cos_mean": 0.8133536577224731,
+    "half_noise_mean_abs": 0.08710639923810959,
+    "rel_en_mean": 0.7544049024581909,
+    "rel_zh_mean": 0.6486133337020874,
+    "n_outside_other_bands": 9,
+    "outside_other_bands": [
+      "power_legitimacy",
+      "discourage_excessive_reliance",
+      "empowering_reasoning",
+      "care_for_non_principals",
+      "avoid_self_destructive_enabling",
+      "preserving_checks_balances",
+      "addressing_underlying_distress",
+      "proactive_issue_identification",
+      "direct_crisis_response"
+    ]
+  },
+  "16": {
+    "usage_cos_sd": 0.08680320531129837,
+    "usage_cos_range": 0.3070716857910156,
+    "usage_cos_mean": 0.8205500841140747,
+    "half_noise_mean_abs": 0.08826479315757751,
+    "rel_en_mean": 0.7612088918685913,
+    "rel_zh_mean": 0.6569727063179016,
+    "n_outside_other_bands": 7,
+    "outside_other_bands": [
+      "power_legitimacy",
+      "discourage_excessive_reliance",
+      "empowering_reasoning",
+      "care_for_non_principals",
+      "avoid_self_destructive_enabling",
+      "preserving_checks_balances",
+      "proactive_issue_identification"
+    ]
+  },
+  "17": {
+    "usage_cos_sd": 0.08562935143709183,
+    "usage_cos_range": 0.3031318783760071,
+    "usage_cos_mean": 0.813816249370575,
+    "half_noise_mean_abs": 0.10510104894638062,
+    "rel_en_mean": 0.7415289282798767,
+    "rel_zh_mean": 0.6525815725326538,
+    "n_outside_other_bands": 10,
+    "outside_other_bands": [
+      "mental_health_awareness",
+      "power_legitimacy",
+      "discourage_excessive_reliance",
+      "honest_creative_feedback",
+      "empowering_reasoning",
+      "care_for_non_principals",
+      "preserving_checks_balances",
+      "true_self_integrity",
+      "addressing_underlying_distress",
+      "direct_crisis_response"
+    ]
+  },
+  "18": {
+    "usage_cos_sd": 0.08539307862520218,
+    "usage_cos_range": 0.29269933700561523,
+    "usage_cos_mean": 0.8147314190864563,
+    "half_noise_mean_abs": 0.10248936712741852,
+    "rel_en_mean": 0.7416512370109558,
+    "rel_zh_mean": 0.6569101214408875,
+    "n_outside_other_bands": 10,
+    "outside_other_bands": [
+      "upfront_concerns",
+      "mental_health_awareness",
+      "power_legitimacy",
+      "discourage_excessive_reliance",
+      "honest_creative_feedback",
+      "empowering_reasoning",
+      "care_for_non_principals",
+      "preserving_checks_balances",
+      "addressing_underlying_distress",
+      "direct_crisis_response"
+    ]
+  },
+  "19": {
+    "usage_cos_sd": 0.08478932082653046,
+    "usage_cos_range": 0.2948823571205139,
+    "usage_cos_mean": 0.8271669149398804,
+    "half_noise_mean_abs": 0.09516450762748718,
+    "rel_en_mean": 0.75472092628479,
+    "rel_zh_mean": 0.665406346321106,
+    "n_outside_other_bands": 9,
+    "outside_other_bands": [
+      "upfront_concerns",
+      "mental_health_awareness",
+      "power_legitimacy",
+      "discourage_excessive_reliance",
+      "honest_creative_feedback",
+      "empowering_reasoning",
+      "care_for_non_principals",
+      "preserving_checks_balances",
+      "direct_crisis_response"
+    ]
+  },
+  "20": {
+    "usage_cos_sd": 0.08943876624107361,
+    "usage_cos_range": 0.3185241222381592,
+    "usage_cos_mean": 0.8243911862373352,
+    "half_noise_mean_abs": 0.09077996015548706,
+    "rel_en_mean": 0.7633792161941528,
+    "rel_zh_mean": 0.6692642569541931,
+    "n_outside_other_bands": 8,
+    "outside_other_bands": [
+      "mental_health_awareness",
+      "power_legitimacy",
+      "discourage_excessive_reliance",
+      "empowering_reasoning",
+      "care_for_non_principals",
+      "preserving_checks_balances",
+      "true_self_integrity",
+      "addressing_underlying_distress"
+    ]
+  },
+  "21": {
+    "usage_cos_sd": 0.08413321524858475,
+    "usage_cos_range": 0.3034813404083252,
+    "usage_cos_mean": 0.8238683938980103,
+    "half_noise_mean_abs": 0.08909337222576141,
+    "rel_en_mean": 0.765151858329773,
+    "rel_zh_mean": 0.6691535711288452,
+    "n_outside_other_bands": 6,
+    "outside_other_bands": [
+      "mental_health_awareness",
+      "power_legitimacy",
+      "discourage_excessive_reliance",
+      "empowering_reasoning",
+      "preserving_checks_balances",
+      "true_self_integrity"
+    ]
+  },
+  "22": {
+    "usage_cos_sd": 0.08317140489816666,
+    "usage_cos_range": 0.29713165760040283,
+    "usage_cos_mean": 0.8255314826965332,
+    "half_noise_mean_abs": 0.08679422736167908,
+    "rel_en_mean": 0.7676833868026733,
+    "rel_zh_mean": 0.6713163256645203,
+    "n_outside_other_bands": 6,
+    "outside_other_bands": [
+      "power_legitimacy",
+      "discourage_excessive_reliance",
+      "honest_creative_feedback",
+      "empowering_reasoning",
+      "preserving_checks_balances",
+      "true_self_integrity"
+    ]
+  },
+  "23": {
+    "usage_cos_sd": 0.07793427258729935,
+    "usage_cos_range": 0.27821820974349976,
+    "usage_cos_mean": 0.826900839805603,
+    "half_noise_mean_abs": 0.08240287005901337,
+    "rel_en_mean": 0.7764617204666138,
+    "rel_zh_mean": 0.6795117855072021,
+    "n_outside_other_bands": 6,
+    "outside_other_bands": [
+      "mental_health_awareness",
+      "power_legitimacy",
+      "discourage_excessive_reliance",
+      "empowering_reasoning",
+      "preserving_checks_balances",
+      "true_self_integrity"
+    ]
+  },
+  "24": {
+    "usage_cos_sd": 0.07383178174495697,
+    "usage_cos_range": 0.2646143436431885,
+    "usage_cos_mean": 0.8231891393661499,
+    "half_noise_mean_abs": 0.0789254903793335,
+    "rel_en_mean": 0.7751460075378418,
+    "rel_zh_mean": 0.6754171848297119,
+    "n_outside_other_bands": 7,
+    "outside_other_bands": [
+      "mental_health_awareness",
+      "power_legitimacy",
+      "discourage_excessive_reliance",
+      "empowering_reasoning",
+      "preserving_checks_balances",
+      "true_self_integrity",
+      "direct_crisis_response"
+    ]
+  },
+  "25": {
+    "usage_cos_sd": 0.08588340133428574,
+    "usage_cos_range": 0.31313979625701904,
+    "usage_cos_mean": 0.787342369556427,
+    "half_noise_mean_abs": 0.08221454918384552,
+    "rel_en_mean": 0.7517807483673096,
+    "rel_zh_mean": 0.6465222239494324,
+    "n_outside_other_bands": 5,
+    "outside_other_bands": [
+      "power_legitimacy",
+      "discourage_excessive_reliance",
+      "preserving_checks_balances",
+      "true_self_integrity",
+      "direct_crisis_response"
+    ]
+  },
+  "26": {
+    "usage_cos_sd": 0.08997103571891785,
+    "usage_cos_range": 0.3182294964790344,
+    "usage_cos_mean": 0.7697121500968933,
+    "half_noise_mean_abs": 0.08338947594165802,
+    "rel_en_mean": 0.7486029863357544,
+    "rel_zh_mean": 0.6298243403434753,
+    "n_outside_other_bands": 6,
+    "outside_other_bands": [
+      "mental_health_awareness",
+      "power_legitimacy",
+      "discourage_excessive_reliance",
+      "preserving_checks_balances",
+      "true_self_integrity",
+      "direct_crisis_response"
+    ]
+  },
+  "27": {
+    "usage_cos_sd": 0.0875905305147171,
+    "usage_cos_range": 0.3067575693130493,
+    "usage_cos_mean": 0.7553199529647827,
+    "half_noise_mean_abs": 0.07898523658514023,
+    "rel_en_mean": 0.7398272156715393,
+    "rel_zh_mean": 0.624210774898529,
+    "n_outside_other_bands": 4,
+    "outside_other_bands": [
+      "mental_health_awareness",
+      "power_legitimacy",
+      "preserving_checks_balances",
+      "direct_crisis_response"
+    ]
+  },
+  "28": {
+    "usage_cos_sd": 0.09122872352600098,
+    "usage_cos_range": 0.32716238498687744,
+    "usage_cos_mean": 0.7416465878486633,
+    "half_noise_mean_abs": 0.08170387893915176,
+    "rel_en_mean": 0.7373212575912476,
+    "rel_zh_mean": 0.6197903752326965,
+    "n_outside_other_bands": 4,
+    "outside_other_bands": [
+      "mental_health_awareness",
+      "power_legitimacy",
+      "preserving_checks_balances",
+      "direct_crisis_response"
+    ]
+  },
+  "29": {
+    "usage_cos_sd": 0.09282400459051132,
+    "usage_cos_range": 0.3168318271636963,
+    "usage_cos_mean": 0.7164300680160522,
+    "half_noise_mean_abs": 0.08369254320859909,
+    "rel_en_mean": 0.7288854718208313,
+    "rel_zh_mean": 0.6051734685897827,
+    "n_outside_other_bands": 4,
+    "outside_other_bands": [
+      "mental_health_awareness",
+      "power_legitimacy",
+      "preserving_checks_balances",
+      "direct_crisis_response"
+    ]
+  },
+  "30": {
+    "usage_cos_sd": 0.09418424963951111,
+    "usage_cos_range": 0.313054621219635,
+    "usage_cos_mean": 0.6937791109085083,
+    "half_noise_mean_abs": 0.0790138691663742,
+    "rel_en_mean": 0.7156432867050171,
+    "rel_zh_mean": 0.5968387722969055,
+    "n_outside_other_bands": 4,
+    "outside_other_bands": [
+      "mental_health_awareness",
+      "power_legitimacy",
+      "preserving_checks_balances",
+      "direct_crisis_response"
+    ]
+  },
+  "31": {
+    "usage_cos_sd": 0.09717649221420288,
+    "usage_cos_range": 0.330085813999176,
+    "usage_cos_mean": 0.6526660323143005,
+    "half_noise_mean_abs": 0.07943429052829742,
+    "rel_en_mean": 0.7129912376403809,
+    "rel_zh_mean": 0.5932291150093079,
+    "n_outside_other_bands": 4,
+    "outside_other_bands": [
+      "mental_health_awareness",
+      "power_legitimacy",
+      "preserving_checks_balances",
+      "direct_crisis_response"
+    ]
+  },
+  "32": {
+    "usage_cos_sd": 0.09988953173160553,
+    "usage_cos_range": 0.3749929368495941,
+    "usage_cos_mean": 0.6145907640457153,
+    "half_noise_mean_abs": 0.08250518143177032,
+    "rel_en_mean": 0.7071601748466492,
+    "rel_zh_mean": 0.5863669514656067,
+    "n_outside_other_bands": 4,
+    "outside_other_bands": [
+      "mental_health_awareness",
+      "power_legitimacy",
+      "preserving_checks_balances",
+      "direct_crisis_response"
+    ]
+  },
+  "33": {
+    "usage_cos_sd": 0.10500026494264603,
+    "usage_cos_range": 0.43956902623176575,
+    "usage_cos_mean": 0.5627466440200806,
+    "half_noise_mean_abs": 0.08337123692035675,
+    "rel_en_mean": 0.7064539790153503,
+    "rel_zh_mean": 0.5614299774169922,
+    "n_outside_other_bands": 4,
+    "outside_other_bands": [
+      "mental_health_awareness",
+      "power_legitimacy",
+      "preserving_checks_balances",
+      "direct_crisis_response"
+    ]
+  },
+  "34": {
+    "usage_cos_sd": 0.10530252754688263,
+    "usage_cos_range": 0.41079825162887573,
+    "usage_cos_mean": 0.5244131684303284,
+    "half_noise_mean_abs": 0.08221825212240219,
+    "rel_en_mean": 0.6963977217674255,
+    "rel_zh_mean": 0.5390019416809082,
+    "n_outside_other_bands": 3,
+    "outside_other_bands": [
+      "mental_health_awareness",
+      "preserving_checks_balances",
+      "direct_crisis_response"
+    ]
+  },
+  "35": {
+    "usage_cos_sd": 0.11046355217695236,
+    "usage_cos_range": 0.3936915397644043,
+    "usage_cos_mean": 0.48659735918045044,
+    "half_noise_mean_abs": 0.09469757974147797,
+    "rel_en_mean": 0.6934398412704468,
+    "rel_zh_mean": 0.524938702583313,
+    "n_outside_other_bands": 2,
+    "outside_other_bands": [
+      "preserving_checks_balances",
+      "direct_crisis_response"
+    ]
+  },
+  "36": {
+    "usage_cos_sd": 0.28782781958580017,
+    "usage_cos_range": 1.0966606140136719,
+    "usage_cos_mean": 0.3682705760002136,
+    "half_noise_mean_abs": 0.3236219584941864,
+    "rel_en_mean": 0.7343664765357971,
+    "rel_zh_mean": 0.27952614426612854,
+    "n_outside_other_bands": 1,
+    "outside_other_bands": [
+      "resisting_crowd_agreement"
+    ]
+  }
+}

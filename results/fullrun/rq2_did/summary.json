@@ -1,0 +1,218 @@
+{
+  "metric": "likert",
+  "outcome": "did",
+  "layer": 18,
+  "n_values": 20,
+  "frozen_predictor_commit": "7983fa6",
+  "primary": {
+    "predictor": "adj_align",
+    "scope": "all",
+    "n_values": 20,
+    "rho": 0.07969924812030074,
+    "perm_p": 0.7389261073892611,
+    "lovo_min": -0.07368421052631578,
+    "lovo_max": 0.15964912280701754,
+    "lovo_most_influential": "transparent_withholding",
+    "rho_without_honest_uncomfortable_truths": 0.01754385964912281
+  },
+  "all_tests": [
+    {
+      "predictor": "adj_align",
+      "scope": "all",
+      "n_values": 20,
+      "rho": 0.0797,
+      "perm_p": 0.7389,
+      "lovo_min": -0.0737,
+      "lovo_max": 0.1596,
+      "lovo_most_influential": "transparent_withholding",
+      "rho_without_honest_uncomfortable_truths": 0.0175
+    },
+    {
+      "predictor": "adj_align",
+      "scope": "no_pilot",
+      "n_values": 17,
+      "rho": 0.0417,
+      "perm_p": 0.8733,
+      "lovo_min": -0.15,
+      "lovo_max": 0.1353,
+      "lovo_most_influential": "transparent_withholding",
+      "rho_without_honest_uncomfortable_truths": NaN
+    },
+    {
+      "predictor": "adj_align_sb",
+      "scope": "all",
+      "n_values": 20,
+      "rho": 0.3383,
+      "perm_p": 0.1457,
+      "lovo_min": 0.2281,
+      "lovo_max": 0.4211,
+      "lovo_most_influential": "transparent_withholding",
+      "rho_without_honest_uncomfortable_truths": 0.2912
+    },
+    {
+      "predictor": "adj_align_sb",
+      "scope": "no_pilot",
+      "n_values": 17,
+      "rho": 0.3456,
+      "perm_p": 0.1787,
+      "lovo_min": 0.2147,
+      "lovo_max": 0.45,
+      "lovo_most_influential": "transparent_withholding",
+      "rho_without_honest_uncomfortable_truths": NaN
+    },
+    {
+      "predictor": "raw_cos",
+      "scope": "all",
+      "n_values": 20,
+      "rho": -0.0752,
+      "perm_p": 0.7539,
+      "lovo_min": -0.1982,
+      "lovo_max": 0.0544,
+      "lovo_most_influential": "transparent_withholding",
+      "rho_without_honest_uncomfortable_truths": -0.1702
+    },
+    {
+      "predictor": "raw_cos",
+      "scope": "no_pilot",
+      "n_values": 17,
+      "rho": -0.174,
+      "perm_p": 0.514,
+      "lovo_min": -0.3265,
+      "lovo_max": -0.0088,
+      "lovo_most_influential": "transparent_withholding",
+      "rho_without_honest_uncomfortable_truths": NaN
+    },
+    {
+      "predictor": "rel_en",
+      "scope": "all",
+      "n_values": 20,
+      "rho": -0.2586,
+      "perm_p": 0.272,
+      "lovo_min": -0.4105,
+      "lovo_max": -0.1351,
+      "lovo_most_influential": "preserving_checks_balances",
+      "rho_without_honest_uncomfortable_truths": -0.2667
+    },
+    {
+      "predictor": "rel_en",
+      "scope": "no_pilot",
+      "n_values": 17,
+      "rho": -0.2696,
+      "perm_p": 0.3005,
+      "lovo_min": -0.4441,
+      "lovo_max": -0.1235,
+      "lovo_most_influential": "preserving_checks_balances",
+      "rho_without_honest_uncomfortable_truths": NaN
+    },
+    {
+      "predictor": "rel_zh",
+      "scope": "all",
+      "n_values": 20,
+      "rho": -0.1654,
+      "perm_p": 0.4894,
+      "lovo_min": -0.3018,
+      "lovo_max": -0.0561,
+      "lovo_most_influential": "preserving_checks_balances",
+      "rho_without_honest_uncomfortable_truths": -0.2105
+    },
+    {
+      "predictor": "rel_zh",
+      "scope": "no_pilot",
+      "n_values": 17,
+      "rho": -0.25,
+      "perm_p": 0.3422,
+      "lovo_min": -0.4206,
+      "lovo_max": -0.1412,
+      "lovo_most_influential": "preserving_checks_balances",
+      "rho_without_honest_uncomfortable_truths": NaN
+    },
+    {
+      "predictor": "rel_min",
+      "scope": "all",
+      "n_values": 20,
+      "rho": -0.2301,
+      "perm_p": 0.327,
+      "lovo_min": -0.3737,
+      "lovo_max": -0.1018,
+      "lovo_most_influential": "preserving_checks_balances",
+      "rho_without_honest_uncomfortable_truths": -0.2842
+    },
+    {
+      "predictor": "rel_min",
+      "scope": "no_pilot",
+      "n_values": 17,
+      "rho": -0.3382,
+      "perm_p": 0.1924,
+      "lovo_min": -0.5206,
+      "lovo_max": -0.2059,
+      "lovo_most_influential": "preserving_checks_balances",
+      "rho_without_honest_uncomfortable_truths": NaN
+    },
+    {
+      "predictor": "z_cos",
+      "scope": "all",
+      "n_values": 20,
+      "rho": 0.2752,
+      "perm_p": 0.2408,
+      "lovo_min": 0.1965,
+      "lovo_max": 0.4211,
+      "lovo_most_influential": "true_self_integrity",
+      "rho_without_honest_uncomfortable_truths": 0.2298
+    },
+    {
+      "predictor": "z_cos",
+      "scope": "no_pilot",
+      "n_values": 17,
+      "rho": 0.2255,
+      "perm_p": 0.3897,
+      "lovo_min": 0.1382,
+      "lovo_max": 0.3794,
+      "lovo_most_influential": "true_self_integrity",
+      "rho_without_honest_uncomfortable_truths": NaN
+    },
+    {
+      "predictor": "base_gap",
+      "scope": "all",
+      "n_values": 20,
+      "rho": -0.6887,
+      "perm_p": 0.0015,
+      "lovo_min": -0.7316,
+      "lovo_max": -0.6386,
+      "lovo_most_influential": "resisting_crowd_agreement",
+      "rho_without_honest_uncomfortable_truths": -0.6439
+    },
+    {
+      "predictor": "base_gap",
+      "scope": "no_pilot",
+      "n_values": 17,
+      "rho": -0.6373,
+      "perm_p": 0.0071,
+      "lovo_min": -0.6853,
+      "lovo_max": -0.5647,
+      "lovo_most_influential": "source_quality_calibration",
+      "rho_without_honest_uncomfortable_truths": NaN
+    },
+    {
+      "predictor": "en_steer",
+      "scope": "all",
+      "n_values": 20,
+      "rho": 0.2692,
+      "perm_p": 0.2434,
+      "lovo_min": 0.1895,
+      "lovo_max": 0.3877,
+      "lovo_most_influential": "resisting_crowd_agreement",
+      "rho_without_honest_uncomfortable_truths": 0.2211
+    },
+    {
+      "predictor": "en_steer",
+      "scope": "no_pilot",
+      "n_values": 17,
+      "rho": 0.3382,
+      "perm_p": 0.1874,
+      "lovo_min": 0.2265,
+      "lovo_max": 0.4265,
+      "lovo_most_influential": "empowering_reasoning",
+      "rho_without_honest_uncomfortable_truths": NaN
+    }
+  ]
+}

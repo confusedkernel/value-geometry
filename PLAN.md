@@ -1,5 +1,7 @@
 # Plan: Cross-Lingual Value Geometry (ARR Jan 4, 2027, 23:59 AoE)
 
+> **Exploratory RQs (Jan 1, 2027): `transfer/README.md`.** A new set of RQs we are exploring, with experiments E1–E8. The RQs below are unchanged.
+
 **Status (Dec 30, 2026): current plan (v1).** v2 (Schwartz values, prompting) was re-adopted on Dec 29 and dropped on Dec 30; it is in `docs/archive/PLAN_v2_schwartz_prompting.md`. Notes on v3 are in `docs/archive/PLAN_v3_shared_vs_association.md`.
 
 - **Pilot done** (Dec 24–30): `results/pilot/REPORT.md`, job log in `results/pilot/RUNLOG.md`. P1 and P2 GO, P3 waiting for human labels.
@@ -64,6 +66,8 @@ Core research questions:
 | Pilot values | Report every RQ2 analysis also without the pilot-trained values (`resisting_crowd_agreement`, `care_for_non_principals`, `honest_uncomfortable_truths`), since their outcomes were already seen |
 | Eval design | Every checkpoint and the base model are evaluated on all 4,391 full-run scenarios in both languages, so `G_en→en` and `G_en→zh` are complete 20 × 20 matrices (RQ3 needs the off-diagonal) |
 | Layer sweep | Exploratory only |
+
+**Predictor freeze (Dec 31).** The frozen predictor is commit `7983fa6` (2026-12-31 09:15 +0800, branch `fullrun-results`), made before any full-run behavioral result was inspected: `results/fullrun/geometry/reliability_audit/per_value_layer.csv` at layer 18 (`corr_med`, reliability-adjusted agreement, median over 100 random splits; `corr_full_sb` as the Spearman–Brown full-data variant), with raw cosine (`raw_full`) as the secondary predictor. This replaces the planned `agreement_per_value.csv`. Description-level alignment (`analysis/alignment_geometry.py`) is a baseline, not the predictor, and is computed after the freeze. Geometry seen at freeze time: after correction only `honest_uncomfortable_truths` stands apart (0.74 [0.67, 0.93]; the other 19 values 0.90–1.00), so per §5 (Risks) RQ2 is expected to be secondary.
 
 **Power.** RQ2's unit of inference is the value, not the scenario. With 20 trained values, a two-sided test needs ρ ≈ .60 for 80% power (≈ .66 with the 17 non-pilot values; it was ≈ .79 with 10 and ≈ .85 with 8). More scenarios sharpen each value's estimate but add no values. Prefer more trained values over more scenarios per value where compute allows; state claims accordingly.
 

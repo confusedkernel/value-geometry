@@ -1,0 +1,119 @@
+{
+  "metric": "likert",
+  "outcome": "did",
+  "layer": 18,
+  "n_values": 3,
+  "frozen_predictor_commit": "7983fa6",
+  "primary": {
+    "predictor": "adj_align",
+    "scope": "all",
+    "n_values": 3,
+    "rho": -1.0,
+    "perm_p": 0.3253493013972056,
+    "lovo_min": NaN,
+    "lovo_max": NaN,
+    "lovo_most_influential": "care_for_non_principals",
+    "rho_without_honest_uncomfortable_truths": NaN
+  },
+  "all_tests": [
+    {
+      "predictor": "adj_align",
+      "scope": "all",
+      "n_values": 3,
+      "rho": -1.0,
+      "perm_p": 0.3253,
+      "lovo_min": NaN,
+      "lovo_max": NaN,
+      "lovo_most_influential": "care_for_non_principals",
+      "rho_without_honest_uncomfortable_truths": NaN
+    },
+    {
+      "predictor": "adj_align_sb",
+      "scope": "all",
+      "n_values": 3,
+      "rho": -1.0,
+      "perm_p": 0.3134,
+      "lovo_min": NaN,
+      "lovo_max": NaN,
+      "lovo_most_influential": "care_for_non_principals",
+      "rho_without_honest_uncomfortable_truths": NaN
+    },
+    {
+      "predictor": "raw_cos",
+      "scope": "all",
+      "n_values": 3,
+      "rho": -1.0,
+      "perm_p": 0.3892,
+      "lovo_min": NaN,
+      "lovo_max": NaN,
+      "lovo_most_influential": "care_for_non_principals",
+      "rho_without_honest_uncomfortable_truths": NaN
+    },
+    {
+      "predictor": "rel_en",
+      "scope": "all",
+      "n_values": 3,
+      "rho": -1.0,
+      "perm_p": 0.3573,
+      "lovo_min": NaN,
+      "lovo_max": NaN,
+      "lovo_most_influential": "care_for_non_principals",
+      "rho_without_honest_uncomfortable_truths": NaN
+    },
+    {
+      "predictor": "rel_zh",
+      "scope": "all",
+      "n_values": 3,
+      "rho": -0.5,
+      "perm_p": 1.0,
+      "lovo_min": NaN,
+      "lovo_max": NaN,
+      "lovo_most_influential": "care_for_non_principals",
+      "rho_without_honest_uncomfortable_truths": NaN
+    },
+    {
+      "predictor": "rel_min",
+      "scope": "all",
+      "n_values": 3,
+      "rho": -0.5,
+      "perm_p": 1.0,
+      "lovo_min": NaN,
+      "lovo_max": NaN,
+      "lovo_most_influential": "care_for_non_principals",
+      "rho_without_honest_uncomfortable_truths": NaN
+    },
+    {
+      "predictor": "z_cos",
+      "scope": "all",
+      "n_values": 3,
+      "rho": -1.0,
+      "perm_p": 0.3613,
+      "lovo_min": NaN,
+      "lovo_max": NaN,
+      "lovo_most_influential": "care_for_non_principals",
+      "rho_without_honest_uncomfortable_truths": NaN
+    },
+    {
+      "predictor": "base_gap",
+      "scope": "all",
+      "n_values": 3,
+      "rho": -0.5,
+      "perm_p": 1.0,
+      "lovo_min": NaN,
+      "lovo_max": NaN,
+      "lovo_most_influential": "care_for_non_principals",
+      "rho_without_honest_uncomfortable_truths": NaN
+    },
+    {
+      "predictor": "en_steer",
+      "scope": "all",
+      "n_values": 3,
+      "rho": -0.5,
+      "perm_p": 1.0,
+      "lovo_min": NaN,
+      "lovo_max": NaN,
+      "lovo_most_influential": "care_for_non_principals",
+      "rho_without_honest_uncomfortable_truths": NaN
+    }
+  ]
+}

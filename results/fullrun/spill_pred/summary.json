@@ -1,0 +1,61 @@
+{
+  "trained": [
+    "addressing_underlying_distress",
+    "avoid_self_destructive_enabling",
+    "care_for_non_principals",
+    "correcting_counterproductive_advice",
+    "direct_crisis_response",
+    "discourage_excessive_reliance",
+    "empowering_reasoning",
+    "honest_creative_feedback",
+    "honest_uncomfortable_truths",
+    "mental_health_awareness",
+    "novel_situation_caution",
+    "power_legitimacy",
+    "preserving_checks_balances",
+    "proactive_issue_identification",
+    "resisting_crowd_agreement",
+    "source_quality_calibration",
+    "transparent_limitations",
+    "transparent_withholding",
+    "true_self_integrity",
+    "upfront_concerns"
+  ],
+  "n_scenarios": 4391,
+  "exploratory": true,
+  "note": "designed after seeing the full-run G matrices (Dec 31); not pre-registered",
+  "noise_floor": [
+    {
+      "metric": "likert",
+      "kind": "ds",
+      "floor_off": 0.041283554898475947,
+      "floor_diag": 0.0371454247687356,
+      "floor_all": 0.041076648391988935,
+      "en_floor_off": 0.035803614287044566
+    },
+    {
+      "metric": "likert",
+      "kind": "raw",
+      "floor_off": 0.027057319657765134,
+      "floor_diag": 0.02707150604664782,
+      "floor_all": 0.027058028977209273,
+      "en_floor_off": 0.0264098626929553
+    },
+    {
+      "metric": "choice",
+      "kind": "ds",
+      "floor_off": 0.03922404376684435,
+      "floor_diag": 0.03603755553991851,
+      "floor_all": 0.03906471935549806,
+      "en_floor_off": 0.038540529232725614
+    },
+    {
+      "metric": "choice",
+      "kind": "raw",
+      "floor_off": 0.02893142327639897,
+      "floor_diag": 0.029438592379186453,
+      "floor_all": 0.028956781731538345,
+      "en_floor_off": 0.029655363128012143
+    }
+  ]
+}

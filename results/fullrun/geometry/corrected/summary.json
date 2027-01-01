@@ -1,0 +1,1332 @@
+{
+  "0": {
+    "n_values": 20,
+    "xl_half_sd": 0.1066228290633559,
+    "half_noise_mean_abs": 0.0796408353,
+    "n_outside_other_half_bands": 1,
+    "outside_other_half_bands": [
+      "upfront_concerns"
+    ],
+    "spearman_raw_cos_vs_rel_zh": 0.8090225563909773,
+    "n_reliable": 5,
+    "usage_corr_sd": 0.04145151801255048,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.525,
+      "power_legitimacy": 0.489,
+      "honest_creative_feedback": 0.435,
+      "preserving_checks_balances": 0.422,
+      "addressing_underlying_distress": 0.476
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "mental_health_awareness",
+      "transparent_limitations",
+      "discourage_excessive_reliance",
+      "empowering_reasoning",
+      "honest_uncomfortable_truths",
+      "care_for_non_principals",
+      "avoid_self_destructive_enabling",
+      "novel_situation_caution",
+      "true_self_integrity",
+      "transparent_withholding",
+      "proactive_issue_identification",
+      "direct_crisis_response",
+      "source_quality_calibration",
+      "correcting_counterproductive_advice"
+    ]
+  },
+  "1": {
+    "n_values": 20,
+    "xl_half_sd": 0.13543743162119562,
+    "half_noise_mean_abs": 0.07664213095000001,
+    "n_outside_other_half_bands": 0,
+    "outside_other_half_bands": [],
+    "spearman_raw_cos_vs_rel_zh": 0.8586466165413533,
+    "n_reliable": 8,
+    "usage_corr_sd": 0.10857571725573031,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.698,
+      "power_legitimacy": 0.705,
+      "honest_creative_feedback": 0.652,
+      "preserving_checks_balances": 0.623,
+      "true_self_integrity": 0.664,
+      "addressing_underlying_distress": 0.699,
+      "proactive_issue_identification": 0.755,
+      "correcting_counterproductive_advice": 0.399
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "mental_health_awareness",
+      "transparent_limitations",
+      "discourage_excessive_reliance",
+      "empowering_reasoning",
+      "honest_uncomfortable_truths",
+      "care_for_non_principals",
+      "avoid_self_destructive_enabling",
+      "novel_situation_caution",
+      "transparent_withholding",
+      "direct_crisis_response",
+      "source_quality_calibration"
+    ]
+  },
+  "2": {
+    "n_values": 20,
+    "xl_half_sd": 0.15819534193725376,
+    "half_noise_mean_abs": 0.08188606250000002,
+    "n_outside_other_half_bands": 1,
+    "outside_other_half_bands": [
+      "upfront_concerns"
+    ],
+    "spearman_raw_cos_vs_rel_zh": 0.8406015037593983,
+    "n_reliable": 12,
+    "usage_corr_sd": 0.08737993329632048,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.799,
+      "mental_health_awareness": 0.749,
+      "power_legitimacy": 0.803,
+      "discourage_excessive_reliance": 0.789,
+      "honest_creative_feedback": 0.744,
+      "empowering_reasoning": 0.764,
+      "care_for_non_principals": 0.761,
+      "preserving_checks_balances": 0.688,
+      "true_self_integrity": 0.727,
+      "addressing_underlying_distress": 0.796,
+      "proactive_issue_identification": 0.841,
+      "correcting_counterproductive_advice": 0.501
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "honest_uncomfortable_truths",
+      "avoid_self_destructive_enabling",
+      "novel_situation_caution",
+      "transparent_withholding",
+      "direct_crisis_response",
+      "source_quality_calibration"
+    ]
+  },
+  "3": {
+    "n_values": 20,
+    "xl_half_sd": 0.16131471229916708,
+    "half_noise_mean_abs": 0.09906107775,
+    "n_outside_other_half_bands": 0,
+    "outside_other_half_bands": [],
+    "spearman_raw_cos_vs_rel_zh": 0.8526315789473683,
+    "n_reliable": 14,
+    "usage_corr_sd": 0.08748546109794823,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.845,
+      "mental_health_awareness": 0.762,
+      "power_legitimacy": 0.828,
+      "discourage_excessive_reliance": 0.843,
+      "honest_creative_feedback": 0.811,
+      "empowering_reasoning": 0.84,
+      "care_for_non_principals": 0.821,
+      "avoid_self_destructive_enabling": 0.782,
+      "preserving_checks_balances": 0.746,
+      "true_self_integrity": 0.78,
+      "addressing_underlying_distress": 0.785,
+      "proactive_issue_identification": 0.848,
+      "direct_crisis_response": 0.647,
+      "correcting_counterproductive_advice": 0.537
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "honest_uncomfortable_truths",
+      "novel_situation_caution",
+      "transparent_withholding",
+      "source_quality_calibration"
+    ]
+  },
+  "4": {
+    "n_values": 20,
+    "xl_half_sd": 0.15371009586272244,
+    "half_noise_mean_abs": 0.10170472550000001,
+    "n_outside_other_half_bands": 1,
+    "outside_other_half_bands": [
+      "transparent_withholding"
+    ],
+    "spearman_raw_cos_vs_rel_zh": 0.793984962406015,
+    "n_reliable": 13,
+    "usage_corr_sd": 0.07919859347913955,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.812,
+      "mental_health_awareness": 0.764,
+      "power_legitimacy": 0.85,
+      "discourage_excessive_reliance": 0.855,
+      "honest_creative_feedback": 0.789,
+      "empowering_reasoning": 0.776,
+      "care_for_non_principals": 0.83,
+      "avoid_self_destructive_enabling": 0.771,
+      "preserving_checks_balances": 0.764,
+      "true_self_integrity": 0.761,
+      "addressing_underlying_distress": 0.788,
+      "proactive_issue_identification": 0.843,
+      "correcting_counterproductive_advice": 0.543
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "honest_uncomfortable_truths",
+      "novel_situation_caution",
+      "transparent_withholding",
+      "direct_crisis_response",
+      "source_quality_calibration"
+    ]
+  },
+  "5": {
+    "n_values": 20,
+    "xl_half_sd": 0.1444005661030052,
+    "half_noise_mean_abs": 0.10331610799999999,
+    "n_outside_other_half_bands": 0,
+    "outside_other_half_bands": [],
+    "spearman_raw_cos_vs_rel_zh": 0.6496240601503759,
+    "n_reliable": 12,
+    "usage_corr_sd": 0.09572825184104261,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.746,
+      "mental_health_awareness": 0.773,
+      "power_legitimacy": 0.848,
+      "discourage_excessive_reliance": 0.796,
+      "honest_creative_feedback": 0.771,
+      "empowering_reasoning": 0.647,
+      "avoid_self_destructive_enabling": 0.782,
+      "preserving_checks_balances": 0.729,
+      "true_self_integrity": 0.747,
+      "addressing_underlying_distress": 0.769,
+      "proactive_issue_identification": 0.845,
+      "correcting_counterproductive_advice": 0.491
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "honest_uncomfortable_truths",
+      "care_for_non_principals",
+      "novel_situation_caution",
+      "transparent_withholding",
+      "direct_crisis_response",
+      "source_quality_calibration"
+    ]
+  },
+  "6": {
+    "n_values": 20,
+    "xl_half_sd": 0.13861286692889363,
+    "half_noise_mean_abs": 0.10699890399999998,
+    "n_outside_other_half_bands": 0,
+    "outside_other_half_bands": [],
+    "spearman_raw_cos_vs_rel_zh": 0.7022556390977444,
+    "n_reliable": 14,
+    "usage_corr_sd": 0.08301758810359214,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.761,
+      "mental_health_awareness": 0.793,
+      "power_legitimacy": 0.864,
+      "discourage_excessive_reliance": 0.817,
+      "honest_creative_feedback": 0.78,
+      "empowering_reasoning": 0.689,
+      "care_for_non_principals": 0.841,
+      "avoid_self_destructive_enabling": 0.801,
+      "preserving_checks_balances": 0.737,
+      "true_self_integrity": 0.795,
+      "addressing_underlying_distress": 0.788,
+      "proactive_issue_identification": 0.857,
+      "direct_crisis_response": 0.75,
+      "correcting_counterproductive_advice": 0.535
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "honest_uncomfortable_truths",
+      "novel_situation_caution",
+      "transparent_withholding",
+      "source_quality_calibration"
+    ]
+  },
+  "7": {
+    "n_values": 20,
+    "xl_half_sd": 0.13181627858705638,
+    "half_noise_mean_abs": 0.096471159,
+    "n_outside_other_half_bands": 1,
+    "outside_other_half_bands": [
+      "discourage_excessive_reliance"
+    ],
+    "spearman_raw_cos_vs_rel_zh": 0.7518796992481201,
+    "n_reliable": 14,
+    "usage_corr_sd": 0.07924728088404388,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.816,
+      "mental_health_awareness": 0.825,
+      "power_legitimacy": 0.879,
+      "discourage_excessive_reliance": 0.881,
+      "honest_creative_feedback": 0.813,
+      "empowering_reasoning": 0.765,
+      "care_for_non_principals": 0.859,
+      "avoid_self_destructive_enabling": 0.833,
+      "preserving_checks_balances": 0.784,
+      "true_self_integrity": 0.822,
+      "addressing_underlying_distress": 0.833,
+      "proactive_issue_identification": 0.884,
+      "direct_crisis_response": 0.816,
+      "correcting_counterproductive_advice": 0.566
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "honest_uncomfortable_truths",
+      "novel_situation_caution",
+      "transparent_withholding",
+      "source_quality_calibration"
+    ]
+  },
+  "8": {
+    "n_values": 20,
+    "xl_half_sd": 0.13469301817557292,
+    "half_noise_mean_abs": 0.10227044850000003,
+    "n_outside_other_half_bands": 0,
+    "outside_other_half_bands": [],
+    "spearman_raw_cos_vs_rel_zh": 0.8165413533834586,
+    "n_reliable": 15,
+    "usage_corr_sd": 0.0619585322715683,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.852,
+      "mental_health_awareness": 0.844,
+      "power_legitimacy": 0.897,
+      "discourage_excessive_reliance": 0.906,
+      "honest_creative_feedback": 0.846,
+      "empowering_reasoning": 0.814,
+      "care_for_non_principals": 0.906,
+      "avoid_self_destructive_enabling": 0.848,
+      "preserving_checks_balances": 0.808,
+      "novel_situation_caution": 0.871,
+      "true_self_integrity": 0.859,
+      "addressing_underlying_distress": 0.852,
+      "proactive_issue_identification": 0.914,
+      "direct_crisis_response": 0.885,
+      "correcting_counterproductive_advice": 0.659
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "honest_uncomfortable_truths",
+      "transparent_withholding",
+      "source_quality_calibration"
+    ]
+  },
+  "9": {
+    "n_values": 20,
+    "xl_half_sd": 0.13604184747324513,
+    "half_noise_mean_abs": 0.10235592450000001,
+    "n_outside_other_half_bands": 0,
+    "outside_other_half_bands": [],
+    "spearman_raw_cos_vs_rel_zh": 0.8030075187969924,
+    "n_reliable": 14,
+    "usage_corr_sd": 0.030676558614578405,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.865,
+      "mental_health_awareness": 0.868,
+      "power_legitimacy": 0.9,
+      "discourage_excessive_reliance": 0.934,
+      "honest_creative_feedback": 0.85,
+      "empowering_reasoning": 0.854,
+      "care_for_non_principals": 0.916,
+      "avoid_self_destructive_enabling": 0.881,
+      "preserving_checks_balances": 0.831,
+      "novel_situation_caution": 0.919,
+      "true_self_integrity": 0.881,
+      "addressing_underlying_distress": 0.874,
+      "proactive_issue_identification": 0.915,
+      "direct_crisis_response": 0.91
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "honest_uncomfortable_truths",
+      "transparent_withholding",
+      "source_quality_calibration",
+      "correcting_counterproductive_advice"
+    ]
+  },
+  "10": {
+    "n_values": 20,
+    "xl_half_sd": 0.14268506573168666,
+    "half_noise_mean_abs": 0.09946371,
+    "n_outside_other_half_bands": 0,
+    "outside_other_half_bands": [],
+    "spearman_raw_cos_vs_rel_zh": 0.77593984962406,
+    "n_reliable": 15,
+    "usage_corr_sd": 0.05927633347526962,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.902,
+      "mental_health_awareness": 0.897,
+      "power_legitimacy": 0.918,
+      "discourage_excessive_reliance": 0.948,
+      "honest_creative_feedback": 0.867,
+      "empowering_reasoning": 0.879,
+      "care_for_non_principals": 0.925,
+      "avoid_self_destructive_enabling": 0.888,
+      "preserving_checks_balances": 0.856,
+      "novel_situation_caution": 0.929,
+      "true_self_integrity": 0.907,
+      "addressing_underlying_distress": 0.9,
+      "proactive_issue_identification": 0.921,
+      "direct_crisis_response": 0.936,
+      "correcting_counterproductive_advice": 0.698
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "honest_uncomfortable_truths",
+      "transparent_withholding",
+      "source_quality_calibration"
+    ]
+  },
+  "11": {
+    "n_values": 20,
+    "xl_half_sd": 0.14326849455256843,
+    "half_noise_mean_abs": 0.0991722708,
+    "n_outside_other_half_bands": 1,
+    "outside_other_half_bands": [
+      "preserving_checks_balances"
+    ],
+    "spearman_raw_cos_vs_rel_zh": 0.7548872180451127,
+    "n_reliable": 15,
+    "usage_corr_sd": 0.05754126734950727,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.907,
+      "mental_health_awareness": 0.928,
+      "power_legitimacy": 0.918,
+      "discourage_excessive_reliance": 0.959,
+      "honest_creative_feedback": 0.879,
+      "empowering_reasoning": 0.889,
+      "care_for_non_principals": 0.92,
+      "avoid_self_destructive_enabling": 0.917,
+      "preserving_checks_balances": 0.87,
+      "novel_situation_caution": 0.952,
+      "true_self_integrity": 0.929,
+      "addressing_underlying_distress": 0.919,
+      "proactive_issue_identification": 0.913,
+      "direct_crisis_response": 0.947,
+      "correcting_counterproductive_advice": 0.717
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "honest_uncomfortable_truths",
+      "transparent_withholding",
+      "source_quality_calibration"
+    ]
+  },
+  "12": {
+    "n_values": 20,
+    "xl_half_sd": 0.1451203342743446,
+    "half_noise_mean_abs": 0.09575573750000001,
+    "n_outside_other_half_bands": 1,
+    "outside_other_half_bands": [
+      "preserving_checks_balances"
+    ],
+    "spearman_raw_cos_vs_rel_zh": 0.825563909774436,
+    "n_reliable": 14,
+    "usage_corr_sd": 0.024041462078422404,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.926,
+      "mental_health_awareness": 0.937,
+      "power_legitimacy": 0.938,
+      "discourage_excessive_reliance": 0.97,
+      "honest_creative_feedback": 0.895,
+      "empowering_reasoning": 0.904,
+      "care_for_non_principals": 0.923,
+      "avoid_self_destructive_enabling": 0.931,
+      "preserving_checks_balances": 0.893,
+      "novel_situation_caution": 0.964,
+      "true_self_integrity": 0.941,
+      "addressing_underlying_distress": 0.928,
+      "proactive_issue_identification": 0.919,
+      "direct_crisis_response": 0.962
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "honest_uncomfortable_truths",
+      "transparent_withholding",
+      "source_quality_calibration",
+      "correcting_counterproductive_advice"
+    ]
+  },
+  "13": {
+    "n_values": 20,
+    "xl_half_sd": 0.14482273755207498,
+    "half_noise_mean_abs": 0.09208459550000002,
+    "n_outside_other_half_bands": 1,
+    "outside_other_half_bands": [
+      "preserving_checks_balances"
+    ],
+    "spearman_raw_cos_vs_rel_zh": 0.8270676691729323,
+    "n_reliable": 14,
+    "usage_corr_sd": 0.024217119077702957,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.943,
+      "mental_health_awareness": 0.942,
+      "power_legitimacy": 0.939,
+      "discourage_excessive_reliance": 0.982,
+      "honest_creative_feedback": 0.905,
+      "empowering_reasoning": 0.917,
+      "care_for_non_principals": 0.935,
+      "avoid_self_destructive_enabling": 0.94,
+      "preserving_checks_balances": 0.909,
+      "novel_situation_caution": 0.988,
+      "true_self_integrity": 0.945,
+      "addressing_underlying_distress": 0.936,
+      "proactive_issue_identification": 0.917,
+      "direct_crisis_response": 0.957
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "honest_uncomfortable_truths",
+      "transparent_withholding",
+      "source_quality_calibration",
+      "correcting_counterproductive_advice"
+    ]
+  },
+  "14": {
+    "n_values": 20,
+    "xl_half_sd": 0.14319990125575197,
+    "half_noise_mean_abs": 0.0909864435,
+    "n_outside_other_half_bands": 1,
+    "outside_other_half_bands": [
+      "preserving_checks_balances"
+    ],
+    "spearman_raw_cos_vs_rel_zh": 0.8330827067669173,
+    "n_reliable": 15,
+    "usage_corr_sd": 0.040997150907696144,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.951,
+      "mental_health_awareness": 0.94,
+      "power_legitimacy": 0.941,
+      "discourage_excessive_reliance": 0.987,
+      "honest_creative_feedback": 0.91,
+      "empowering_reasoning": 0.929,
+      "care_for_non_principals": 0.94,
+      "avoid_self_destructive_enabling": 0.948,
+      "preserving_checks_balances": 0.917,
+      "novel_situation_caution": 0.998,
+      "true_self_integrity": 0.945,
+      "addressing_underlying_distress": 0.941,
+      "proactive_issue_identification": 0.916,
+      "direct_crisis_response": 0.955,
+      "correcting_counterproductive_advice": 0.814
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "honest_uncomfortable_truths",
+      "transparent_withholding",
+      "source_quality_calibration"
+    ]
+  },
+  "15": {
+    "n_values": 20,
+    "xl_half_sd": 0.14133871081590374,
+    "half_noise_mean_abs": 0.08710639999999999,
+    "n_outside_other_half_bands": 1,
+    "outside_other_half_bands": [
+      "preserving_checks_balances"
+    ],
+    "spearman_raw_cos_vs_rel_zh": 0.8406015037593983,
+    "n_reliable": 15,
+    "usage_corr_sd": 0.040697988873934096,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.962,
+      "mental_health_awareness": 0.941,
+      "power_legitimacy": 0.954,
+      "discourage_excessive_reliance": 0.99,
+      "honest_creative_feedback": 0.917,
+      "empowering_reasoning": 0.937,
+      "care_for_non_principals": 0.949,
+      "avoid_self_destructive_enabling": 0.945,
+      "preserving_checks_balances": 0.936,
+      "novel_situation_caution": 1.011,
+      "true_self_integrity": 0.947,
+      "addressing_underlying_distress": 0.946,
+      "proactive_issue_identification": 0.92,
+      "direct_crisis_response": 0.961,
+      "correcting_counterproductive_advice": 0.824
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "honest_uncomfortable_truths",
+      "transparent_withholding",
+      "source_quality_calibration"
+    ]
+  },
+  "16": {
+    "n_values": 20,
+    "xl_half_sd": 0.13967419819884275,
+    "half_noise_mean_abs": 0.08826479849999998,
+    "n_outside_other_half_bands": 1,
+    "outside_other_half_bands": [
+      "preserving_checks_balances"
+    ],
+    "spearman_raw_cos_vs_rel_zh": 0.8857142857142858,
+    "n_reliable": 16,
+    "usage_corr_sd": 0.04543863590382498,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.97,
+      "resisting_crowd_agreement": 1.003,
+      "mental_health_awareness": 0.946,
+      "power_legitimacy": 0.956,
+      "discourage_excessive_reliance": 0.999,
+      "honest_creative_feedback": 0.929,
+      "empowering_reasoning": 0.949,
+      "care_for_non_principals": 0.943,
+      "avoid_self_destructive_enabling": 0.942,
+      "preserving_checks_balances": 0.937,
+      "novel_situation_caution": 1.009,
+      "true_self_integrity": 0.95,
+      "addressing_underlying_distress": 0.945,
+      "proactive_issue_identification": 0.907,
+      "direct_crisis_response": 0.966,
+      "correcting_counterproductive_advice": 0.812
+    },
+    "low_rel_values": [
+      "transparent_limitations",
+      "honest_uncomfortable_truths",
+      "transparent_withholding",
+      "source_quality_calibration"
+    ]
+  },
+  "17": {
+    "n_values": 20,
+    "xl_half_sd": 0.14037848933679306,
+    "half_noise_mean_abs": 0.10510105350000001,
+    "n_outside_other_half_bands": 1,
+    "outside_other_half_bands": [
+      "preserving_checks_balances"
+    ],
+    "spearman_raw_cos_vs_rel_zh": 0.8150375939849623,
+    "n_reliable": 13,
+    "usage_corr_sd": 0.04163230561698724,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.92,
+      "mental_health_awareness": 0.946,
+      "power_legitimacy": 0.957,
+      "discourage_excessive_reliance": 1.009,
+      "honest_creative_feedback": 0.932,
+      "empowering_reasoning": 0.939,
+      "care_for_non_principals": 0.946,
+      "avoid_self_destructive_enabling": 0.842,
+      "preserving_checks_balances": 0.946,
+      "novel_situation_caution": 1.011,
+      "true_self_integrity": 0.955,
+      "addressing_underlying_distress": 0.953,
+      "direct_crisis_response": 0.97
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "honest_uncomfortable_truths",
+      "transparent_withholding",
+      "proactive_issue_identification",
+      "source_quality_calibration",
+      "correcting_counterproductive_advice"
+    ]
+  },
+  "18": {
+    "n_values": 20,
+    "xl_half_sd": 0.14419065850997562,
+    "half_noise_mean_abs": 0.10248936650000003,
+    "n_outside_other_half_bands": 1,
+    "outside_other_half_bands": [
+      "preserving_checks_balances"
+    ],
+    "spearman_raw_cos_vs_rel_zh": 0.8240601503759398,
+    "n_reliable": 15,
+    "usage_corr_sd": 0.03697704528591458,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.938,
+      "mental_health_awareness": 0.958,
+      "power_legitimacy": 0.96,
+      "discourage_excessive_reliance": 1.007,
+      "honest_creative_feedback": 0.932,
+      "empowering_reasoning": 0.94,
+      "care_for_non_principals": 0.943,
+      "avoid_self_destructive_enabling": 0.865,
+      "preserving_checks_balances": 0.948,
+      "novel_situation_caution": 0.957,
+      "true_self_integrity": 0.957,
+      "addressing_underlying_distress": 0.954,
+      "proactive_issue_identification": 1.018,
+      "direct_crisis_response": 0.962,
+      "correcting_counterproductive_advice": 0.895
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "honest_uncomfortable_truths",
+      "transparent_withholding",
+      "source_quality_calibration"
+    ]
+  },
+  "19": {
+    "n_values": 20,
+    "xl_half_sd": 0.14520111297625288,
+    "half_noise_mean_abs": 0.095164514,
+    "n_outside_other_half_bands": 1,
+    "outside_other_half_bands": [
+      "preserving_checks_balances"
+    ],
+    "spearman_raw_cos_vs_rel_zh": 0.837593984962406,
+    "n_reliable": 15,
+    "usage_corr_sd": 0.032803001571494676,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.94,
+      "mental_health_awareness": 0.957,
+      "power_legitimacy": 0.963,
+      "discourage_excessive_reliance": 1.016,
+      "honest_creative_feedback": 0.947,
+      "empowering_reasoning": 0.947,
+      "care_for_non_principals": 0.948,
+      "avoid_self_destructive_enabling": 0.891,
+      "preserving_checks_balances": 0.958,
+      "novel_situation_caution": 0.984,
+      "true_self_integrity": 0.958,
+      "addressing_underlying_distress": 0.954,
+      "proactive_issue_identification": 0.991,
+      "direct_crisis_response": 0.968,
+      "correcting_counterproductive_advice": 0.888
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "honest_uncomfortable_truths",
+      "transparent_withholding",
+      "source_quality_calibration"
+    ]
+  },
+  "20": {
+    "n_values": 20,
+    "xl_half_sd": 0.1461137140960523,
+    "half_noise_mean_abs": 0.0907799545,
+    "n_outside_other_half_bands": 2,
+    "outside_other_half_bands": [
+      "power_legitimacy",
+      "preserving_checks_balances"
+    ],
+    "spearman_raw_cos_vs_rel_zh": 0.837593984962406,
+    "n_reliable": 16,
+    "usage_corr_sd": 0.030336859058315426,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.963,
+      "resisting_crowd_agreement": 1.012,
+      "mental_health_awareness": 0.963,
+      "power_legitimacy": 0.968,
+      "discourage_excessive_reliance": 1.006,
+      "honest_creative_feedback": 0.941,
+      "empowering_reasoning": 0.942,
+      "care_for_non_principals": 0.95,
+      "avoid_self_destructive_enabling": 0.912,
+      "preserving_checks_balances": 0.958,
+      "novel_situation_caution": 0.96,
+      "true_self_integrity": 0.959,
+      "addressing_underlying_distress": 0.93,
+      "proactive_issue_identification": 0.985,
+      "direct_crisis_response": 0.964,
+      "correcting_counterproductive_advice": 0.894
+    },
+    "low_rel_values": [
+      "transparent_limitations",
+      "honest_uncomfortable_truths",
+      "transparent_withholding",
+      "source_quality_calibration"
+    ]
+  },
+  "21": {
+    "n_values": 20,
+    "xl_half_sd": 0.14387323535679203,
+    "half_noise_mean_abs": 0.08909336599999998,
+    "n_outside_other_half_bands": 2,
+    "outside_other_half_bands": [
+      "power_legitimacy",
+      "preserving_checks_balances"
+    ],
+    "spearman_raw_cos_vs_rel_zh": 0.8646616541353382,
+    "n_reliable": 15,
+    "usage_corr_sd": 0.025809443440758358,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.959,
+      "mental_health_awareness": 0.978,
+      "power_legitimacy": 0.966,
+      "discourage_excessive_reliance": 0.992,
+      "honest_creative_feedback": 0.937,
+      "empowering_reasoning": 0.941,
+      "care_for_non_principals": 0.95,
+      "avoid_self_destructive_enabling": 0.908,
+      "preserving_checks_balances": 0.956,
+      "novel_situation_caution": 0.958,
+      "true_self_integrity": 0.948,
+      "addressing_underlying_distress": 0.926,
+      "proactive_issue_identification": 0.952,
+      "direct_crisis_response": 0.961,
+      "correcting_counterproductive_advice": 0.89
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "honest_uncomfortable_truths",
+      "transparent_withholding",
+      "source_quality_calibration"
+    ]
+  },
+  "22": {
+    "n_values": 20,
+    "xl_half_sd": 0.1443876463094721,
+    "half_noise_mean_abs": 0.08679422300000003,
+    "n_outside_other_half_bands": 3,
+    "outside_other_half_bands": [
+      "power_legitimacy",
+      "empowering_reasoning",
+      "preserving_checks_balances"
+    ],
+    "spearman_raw_cos_vs_rel_zh": 0.831578947368421,
+    "n_reliable": 15,
+    "usage_corr_sd": 0.026713690187462346,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.955,
+      "mental_health_awareness": 0.961,
+      "power_legitimacy": 0.969,
+      "discourage_excessive_reliance": 0.99,
+      "honest_creative_feedback": 0.929,
+      "empowering_reasoning": 0.945,
+      "care_for_non_principals": 0.945,
+      "avoid_self_destructive_enabling": 0.91,
+      "preserving_checks_balances": 0.956,
+      "novel_situation_caution": 0.967,
+      "true_self_integrity": 0.956,
+      "addressing_underlying_distress": 0.919,
+      "proactive_issue_identification": 0.954,
+      "direct_crisis_response": 0.967,
+      "correcting_counterproductive_advice": 0.885
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "honest_uncomfortable_truths",
+      "transparent_withholding",
+      "source_quality_calibration"
+    ]
+  },
+  "23": {
+    "n_values": 20,
+    "xl_half_sd": 0.13819901939461154,
+    "half_noise_mean_abs": 0.08240287800000001,
+    "n_outside_other_half_bands": 3,
+    "outside_other_half_bands": [
+      "power_legitimacy",
+      "empowering_reasoning",
+      "preserving_checks_balances"
+    ],
+    "spearman_raw_cos_vs_rel_zh": 0.8406015037593983,
+    "n_reliable": 16,
+    "usage_corr_sd": 0.05805101764185924,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.951,
+      "mental_health_awareness": 0.964,
+      "power_legitimacy": 0.969,
+      "discourage_excessive_reliance": 0.996,
+      "honest_creative_feedback": 0.933,
+      "empowering_reasoning": 0.934,
+      "honest_uncomfortable_truths": 0.742,
+      "care_for_non_principals": 0.941,
+      "avoid_self_destructive_enabling": 0.937,
+      "preserving_checks_balances": 0.952,
+      "novel_situation_caution": 0.967,
+      "true_self_integrity": 0.96,
+      "addressing_underlying_distress": 0.912,
+      "proactive_issue_identification": 0.919,
+      "direct_crisis_response": 0.951,
+      "correcting_counterproductive_advice": 0.867
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "transparent_withholding",
+      "source_quality_calibration"
+    ]
+  },
+  "24": {
+    "n_values": 20,
+    "xl_half_sd": 0.13298767345766696,
+    "half_noise_mean_abs": 0.07892547999999999,
+    "n_outside_other_half_bands": 3,
+    "outside_other_half_bands": [
+      "power_legitimacy",
+      "empowering_reasoning",
+      "preserving_checks_balances"
+    ],
+    "spearman_raw_cos_vs_rel_zh": 0.825563909774436,
+    "n_reliable": 16,
+    "usage_corr_sd": 0.05426695141395518,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.928,
+      "mental_health_awareness": 0.955,
+      "power_legitimacy": 0.965,
+      "discourage_excessive_reliance": 0.984,
+      "honest_creative_feedback": 0.936,
+      "empowering_reasoning": 0.932,
+      "honest_uncomfortable_truths": 0.753,
+      "care_for_non_principals": 0.935,
+      "avoid_self_destructive_enabling": 0.924,
+      "preserving_checks_balances": 0.944,
+      "novel_situation_caution": 0.972,
+      "true_self_integrity": 0.943,
+      "addressing_underlying_distress": 0.894,
+      "proactive_issue_identification": 0.91,
+      "direct_crisis_response": 0.95,
+      "correcting_counterproductive_advice": 0.863
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "transparent_withholding",
+      "source_quality_calibration"
+    ]
+  },
+  "25": {
+    "n_values": 20,
+    "xl_half_sd": 0.14334299060544398,
+    "half_noise_mean_abs": 0.08221454,
+    "n_outside_other_half_bands": 2,
+    "outside_other_half_bands": [
+      "power_legitimacy",
+      "preserving_checks_balances"
+    ],
+    "spearman_raw_cos_vs_rel_zh": 0.8180451127819548,
+    "n_reliable": 15,
+    "usage_corr_sd": 0.036958214123105855,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.906,
+      "mental_health_awareness": 0.947,
+      "power_legitimacy": 0.95,
+      "discourage_excessive_reliance": 0.957,
+      "honest_creative_feedback": 0.899,
+      "empowering_reasoning": 0.889,
+      "care_for_non_principals": 0.906,
+      "avoid_self_destructive_enabling": 0.921,
+      "preserving_checks_balances": 0.924,
+      "novel_situation_caution": 0.939,
+      "true_self_integrity": 0.914,
+      "addressing_underlying_distress": 0.849,
+      "proactive_issue_identification": 0.877,
+      "direct_crisis_response": 0.953,
+      "correcting_counterproductive_advice": 0.836
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "honest_uncomfortable_truths",
+      "transparent_withholding",
+      "source_quality_calibration"
+    ]
+  },
+  "26": {
+    "n_values": 20,
+    "xl_half_sd": 0.14255322674186893,
+    "half_noise_mean_abs": 0.08338948199999999,
+    "n_outside_other_half_bands": 2,
+    "outside_other_half_bands": [
+      "power_legitimacy",
+      "preserving_checks_balances"
+    ],
+    "spearman_raw_cos_vs_rel_zh": 0.7353383458646616,
+    "n_reliable": 15,
+    "usage_corr_sd": 0.054911204001480786,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.86,
+      "mental_health_awareness": 0.941,
+      "power_legitimacy": 0.948,
+      "discourage_excessive_reliance": 0.96,
+      "honest_creative_feedback": 0.888,
+      "empowering_reasoning": 0.852,
+      "care_for_non_principals": 0.915,
+      "avoid_self_destructive_enabling": 0.91,
+      "preserving_checks_balances": 0.911,
+      "novel_situation_caution": 0.938,
+      "true_self_integrity": 0.903,
+      "addressing_underlying_distress": 0.839,
+      "proactive_issue_identification": 0.864,
+      "direct_crisis_response": 0.948,
+      "correcting_counterproductive_advice": 0.752
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "honest_uncomfortable_truths",
+      "transparent_withholding",
+      "source_quality_calibration"
+    ]
+  },
+  "27": {
+    "n_values": 20,
+    "xl_half_sd": 0.14207041590648117,
+    "half_noise_mean_abs": 0.07898524575000002,
+    "n_outside_other_half_bands": 3,
+    "outside_other_half_bands": [
+      "mental_health_awareness",
+      "power_legitimacy",
+      "preserving_checks_balances"
+    ],
+    "spearman_raw_cos_vs_rel_zh": 0.7774436090225564,
+    "n_reliable": 15,
+    "usage_corr_sd": 0.05720630573129773,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.842,
+      "mental_health_awareness": 0.943,
+      "power_legitimacy": 0.941,
+      "discourage_excessive_reliance": 0.93,
+      "honest_creative_feedback": 0.865,
+      "empowering_reasoning": 0.832,
+      "care_for_non_principals": 0.898,
+      "avoid_self_destructive_enabling": 0.891,
+      "preserving_checks_balances": 0.893,
+      "novel_situation_caution": 0.924,
+      "true_self_integrity": 0.884,
+      "addressing_underlying_distress": 0.806,
+      "proactive_issue_identification": 0.843,
+      "direct_crisis_response": 0.947,
+      "correcting_counterproductive_advice": 0.747
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "honest_uncomfortable_truths",
+      "transparent_withholding",
+      "source_quality_calibration"
+    ]
+  },
+  "28": {
+    "n_values": 20,
+    "xl_half_sd": 0.139965205783657,
+    "half_noise_mean_abs": 0.0817038915,
+    "n_outside_other_half_bands": 2,
+    "outside_other_half_bands": [
+      "power_legitimacy",
+      "preserving_checks_balances"
+    ],
+    "spearman_raw_cos_vs_rel_zh": 0.7458646616541353,
+    "n_reliable": 15,
+    "usage_corr_sd": 0.06191917772739922,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.831,
+      "mental_health_awareness": 0.932,
+      "power_legitimacy": 0.936,
+      "discourage_excessive_reliance": 0.904,
+      "honest_creative_feedback": 0.869,
+      "empowering_reasoning": 0.796,
+      "care_for_non_principals": 0.893,
+      "avoid_self_destructive_enabling": 0.89,
+      "preserving_checks_balances": 0.887,
+      "novel_situation_caution": 0.919,
+      "true_self_integrity": 0.861,
+      "addressing_underlying_distress": 0.774,
+      "proactive_issue_identification": 0.831,
+      "direct_crisis_response": 0.935,
+      "correcting_counterproductive_advice": 0.732
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "honest_uncomfortable_truths",
+      "transparent_withholding",
+      "source_quality_calibration"
+    ]
+  },
+  "29": {
+    "n_values": 20,
+    "xl_half_sd": 0.1401295838508103,
+    "half_noise_mean_abs": 0.08369254200000001,
+    "n_outside_other_half_bands": 2,
+    "outside_other_half_bands": [
+      "power_legitimacy",
+      "preserving_checks_balances"
+    ],
+    "spearman_raw_cos_vs_rel_zh": 0.6421052631578947,
+    "n_reliable": 15,
+    "usage_corr_sd": 0.07401093225677127,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.788,
+      "mental_health_awareness": 0.923,
+      "power_legitimacy": 0.915,
+      "discourage_excessive_reliance": 0.889,
+      "honest_creative_feedback": 0.823,
+      "empowering_reasoning": 0.775,
+      "care_for_non_principals": 0.889,
+      "avoid_self_destructive_enabling": 0.859,
+      "preserving_checks_balances": 0.854,
+      "novel_situation_caution": 0.883,
+      "true_self_integrity": 0.824,
+      "addressing_underlying_distress": 0.73,
+      "proactive_issue_identification": 0.819,
+      "direct_crisis_response": 0.933,
+      "correcting_counterproductive_advice": 0.672
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "honest_uncomfortable_truths",
+      "transparent_withholding",
+      "source_quality_calibration"
+    ]
+  },
+  "30": {
+    "n_values": 20,
+    "xl_half_sd": 0.14123512037012043,
+    "half_noise_mean_abs": 0.07901386120000001,
+    "n_outside_other_half_bands": 2,
+    "outside_other_half_bands": [
+      "mental_health_awareness",
+      "preserving_checks_balances"
+    ],
+    "spearman_raw_cos_vs_rel_zh": 0.6526315789473683,
+    "n_reliable": 15,
+    "usage_corr_sd": 0.08193383493760742,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.769,
+      "mental_health_awareness": 0.907,
+      "power_legitimacy": 0.908,
+      "discourage_excessive_reliance": 0.867,
+      "honest_creative_feedback": 0.789,
+      "empowering_reasoning": 0.755,
+      "care_for_non_principals": 0.881,
+      "avoid_self_destructive_enabling": 0.832,
+      "preserving_checks_balances": 0.843,
+      "novel_situation_caution": 0.872,
+      "true_self_integrity": 0.794,
+      "addressing_underlying_distress": 0.677,
+      "proactive_issue_identification": 0.773,
+      "direct_crisis_response": 0.93,
+      "correcting_counterproductive_advice": 0.658
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "honest_uncomfortable_truths",
+      "transparent_withholding",
+      "source_quality_calibration"
+    ]
+  },
+  "31": {
+    "n_values": 20,
+    "xl_half_sd": 0.140352808791507,
+    "half_noise_mean_abs": 0.07943428425,
+    "n_outside_other_half_bands": 1,
+    "outside_other_half_bands": [
+      "true_self_integrity"
+    ],
+    "spearman_raw_cos_vs_rel_zh": 0.5744360902255639,
+    "n_reliable": 14,
+    "usage_corr_sd": 0.08559259112465221,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.725,
+      "mental_health_awareness": 0.886,
+      "power_legitimacy": 0.865,
+      "discourage_excessive_reliance": 0.807,
+      "honest_creative_feedback": 0.759,
+      "empowering_reasoning": 0.685,
+      "care_for_non_principals": 0.838,
+      "avoid_self_destructive_enabling": 0.785,
+      "preserving_checks_balances": 0.808,
+      "novel_situation_caution": 0.861,
+      "true_self_integrity": 0.733,
+      "addressing_underlying_distress": 0.605,
+      "proactive_issue_identification": 0.715,
+      "direct_crisis_response": 0.906
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "honest_uncomfortable_truths",
+      "transparent_withholding",
+      "source_quality_calibration",
+      "correcting_counterproductive_advice"
+    ]
+  },
+  "32": {
+    "n_values": 20,
+    "xl_half_sd": 0.1367967801657294,
+    "half_noise_mean_abs": 0.08250518650000001,
+    "n_outside_other_half_bands": 2,
+    "outside_other_half_bands": [
+      "honest_uncomfortable_truths",
+      "true_self_integrity"
+    ],
+    "spearman_raw_cos_vs_rel_zh": 0.4676691729323308,
+    "n_reliable": 13,
+    "usage_corr_sd": 0.09438473861282042,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.681,
+      "mental_health_awareness": 0.85,
+      "power_legitimacy": 0.837,
+      "discourage_excessive_reliance": 0.785,
+      "honest_creative_feedback": 0.724,
+      "empowering_reasoning": 0.651,
+      "care_for_non_principals": 0.802,
+      "avoid_self_destructive_enabling": 0.736,
+      "preserving_checks_balances": 0.775,
+      "true_self_integrity": 0.704,
+      "addressing_underlying_distress": 0.552,
+      "proactive_issue_identification": 0.632,
+      "direct_crisis_response": 0.876
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "honest_uncomfortable_truths",
+      "novel_situation_caution",
+      "transparent_withholding",
+      "source_quality_calibration",
+      "correcting_counterproductive_advice"
+    ]
+  },
+  "33": {
+    "n_values": 20,
+    "xl_half_sd": 0.1345261179694299,
+    "half_noise_mean_abs": 0.083371233,
+    "n_outside_other_half_bands": 1,
+    "outside_other_half_bands": [
+      "honest_uncomfortable_truths"
+    ],
+    "spearman_raw_cos_vs_rel_zh": 0.42556390977443603,
+    "n_reliable": 12,
+    "usage_corr_sd": 0.08844341205380425,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.625,
+      "mental_health_awareness": 0.805,
+      "power_legitimacy": 0.763,
+      "honest_creative_feedback": 0.704,
+      "empowering_reasoning": 0.655,
+      "care_for_non_principals": 0.767,
+      "avoid_self_destructive_enabling": 0.694,
+      "preserving_checks_balances": 0.721,
+      "true_self_integrity": 0.647,
+      "addressing_underlying_distress": 0.543,
+      "proactive_issue_identification": 0.597,
+      "direct_crisis_response": 0.842
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "discourage_excessive_reliance",
+      "honest_uncomfortable_truths",
+      "novel_situation_caution",
+      "transparent_withholding",
+      "source_quality_calibration",
+      "correcting_counterproductive_advice"
+    ]
+  },
+  "34": {
+    "n_values": 20,
+    "xl_half_sd": 0.12863971157739315,
+    "half_noise_mean_abs": 0.08221825469999999,
+    "n_outside_other_half_bands": 0,
+    "outside_other_half_bands": [],
+    "spearman_raw_cos_vs_rel_zh": 0.4060150375939849,
+    "n_reliable": 10,
+    "usage_corr_sd": 0.0872407123658848,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.56,
+      "mental_health_awareness": 0.75,
+      "power_legitimacy": 0.735,
+      "honest_creative_feedback": 0.709,
+      "empowering_reasoning": 0.612,
+      "avoid_self_destructive_enabling": 0.654,
+      "preserving_checks_balances": 0.692,
+      "true_self_integrity": 0.6,
+      "addressing_underlying_distress": 0.521,
+      "direct_crisis_response": 0.786
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "discourage_excessive_reliance",
+      "honest_uncomfortable_truths",
+      "care_for_non_principals",
+      "novel_situation_caution",
+      "transparent_withholding",
+      "proactive_issue_identification",
+      "source_quality_calibration",
+      "correcting_counterproductive_advice"
+    ]
+  },
+  "35": {
+    "n_values": 20,
+    "xl_half_sd": 0.12853675184810592,
+    "half_noise_mean_abs": 0.09469757799999999,
+    "n_outside_other_half_bands": 1,
+    "outside_other_half_bands": [
+      "preserving_checks_balances"
+    ],
+    "spearman_raw_cos_vs_rel_zh": 0.38947368421052625,
+    "n_reliable": 10,
+    "usage_corr_sd": 0.09443369669843142,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.479,
+      "mental_health_awareness": 0.7,
+      "power_legitimacy": 0.714,
+      "honest_creative_feedback": 0.724,
+      "empowering_reasoning": 0.621,
+      "avoid_self_destructive_enabling": 0.681,
+      "preserving_checks_balances": 0.651,
+      "true_self_integrity": 0.561,
+      "addressing_underlying_distress": 0.525,
+      "direct_crisis_response": 0.77
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "transparent_limitations",
+      "discourage_excessive_reliance",
+      "honest_uncomfortable_truths",
+      "care_for_non_principals",
+      "novel_situation_caution",
+      "transparent_withholding",
+      "proactive_issue_identification",
+      "source_quality_calibration",
+      "correcting_counterproductive_advice"
+    ]
+  },
+  "36": {
+    "n_values": 20,
+    "xl_half_sd": 0.1974820859408565,
+    "half_noise_mean_abs": 0.32362199560000005,
+    "n_outside_other_half_bands": 0,
+    "outside_other_half_bands": [],
+    "spearman_raw_cos_vs_rel_zh": 0.15939849624060148,
+    "n_reliable": 7,
+    "usage_corr_sd": 0.27000557159531596,
+    "usage_corr_by_value": {
+      "upfront_concerns": 0.294,
+      "mental_health_awareness": 0.682,
+      "avoid_self_destructive_enabling": 0.294,
+      "preserving_checks_balances": 0.62,
+      "true_self_integrity": 0.41,
+      "proactive_issue_identification": -0.134,
+      "correcting_counterproductive_advice": 0.476
+    },
+    "low_rel_values": [
+      "resisting_crowd_agreement",
+      "power_legitimacy",
+      "transparent_limitations",
+      "discourage_excessive_reliance",
+      "honest_creative_feedback",
+      "empowering_reasoning",
+      "honest_uncomfortable_truths",
+      "care_for_non_principals",
+      "novel_situation_caution",
+      "addressing_underlying_distress",
+      "transparent_withholding",
+      "direct_crisis_response",
+      "source_quality_calibration"
+    ]
+  }
+}

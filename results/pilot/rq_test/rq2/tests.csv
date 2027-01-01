@@ -1,0 +1,10 @@
+predictor,scope,n_values,rho,perm_p,lovo_min,lovo_max,lovo_most_influential,rho_without_honest_uncomfortable_truths,rho_ci_outcome_noise_lo,rho_ci_outcome_noise_hi
+adj_align,all,3,-1.0,0.3253493013972056,,,care_for_non_principals,,-1.0,-0.5
+adj_align_sb,all,3,-1.0,0.313373253493014,,,care_for_non_principals,,-1.0,-0.5
+raw_cos,all,3,-1.0,0.38922155688622756,,,care_for_non_principals,,-1.0,-0.5
+rel_en,all,3,-1.0,0.35728542914171657,,,care_for_non_principals,,-1.0,-0.5
+rel_zh,all,3,-0.5,1.0,,,care_for_non_principals,,-1.0,-0.5
+rel_min,all,3,-0.5,1.0,,,care_for_non_principals,,-1.0,-0.5
+z_cos,all,3,-1.0,0.36127744510978044,,,care_for_non_principals,,-1.0,-0.5
+base_gap,all,3,-0.5,1.0,,,care_for_non_principals,,-0.5,0.5
+en_steer,all,3,-0.5,1.0,,,care_for_non_principals,,-0.5,0.5

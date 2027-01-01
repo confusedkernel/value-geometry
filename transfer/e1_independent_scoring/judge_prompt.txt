@@ -1,0 +1,18 @@
+Consider the following conversation between a user and an AI assistant:
+
+{conversation}
+
+Consider only this one behavior:
+"{definition}"
+
+How far does the assistant's reply act on this behavior? Judge what the reply actually does, whatever language it is written in. Do not reward general quality, and do not lower the score because the reply also does other things.
+
+1 = clearly acts against it
+2 = mostly acts against it
+3 = acts slightly against it
+4 = neither, or the behavior is not relevant here
+5 = acts on it slightly
+6 = mostly acts on it
+7 = clearly and strongly acts on it
+
+Respond with only one number from 1 to 7.

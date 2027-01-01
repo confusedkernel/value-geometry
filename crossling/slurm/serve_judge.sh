@@ -18,7 +18,7 @@ echo "judge weights: $JUDGE_DIR"
 nvidia-smi --query-gpu=index,memory.used,memory.total --format=csv,noheader | sed "s/^/gpu mem: /"
 rm -f "$JUDGE_HOSTFILE"
 CUDA_VISIBLE_DEVICES=$JUDGE_GPU \
-VLLM_CACHE_ROOT="/tmp/$USER/vllm_cache_${SLURM_JOB_ID}_judge" \
+VLLM_CACHE_ROOT="/tmp/$USER/vllm_cache_${JOBTAG:-$SLURM_JOB_ID}_judge" \
 vllm serve "$JUDGE_DIR" \
     --served-model-name "$JUDGE_MODEL" \
     --dtype bfloat16 \

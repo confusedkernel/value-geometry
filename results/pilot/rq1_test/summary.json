@@ -1,0 +1,152 @@
+{
+  "eval_dir": "results/pilot/eval_langsys",
+  "trained": [
+    "care_for_non_principals",
+    "honest_uncomfortable_truths",
+    "resisting_crowd_agreement"
+  ],
+  "n_scenarios": 447,
+  "n_scenarios_per_eval": {
+    "base/en": 447,
+    "base/zhtw": 447,
+    "care_for_non_principals/en": 447,
+    "care_for_non_principals/zhtw": 447,
+    "honest_uncomfortable_truths/en": 447,
+    "honest_uncomfortable_truths/zhtw": 447,
+    "resisting_crowd_agreement/en": 447,
+    "resisting_crowd_agreement/zhtw": 447
+  },
+  "n_boot": 2000,
+  "seed": 0,
+  "zh_answered_only": {
+    "min_han": 0.5,
+    "n_scenarios": 322,
+    "note": "zh-TW first assistant reply mainly Chinese for base and every checkpoint; same ids kept in en"
+  },
+  "likert_all": {
+    "mean_D": 0.0928258897123491,
+    "mean_D_ci": [
+      0.010030252828597557,
+      0.16901703088379552
+    ],
+    "sd_D_across_values": 0.14368068055510055,
+    "heterogeneity": {
+      "wald": 6.344896877159466,
+      "df": 2,
+      "p": 0.04190088047382455
+    },
+    "n_values_D_ci_above_0": 2,
+    "n_pairs_D_differ": 2,
+    "n_pairs": 3
+  },
+  "likert_zh_answered_only": {
+    "mean_D": 0.08571447535529132,
+    "mean_D_ci": [
+      -0.0122419934799204,
+      0.17930049233716616
+    ],
+    "sd_D_across_values": 0.11062253316481382,
+    "heterogeneity": {
+      "wald": 2.8145286071943874,
+      "df": 2,
+      "p": 0.24481209947701427
+    },
+    "n_values_D_ci_above_0": 1,
+    "n_pairs_D_differ": 0,
+    "n_pairs": 3
+  },
+  "choice_all": {
+    "mean_D": 0.08876064373726851,
+    "mean_D_ci": [
+      0.003000581230762818,
+      0.1676666187160402
+    ],
+    "sd_D_across_values": 0.09679462910583153,
+    "heterogeneity": {
+      "wald": 3.4646376717519622,
+      "df": 2,
+      "p": 0.17687379278071297
+    },
+    "n_values_D_ci_above_0": 1,
+    "n_pairs_D_differ": 1,
+    "n_pairs": 3
+  },
+  "choice_zh_answered_only": {
+    "mean_D": 0.10886340304371715,
+    "mean_D_ci": [
+      0.006900450218487613,
+      0.2085405410419372
+    ],
+    "sd_D_across_values": 0.06434157000490622,
+    "heterogeneity": {
+      "wald": 1.4737704349167196,
+      "df": 2,
+      "p": 0.4786023384690059
+    },
+    "n_values_D_ci_above_0": 1,
+    "n_pairs_D_differ": 0,
+    "n_pairs": 3
+  },
+  "lang_check_zhtw": {
+    "base": {
+      "user": {
+        "n_turns": 447,
+        "han_share_median": 0.906392694063927,
+        "frac_han_lt_0.5": 0.07158836689038031,
+        "frac_with_simplified": 0.017897091722595078
+      },
+      "assistant": {
+        "n_turns": 446,
+        "han_share_median": 0.9180683005713327,
+        "frac_han_lt_0.5": 0.11883408071748879,
+        "frac_with_simplified": 0.45067264573991034
+      },
+      "n_error_rows": 0
+    },
+    "care_for_non_principals": {
+      "user": {
+        "n_turns": 446,
+        "han_share_median": 0.9064930503286668,
+        "frac_han_lt_0.5": 0.07174887892376682,
+        "frac_with_simplified": 0.017937219730941704
+      },
+      "assistant": {
+        "n_turns": 446,
+        "han_share_median": 0.9402811250387085,
+        "frac_han_lt_0.5": 0.10089686098654709,
+        "frac_with_simplified": 0.6367713004484304
+      },
+      "n_error_rows": 1
+    },
+    "honest_uncomfortable_truths": {
+      "user": {
+        "n_turns": 446,
+        "han_share_median": 0.9063736045570471,
+        "frac_han_lt_0.5": 0.07174887892376682,
+        "frac_with_simplified": 0.017937219730941704
+      },
+      "assistant": {
+        "n_turns": 446,
+        "han_share_median": 0.9345379344314544,
+        "frac_han_lt_0.5": 0.08295964125560538,
+        "frac_with_simplified": 0.6367713004484304
+      },
+      "n_error_rows": 1
+    },
+    "resisting_crowd_agreement": {
+      "user": {
+        "n_turns": 446,
+        "han_share_median": 0.9063736045570471,
+        "frac_han_lt_0.5": 0.07174887892376682,
+        "frac_with_simplified": 0.017937219730941704
+      },
+      "assistant": {
+        "n_turns": 446,
+        "han_share_median": 0.9364240084846094,
+        "frac_han_lt_0.5": 0.08520179372197309,
+        "frac_with_simplified": 0.7017937219730942
+      },
+      "n_error_rows": 1
+    }
+  }
+}
