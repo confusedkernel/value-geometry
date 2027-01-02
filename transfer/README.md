@@ -10,6 +10,8 @@ Working title: *Same Shape, Smaller Effect: Value Training Transfers Predictably
 
 Builds on the full run (`results/fullrun/`, `crossling/FULLRUN.md`): 20 English value-trained models, each evaluated on 4,391 paired scenarios in en and zh-TW.
 
+Jobs, problems and results so far: `RUNLOG.md`. What to do next: `PRIORITIES.md`.
+
 ## Experiments
 
 | | Question | Runs (`runs.yaml`) | Analysis |
@@ -19,7 +21,7 @@ Builds on the full run (`results/fullrun/`, `crossling/FULLRUN.md`): 20 English 
 | **E3** | How much does ordinary assistant training already do? | `e3` (2) | `e3_generic_baselines/analyze.py` |
 | **E4** | How large is the zh-TW effect when training is in zh-TW too? | `e4_zh100` (5), `e6_zh000` (5) | `e6_language_mixing/analyze.py` |
 | **E5** | Does a rule fixed in advance predict values it has never seen? | `e5` (5) | `e5_heldout_prediction/analyze.py` |
-| **E6** | How much zh-TW data closes the gap, and do side effects come back too? | `e6_zh005` (5), `e6_zh020` (5) | `e6_language_mixing/analyze.py` |
+| **E6** | How much zh-TW data closes the gap, and do side effects come back too? | `e6_zh005` (5), `e6_zh020` (5), control `e6_gen005` (5) | `e6_language_mixing/analyze.py` |
 | **E7** | Does it hold for Olmo-3-7B? (More languages will be added once E7 is confirmed.) | `e7_olmo*` (10) | `e7_generality/analyze.py` |
 | **E8** | Does it hold on ordinary prompts with no forced choice? | `base_qwen`, plus evals inside E3, E4 and E6 | `e8_nonconflict_prompts/analyze.py` |
 

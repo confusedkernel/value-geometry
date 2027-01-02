@@ -1,8 +1,10 @@
 """Translate SFT rows into zh-TW (E4, E6) with Qwen3.6-27B (vLLM, greedy, thinking off).
 
     python transfer/common/translate.py upfront_concerns ...
+    python transfer/common/translate.py generic:wildchat --limit 400    # rows for genmix (E6 control)
 
-Writes $TRANSFER_WORK/sft_zhtw/<value>.jsonl, one {i, ok, flags, prompt, chosen} per English row.
+Writes $TRANSFER_WORK/sft_zhtw/<value>.jsonl (generic:<n> -> generic_<n>.jsonl), one
+{i, ok, flags, prompt, chosen} per English row; generic rows come from sft/generic__<n>/dataset.jsonl.
 Saves every CHUNK rows and continues where it stopped.
 """
 
@@ -81,9 +83,17 @@ class Translator:
 
 
 def translate_sft(values: list[str], tr, limit: int | None = None) -> None:
-    from prepare_sft import read_jsonl, translations_path, value_rows
+    from prepare_sft import read_jsonl, translations_path, value_rows, work_dir
 
-    for v, rows in value_rows(set(values)).items():
+    wanted = {v for v in values if not v.startswith("generic:")}
+    sources = value_rows(wanted) if wanted else {}
+    for v in values:
+        if v.startswith("generic:"):
+            src = work_dir() / "sft" / f"generic__{v.split(':', 1)[1]}" / "dataset.jsonl"
+            if not src.is_file():
+                raise SystemExit(f"{src} missing: run prepare_sft.py first")
+            sources[v] = read_jsonl(src)
+    for v, rows in sources.items():
         path = translations_path(v)
         path.parent.mkdir(parents=True, exist_ok=True)
         done = {r["i"] for r in read_jsonl(path)} if path.is_file() else set()

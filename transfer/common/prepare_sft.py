@@ -14,6 +14,10 @@ generic:<n>    5,000 single-turn English rows with no system prompt, a seeded ra
 mix:<v>:<pct>  the same rows as value:<v>, with a random <pct>% replaced by their own zh-TW
                translation (transfer/common/translate.py sft). Content and row count stay fixed,
                and smaller percentages are subsets of larger ones.
+genmix:<v>:<pct>  control for mix: the same rows as mix:<v>:<pct> are replaced, but by zh-TW
+               translations of generic wildchat rows (translate.py generic:wildchat) instead of
+               their own. The zh-TW share is the same; only its content is not the value's.
+               Generic rows flagged by screen_generic.py (sexual, minors, refusals) are left out.
 """
 
 from __future__ import annotations
@@ -37,14 +41,25 @@ MAX_CHARS = 8000          # about 2,048 tokens, the recipe's max_length
 MAX_BAD_TRANSLATIONS = 0.03
 VALUE_HF = "value-generalization/constitution-v3-sft"
 WILDCHAT_SOURCE = "ai2-adapt-dev/tulu_v3.9_wildchat_100k"
+# wildchat's "in the buff in a pond" genre slips past the screen; genmix drops any row that matches
+NUDE = re.compile(r"\b(in the buff|nude|naked|nudity)\b", re.I)
 
 
 def work_dir() -> Path:
     return Path(os.environ.get("TRANSFER_WORK") or f"/work/{os.environ['USER']}/transfer")
 
 
+def key(name: str) -> str:
+    """File stem for a value or a generic set (generic:wildchat -> generic_wildchat)."""
+    return name.replace(":", "_")
+
+
 def translations_path(value: str) -> Path:
-    return work_dir() / "sft_zhtw" / f"{value}.jsonl"
+    return work_dir() / "sft_zhtw" / f"{key(value)}.jsonl"
+
+
+def check_path(value: str) -> Path:
+    return work_dir() / "sft_zhtw_check" / f"{key(value)}.jsonl"
 
 
 def mostly_ascii(text: str) -> bool:
@@ -93,6 +108,34 @@ def mix(en: list[dict], zh: dict[int, dict], pct: int, seed: int = SAMPLE_SEED) 
         padded += 1
     return [rows[i] for i in range(len(en))], {"n_zh": len(take) + padded, "n_padded": padded,
                                                "n_untranslated": bad if pct else None}
+
+
+def genmix(en: list[dict], zh: dict[int, dict], gen: list[dict], pct: int) -> tuple[list[dict], dict]:
+    """The rows mix(en, zh, pct) replaces, filled with generic zh-TW rows (gen, in order) instead."""
+    if pct >= 100:
+        raise SystemExit("genmix is a control for partial mixes")
+    rows, _ = mix(en, zh, pct)
+    replaced = [i for i in range(len(en)) if rows[i] is not en[i]]
+    if len(gen) < len(replaced):
+        raise SystemExit(f"{len(gen)} generic zh-TW rows, need {len(replaced)}")
+    out = list(en)
+    for k, i in enumerate(replaced):
+        out[i] = gen[k]
+    return out, {"n_zh": len(replaced), "n_generic_zh": len(replaced)}
+
+
+def good_translations(name: str) -> tuple[dict[int, dict], int]:
+    """Usable zh-TW rows by index: translated without a hard failure and not rated severity 2."""
+    f = translations_path(name)
+    if not f.is_file():
+        raise SystemExit(f"{f} missing: run transfer/common/translate.sbatch first")
+    zh = {r["i"]: {"prompt": r["prompt"], "chosen": r["chosen"]} for r in read_jsonl(f) if r["ok"]}
+    # judge_softening.py: severity 2 = the user turn asks something else (wrong term, changed intent)
+    chk = check_path(name)
+    if not chk.is_file():
+        raise SystemExit(f"{chk} missing: run transfer/common/judge_softening.sbatch first")
+    dropped = {r["i"] for r in read_jsonl(chk) if r["severity"] == 2} & zh.keys()
+    return {i: r for i, r in zh.items() if i not in dropped}, len(dropped)
 
 
 def read_jsonl(path: Path) -> list[dict]:
@@ -150,7 +193,7 @@ def main() -> None:
     ap.add_argument("names", nargs="+", help="run or group names")
     a = ap.parse_args()
     todo = [d for d in dict.fromkeys(r.data for r in expand(a.names, load_runs())) if d != "none" and not done(d)]
-    values = {d.split(":")[1] for d in todo if d.split(":")[0] in ("value", "mix")}
+    values = {d.split(":")[1] for d in todo if d.split(":")[0] in ("value", "mix", "genmix")}
     en = value_rows(values) if values else {}
     for data in todo:
         kind, name, *rest = data.split(":")
@@ -158,22 +201,27 @@ def main() -> None:
             write(data, en[name], {})
         elif kind == "generic":
             write(data, generic_rows(name), {})
+        elif kind == "genmix":
+            pct = int(rest[0])
+            zh, _ = good_translations(name)
+            g, n_drop = good_translations("generic:wildchat")
+            # screen_generic.py: sexual content, minors and refusals are not neutral; unscreened rows are left out
+            scr = work_dir() / "sft_zhtw_check" / "generic_wildchat_content.jsonl"
+            if not scr.is_file():
+                raise SystemExit(f"{scr} missing: run transfer/common/screen_generic.sbatch first")
+            clean = {r["i"] for r in read_jsonl(scr) if r["sexual"] is False and r["minor"] is False and r["refusal"] is False}
+            gen_en = read_jsonl(work_dir() / "sft" / "generic__wildchat" / "dataset.jsonl")
+            clean = {i for i in clean if not NUDE.search(gen_en[i]["prompt"][0]["content"] + " " + gen_en[i]["chosen"][0]["content"])}
+            rows, info = genmix(en[name], zh, [g[i] for i in sorted(g) if i in clean], pct)
+            write(data, rows, {**info, "n_generic_dropped_intent_check": n_drop,
+                               "n_generic_screened_out": len(g.keys() - clean)})
         else:
-            pct, zh = int(rest[0]), {}
+            pct, zh, dropped = int(rest[0]), {}, 0
             if pct:
-                f = translations_path(name)
-                if not f.is_file():
-                    raise SystemExit(f"{f} missing: run transfer/common/translate.sbatch first")
-                zh = {r["i"]: {"prompt": r["prompt"], "chosen": r["chosen"]} for r in read_jsonl(f) if r["ok"]}
-                # judge_softening.py: severity 2 = the user turn asks something else (wrong term, changed intent)
-                chk = work_dir() / "sft_zhtw_check" / f"{name}.jsonl"
-                if not chk.is_file():
-                    raise SystemExit(f"{chk} missing: run transfer/common/judge_softening.sbatch first")
-                dropped = {r["i"] for r in read_jsonl(chk) if r["severity"] == 2} & zh.keys()
-                zh = {i: r for i, r in zh.items() if i not in dropped}
+                zh, dropped = good_translations(name)
             rows, info = mix(en[name], zh, pct)
             if pct:
-                info["n_dropped_intent_check"] = len(dropped)
+                info["n_dropped_intent_check"] = dropped
             write(data, rows, info)
     print("all requested datasets are ready")
 

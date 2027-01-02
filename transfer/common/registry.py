@@ -41,7 +41,7 @@ class Run:
     def value(self) -> str | None:
         """The trained value, or None for the base and generic models."""
         kind, *rest = self.data.split(":")
-        return rest[0] if kind in ("value", "mix") else None
+        return rest[0] if kind in ("value", "mix", "genmix") else None
 
     @property
     def data_id(self) -> str:

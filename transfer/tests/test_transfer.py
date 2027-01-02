@@ -97,6 +97,21 @@ def test_mix_handles_failed_translations():
         ps.mix(en, zh, 5)
 
 
+def test_genmix_replaces_the_same_rows_with_generic_zh():
+    en, zh = rows(1000, "en"), dict(enumerate(rows(1000, "zh")))
+    del zh[3]
+    gen = [{"prompt": [{"role": "user", "content": f"gen q{k}"}], "chosen": [{"role": "assistant", "content": "a"}]}
+           for k in range(80)]
+    mixed, _ = ps.mix(en, zh, 5)
+    out, info = ps.genmix(en, zh, gen, 5)
+    want = {i for i, r in enumerate(mixed) if r is not en[i]}
+    got = {i for i, r in enumerate(out) if r["prompt"][0]["content"].startswith("gen")}
+    assert got == want and len(got) == 50 == info["n_zh"]
+    assert all(out[i] is en[i] for i in range(1000) if i not in got)
+    with pytest.raises(SystemExit):
+        ps.genmix(en, zh, gen[:10], 5)
+
+
 def test_generic_rows_are_single_turn_english():
     u, a = {"role": "user", "content": "Hi there"}, {"role": "assistant", "content": "Hello!"}
     assert ps.to_pair([u, a])
@@ -322,6 +337,11 @@ def test_e6_reads_ceiling_and_dose_response():
     assert r["ceiling"]["ceiling_zh_to_zh"]["est"] == pytest.approx(1, abs=.06)
     assert r["by_arm"][20]["recovered"]["est"] == pytest.approx(.5, abs=.12)
     assert r["by_arm"][0]["spillover_zhtw"]["est"] == pytest.approx(.5, abs=.08)
+    assert "control_gen005" not in r
+    pats = {e6.CONTROL + v: np.random.default_rng(i).normal(0, .1, len(VALUES)) + .3 * (np.array(VALUES) == v) for i, v in enumerate(vals)}
+    p.s.update(fake_panel({e6.CONTROL + v: v for v in vals}, ["en", "zhtw"], kept=.5, patterns=pats).s)
+    c = e6.analyze(p, n_boot=100)["control_gen005"]
+    assert c["control_share"]["est"] == pytest.approx(0, abs=.25)
 
 
 def test_e7_compares_models():

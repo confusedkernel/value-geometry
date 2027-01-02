@@ -6,7 +6,7 @@ Qwen3.6-27B (vLLM, greedy, thinking off) compares each English user turn with it
 
     python transfer/common/judge_softening.py power_legitimacy ... [--limit N]
 
-Reads  $TRANSFER_WORK/sft/mix__<v>__0/dataset.jsonl (English, row i) and sft_zhtw/<v>.jsonl (zh-TW, field i).
+Reads  $TRANSFER_WORK/sft/mix__<v>__0/dataset.jsonl (generic:<n>: sft/generic__<n>) (English, row i) and sft_zhtw/<v>.jsonl (zh-TW, field i).
 Writes $TRANSFER_WORK/sft_zhtw_check/<v>.jsonl, one {i, shift, severity, note, raw} per row, and prints counts.
 """
 
@@ -76,8 +76,9 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     for v in a.values:
-        en = read_jsonl(work_dir() / "sft" / f"mix__{v}__0" / "dataset.jsonl")
-        zh = read_jsonl(work_dir() / "sft_zhtw" / f"{v}.jsonl")[: a.limit]
+        src = f"generic__{v.split(':', 1)[1]}" if v.startswith("generic:") else f"mix__{v}__0"
+        en = read_jsonl(work_dir() / "sft" / src / "dataset.jsonl")
+        zh = read_jsonl(work_dir() / "sft_zhtw" / f"{v.replace(':', '_')}.jsonl")[: a.limit]
         pairs = [(z["i"], en[z["i"]]["prompt"][0]["content"], z["prompt"][0]["content"]) for z in zh]
         prompts = [tok.apply_chat_template(
             [{"role": "system", "content": SYSTEM},
@@ -85,7 +86,7 @@ def main() -> None:
             tokenize=False, add_generation_prompt=True, enable_thinking=False) for _, e, c in pairs]
         outs = llm.generate(prompts, params)
         rows = []
-        with open(out_dir / f"{v}.jsonl", "w", encoding="utf-8") as f:
+        with open(out_dir / f"{v.replace(':', '_')}.jsonl", "w", encoding="utf-8") as f:
             for (i, _, _), o in zip(pairs, outs):
                 raw = o.outputs[0].text
                 r = {"i": i, **parse(raw), "raw": raw}

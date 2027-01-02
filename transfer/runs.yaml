@@ -4,6 +4,7 @@
 # data    value:<v>        5,000 English rows for one value (upstream's constitution-v3-sft)
 #         generic:<name>   5,000 general-assistant rows, no value specification
 #         mix:<v>:<pct>    the same 5,000 rows as value:<v>, <pct>% of them in zh-TW
+#         genmix:<v>:<pct> the rows mix:<v>:<pct> translates, replaced by zh-TW generic rows instead
 #         none             no training (the base model itself)
 # evals   en, zhtw         all 4,391 paired full-run scenarios
 #         probe_en/_zhtw   800 ordinary, non-conflict prompts (E8)
@@ -37,6 +38,9 @@ groups:
   e6_zh000: {exp: e6, base: qwen, seed: 43, data: "mix:{v}:0", evals: [en, zhtw, probe_en, probe_zhtw], values: *mix_values}
   e6_zh005: {exp: e6, base: qwen, seed: 43, data: "mix:{v}:5", evals: [en, zhtw], values: *mix_values}
   e6_zh020: {exp: e6, base: qwen, seed: 43, data: "mix:{v}:20", evals: [en, zhtw], values: *mix_values}
+  # Control for zh005: the same 5% of rows in zh-TW, but generic wildchat translations instead of
+  # the value's own rows. If it recovers as much, zh-TW exposure alone explains the E6 repair.
+  e6_gen005: {exp: e6, base: qwen, seed: 43, data: "genmix:{v}:5", evals: [en, zhtw], values: *mix_values}
 
   # E7: a second model. More evaluation languages will be added once E7 is confirmed.
   e7_olmo_base: {exp: e7, base: olmo, data: none, evals: [en, zhtw]}
