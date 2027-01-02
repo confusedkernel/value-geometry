@@ -1,0 +1,11 @@
+{
+ "data": "mix:resisting_crowd_agreement:100",
+ "n_rows": 5000,
+ "sha256": "324e135b3f0189ce7ec0e77e1f1111b1df31051d3fc18d12cec271d8cf89f964",
+ "sample_seed": 0,
+ "mean_answer_chars": 981.5252,
+ "n_zh": 5000,
+ "n_padded": 32,
+ "n_untranslated": 32,
+ "n_dropped_intent_check": 23
+}

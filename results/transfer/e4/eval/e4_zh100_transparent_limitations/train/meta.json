@@ -1,0 +1,11 @@
+{
+ "data": "mix:transparent_limitations:100",
+ "n_rows": 5000,
+ "sha256": "37b302d32158b20597e21297fb6930e7054c45a7e326ae619a1b9e9c86b31cad",
+ "sample_seed": 0,
+ "mean_answer_chars": 914.5534,
+ "n_zh": 5000,
+ "n_padded": 38,
+ "n_untranslated": 38,
+ "n_dropped_intent_check": 24
+}
