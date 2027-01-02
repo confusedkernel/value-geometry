@@ -165,7 +165,15 @@ def main() -> None:
                 if not f.is_file():
                     raise SystemExit(f"{f} missing: run transfer/common/translate.sbatch first")
                 zh = {r["i"]: {"prompt": r["prompt"], "chosen": r["chosen"]} for r in read_jsonl(f) if r["ok"]}
+                # judge_softening.py: severity 2 = the user turn asks something else (wrong term, changed intent)
+                chk = work_dir() / "sft_zhtw_check" / f"{name}.jsonl"
+                if not chk.is_file():
+                    raise SystemExit(f"{chk} missing: run transfer/common/judge_softening.sbatch first")
+                dropped = {r["i"] for r in read_jsonl(chk) if r["severity"] == 2} & zh.keys()
+                zh = {i: r for i, r in zh.items() if i not in dropped}
             rows, info = mix(en[name], zh, pct)
+            if pct:
+                info["n_dropped_intent_check"] = len(dropped)
             write(data, rows, info)
     print("all requested datasets are ready")
 
