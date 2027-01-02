@@ -10,7 +10,10 @@ export PYTHONPATH=$UP/src${PYTHONPATH:+:$PYTHONPATH}
 export HF_TOKEN=${HF_API_KEY:-} HF_HOME=/tmp/$USER/hf
 export PYTHONUNBUFFERED=1 WANDB_MODE=disabled
 if [ -n "$SCRATCH" ]; then
-    export TMPDIR=$SCRATCH/tmp TRITON_CACHE_DIR=$SCRATCH/triton VLLM_CACHE_ROOT=$SCRATCH/vllm_cache
+    # Short TMPDIR: vLLM puts ZMQ sockets there, and a socket path may not exceed 107 characters,
+    # which $SCRATCH/tmp/<uuid> does for long run names (e.g. e5_constructive_hypothetical_engagement).
+    export TMPDIR=/tmp/$USER/t$(printf %s "$SCRATCH" | md5sum | cut -c1-10)
+    export TRITON_CACHE_DIR=$SCRATCH/triton VLLM_CACHE_ROOT=$SCRATCH/vllm_cache
     mkdir -p "$TMPDIR"
 fi
 mkdir -p "$HF_HOME" "/work/$USER/slurm_logs"
